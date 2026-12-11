@@ -1,0 +1,5 @@
+variable,period,method,pc1,pc2
+seat_comfort,post_covid_own_fit,pca_relative,0.4981782564639287,0.5944928578839288
+cabin_staff_service,post_covid_own_fit,pca_relative,0.5004387341573652,0.37841341071774975
+ground_service,post_covid_own_fit,pca_relative,0.5024065892351645,-0.35815623630512083
+value_for_money,post_covid_own_fit,pca_relative,0.49896604817825324,-0.612458686696261

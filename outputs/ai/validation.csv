@@ -1,0 +1,4 @@
+method,n,accuracy,macro_f1,kappa,spearman_with_rating
+transformer_roberta,3849,0.8428,0.6564,0.6870,0.7284
+lexicon_vader,3849,0.7849,0.5481,0.5808,0.6637
+tfidf_logreg_cv5,3849,0.8639,0.6646,0.7237,0.7949

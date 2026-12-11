@@ -1,0 +1,274 @@
+airline,group,period,subrating,mean,n
+Air France,network,all,cabin_staff_service,3.197419354838711,775
+Air France,network,all,food_and_beverages,2.9565217391304346,713
+Air France,network,all,ground_service,2.6689895470383282,574
+Air France,network,all,inflight_entertainment,3.028070175438596,570
+Air France,network,all,seat_comfort,2.851282051282052,780
+Air France,network,all,value_for_money,2.830466830466829,814
+Air France,network,all,wifi_and_connectivity,2.6241134751773054,141
+Austrian Airlines,network,all,cabin_staff_service,3.1475054229934933,461
+Austrian Airlines,network,all,food_and_beverages,2.7416267942583734,418
+Austrian Airlines,network,all,ground_service,2.438095238095237,315
+Austrian Airlines,network,all,inflight_entertainment,2.6481481481481484,270
+Austrian Airlines,network,all,seat_comfort,2.8519313304721035,466
+Austrian Airlines,network,all,value_for_money,2.688016528925622,484
+Austrian Airlines,network,all,wifi_and_connectivity,1.6363636363636362,66
+British Airways,network,all,cabin_staff_service,3.0957384705195534,1713
+British Airways,network,all,food_and_beverages,2.515768725361365,1522
+British Airways,network,all,ground_service,2.720619282195634,1421
+British Airways,network,all,inflight_entertainment,2.5174574753804837,1117
+British Airways,network,all,seat_comfort,2.7645348837209323,1720
+British Airways,network,all,value_for_money,2.657174762702399,1791
+British Airways,network,all,wifi_and_connectivity,1.7769230769230775,260
+Jet2,low_cost,all,cabin_staff_service,3.8104838709677415,496
+Jet2,low_cost,all,food_and_beverages,3.2622107969151672,389
+Jet2,low_cost,all,ground_service,3.571428571428571,217
+Jet2,low_cost,all,inflight_entertainment,1.2926829268292683,41
+Jet2,low_cost,all,seat_comfort,3.3515151515151516,495
+Jet2,low_cost,all,value_for_money,3.625984251968504,508
+Jet2,low_cost,all,wifi_and_connectivity,1.727272727272727,33
+LOT Polish Airlines,network,all,cabin_staff_service,2.836244541484715,458
+LOT Polish Airlines,network,all,food_and_beverages,2.54679802955665,406
+LOT Polish Airlines,network,all,ground_service,2.4102564102564115,390
+LOT Polish Airlines,network,all,inflight_entertainment,2.0798319327731094,238
+LOT Polish Airlines,network,all,seat_comfort,2.908296943231442,458
+LOT Polish Airlines,network,all,value_for_money,2.5788461538461522,520
+LOT Polish Airlines,network,all,wifi_and_connectivity,1.393162393162393,117
+Lufthansa,network,all,cabin_staff_service,3.427135678391968,1393
+Lufthansa,network,all,food_and_beverages,2.9836702954898846,1286
+Lufthansa,network,all,ground_service,2.708933717579246,1041
+Lufthansa,network,all,inflight_entertainment,3.1238390092879227,969
+Lufthansa,network,all,seat_comfort,3.0100143061516467,1398
+Lufthansa,network,all,value_for_money,2.9474747474747396,1485
+Lufthansa,network,all,wifi_and_connectivity,2.5129870129870144,308
+Norwegian,low_cost,all,cabin_staff_service,3.2198795180722963,996
+Norwegian,low_cost,all,food_and_beverages,2.6536731634182917,667
+Norwegian,low_cost,all,ground_service,2.5672043010752708,744
+Norwegian,low_cost,all,inflight_entertainment,3.239644970414199,676
+Norwegian,low_cost,all,seat_comfort,3.1668331668331713,1001
+Norwegian,low_cost,all,value_for_money,3.1952983725135726,1106
+Norwegian,low_cost,all,wifi_and_connectivity,2.943521594684386,301
+Ryanair,low_cost,all,cabin_staff_service,2.8506179473401394,1861
+Ryanair,low_cost,all,food_and_beverages,2.3799171842650173,966
+Ryanair,low_cost,all,ground_service,2.1749654218533854,1446
+Ryanair,low_cost,all,inflight_entertainment,1.1523178807947019,302
+Ryanair,low_cost,all,seat_comfort,2.446581196581205,1872
+Ryanair,low_cost,all,value_for_money,2.8626262626262804,1980
+Ryanair,low_cost,all,wifi_and_connectivity,1.127049180327869,244
+Turkish Airlines,network,all,cabin_staff_service,2.8734824281150195,1565
+Turkish Airlines,network,all,food_and_beverages,3.1287262872628814,1476
+Turkish Airlines,network,all,ground_service,2.1349085365853706,1312
+Turkish Airlines,network,all,inflight_entertainment,3.0813782991202316,1364
+Turkish Airlines,network,all,seat_comfort,2.789406509253347,1567
+Turkish Airlines,network,all,value_for_money,2.641342756183745,1698
+Turkish Airlines,network,all,wifi_and_connectivity,1.8925143953934727,521
+Volotea,low_cost,all,cabin_staff_service,3.373873873873873,222
+Volotea,low_cost,all,food_and_beverages,2.7674418604651168,86
+Volotea,low_cost,all,ground_service,2.9461883408071756,223
+Volotea,low_cost,all,inflight_entertainment,2.568965517241379,58
+Volotea,low_cost,all,seat_comfort,3.2098214285714284,224
+Volotea,low_cost,all,value_for_money,3.02409638554217,249
+Volotea,low_cost,all,wifi_and_connectivity,2.4897959183673466,49
+Vueling,low_cost,all,cabin_staff_service,2.266517357222844,893
+Vueling,low_cost,all,food_and_beverages,1.9641148325358861,418
+Vueling,low_cost,all,ground_service,1.7005917159763322,845
+Vueling,low_cost,all,inflight_entertainment,1.2576419213973804,229
+Vueling,low_cost,all,seat_comfort,2.038759689922478,903
+Vueling,low_cost,all,value_for_money,2.051691729323316,1064
+Vueling,low_cost,all,wifi_and_connectivity,1.2123287671232876,146
+Wizz Air,focal,all,cabin_staff_service,2.4057672502574645,971
+Wizz Air,focal,all,food_and_beverages,1.9749518304431595,519
+Wizz Air,focal,all,ground_service,1.7239130434782595,920
+Wizz Air,focal,all,inflight_entertainment,1.2222222222222228,333
+Wizz Air,focal,all,seat_comfort,2.0514403292181043,972
+Wizz Air,focal,all,value_for_money,2.1926994906621333,1178
+Wizz Air,focal,all,wifi_and_connectivity,1.0521739130434782,230
+easyJet,low_cost,all,cabin_staff_service,3.323434991974313,1246
+easyJet,low_cost,all,food_and_beverages,2.868162692847127,713
+easyJet,low_cost,all,ground_service,2.4021164021163997,945
+easyJet,low_cost,all,inflight_entertainment,1.2108843537414966,147
+easyJet,low_cost,all,seat_comfort,2.9156722354813,1257
+easyJet,low_cost,all,value_for_money,3.109774436090231,1330
+easyJet,low_cost,all,wifi_and_connectivity,1.2543859649122806,114
+Air France,network,pre_covid,cabin_staff_service,3.2235469448584206,671
+Air France,network,pre_covid,food_and_beverages,2.996789727126805,623
+Air France,network,pre_covid,ground_service,2.7397849462365604,465
+Air France,network,pre_covid,inflight_entertainment,3.019960079840319,501
+Air France,network,pre_covid,seat_comfort,2.8711111111111105,675
+Air France,network,pre_covid,value_for_money,2.899999999999998,700
+Air France,network,pre_covid,wifi_and_connectivity,2.4130434782608696,92
+Austrian Airlines,network,pre_covid,cabin_staff_service,3.2701298701298698,385
+Austrian Airlines,network,pre_covid,food_and_beverages,2.894444444444444,360
+Austrian Airlines,network,pre_covid,ground_service,2.7008547008547015,234
+Austrian Airlines,network,pre_covid,inflight_entertainment,2.7911111111111118,225
+Austrian Airlines,network,pre_covid,seat_comfort,3.020618556701031,388
+Austrian Airlines,network,pre_covid,value_for_money,2.9015151515151527,396
+Austrian Airlines,network,pre_covid,wifi_and_connectivity,1.903225806451613,31
+British Airways,network,pre_covid,cabin_staff_service,3.1006369426751594,1570
+British Airways,network,pre_covid,food_and_beverages,2.5358166189111713,1396
+British Airways,network,pre_covid,ground_service,2.785319652722967,1267
+British Airways,network,pre_covid,inflight_entertainment,2.5076628352490418,1044
+British Airways,network,pre_covid,seat_comfort,2.788705583756348,1576
+British Airways,network,pre_covid,value_for_money,2.704797047970477,1626
+British Airways,network,pre_covid,wifi_and_connectivity,1.675799086757991,219
+Jet2,low_cost,pre_covid,cabin_staff_service,3.815126050420168,476
+Jet2,low_cost,pre_covid,food_and_beverages,3.2822580645161294,372
+Jet2,low_cost,pre_covid,ground_service,3.63265306122449,196
+Jet2,low_cost,pre_covid,inflight_entertainment,1.3142857142857143,35
+Jet2,low_cost,pre_covid,seat_comfort,3.357894736842105,475
+Jet2,low_cost,pre_covid,value_for_money,3.6522633744855972,486
+Jet2,low_cost,pre_covid,wifi_and_connectivity,1.7692307692307692,26
+LOT Polish Airlines,network,pre_covid,cabin_staff_service,2.9023746701846957,379
+LOT Polish Airlines,network,pre_covid,food_and_beverages,2.5761194029850745,335
+LOT Polish Airlines,network,pre_covid,ground_service,2.526490066225166,302
+LOT Polish Airlines,network,pre_covid,inflight_entertainment,2.1382978723404253,188
+LOT Polish Airlines,network,pre_covid,seat_comfort,2.9867724867724865,378
+LOT Polish Airlines,network,pre_covid,value_for_money,2.6932084309133506,427
+LOT Polish Airlines,network,pre_covid,wifi_and_connectivity,1.4743589743589745,78
+Lufthansa,network,pre_covid,cabin_staff_service,3.7144160583941574,1096
+Lufthansa,network,pre_covid,food_and_beverages,3.268456375838929,1043
+Lufthansa,network,pre_covid,ground_service,3.0300957592339293,731
+Lufthansa,network,pre_covid,inflight_entertainment,3.3586118251928014,778
+Lufthansa,network,pre_covid,seat_comfort,3.2254545454545465,1100
+Lufthansa,network,pre_covid,value_for_money,3.2547332185886506,1162
+Lufthansa,network,pre_covid,wifi_and_connectivity,3.1222222222222222,180
+Norwegian,low_cost,pre_covid,cabin_staff_service,3.218813905930475,978
+Norwegian,low_cost,pre_covid,food_and_beverages,2.642313546423134,657
+Norwegian,low_cost,pre_covid,ground_service,2.559392265193373,724
+Norwegian,low_cost,pre_covid,inflight_entertainment,3.2485119047619073,672
+Norwegian,low_cost,pre_covid,seat_comfort,3.171922685656161,983
+Norwegian,low_cost,pre_covid,value_for_money,3.2068328716528223,1083
+Norwegian,low_cost,pre_covid,wifi_and_connectivity,2.95221843003413,293
+Ryanair,low_cost,pre_covid,cabin_staff_service,2.9131985731272407,1682
+Ryanair,low_cost,pre_covid,food_and_beverages,2.4225988700564924,885
+Ryanair,low_cost,pre_covid,ground_service,2.2104845115170755,1259
+Ryanair,low_cost,pre_covid,inflight_entertainment,1.1699604743083003,253
+Ryanair,low_cost,pre_covid,seat_comfort,2.507392075694861,1691
+Ryanair,low_cost,pre_covid,value_for_money,2.9356463346390718,1787
+Ryanair,low_cost,pre_covid,wifi_and_connectivity,1.1400000000000001,200
+Turkish Airlines,network,pre_covid,cabin_staff_service,2.9650721336370562,1317
+Turkish Airlines,network,pre_covid,food_and_beverages,3.2484076433121034,1256
+Turkish Airlines,network,pre_covid,ground_service,2.2766159695817474,1052
+Turkish Airlines,network,pre_covid,inflight_entertainment,3.1449399656946824,1166
+Turkish Airlines,network,pre_covid,seat_comfort,2.890826383623956,1319
+Turkish Airlines,network,pre_covid,value_for_money,2.805535841022008,1409
+Turkish Airlines,network,pre_covid,wifi_and_connectivity,1.93811881188119,404
+Volotea,low_cost,pre_covid,cabin_staff_service,3.0746268656716422,134
+Volotea,low_cost,pre_covid,food_and_beverages,2.5957446808510634,47
+Volotea,low_cost,pre_covid,ground_service,2.654135338345864,133
+Volotea,low_cost,pre_covid,inflight_entertainment,2,27
+Volotea,low_cost,pre_covid,seat_comfort,3.0148148148148146,135
+Volotea,low_cost,pre_covid,value_for_money,2.7763157894736836,152
+Volotea,low_cost,pre_covid,wifi_and_connectivity,1.7222222222222223,18
+Vueling,low_cost,pre_covid,cabin_staff_service,2.2784360189573474,844
+Vueling,low_cost,pre_covid,food_and_beverages,1.9748743718592987,398
+Vueling,low_cost,pre_covid,ground_service,1.7160963244613419,789
+Vueling,low_cost,pre_covid,inflight_entertainment,1.261682242990654,214
+Vueling,low_cost,pre_covid,seat_comfort,2.046893317702227,853
+Vueling,low_cost,pre_covid,value_for_money,2.0837487537387887,1003
+Vueling,low_cost,pre_covid,wifi_and_connectivity,1.1550387596899223,129
+Wizz Air,focal,pre_covid,cabin_staff_service,2.5109677419354814,775
+Wizz Air,focal,pre_covid,food_and_beverages,2.0631067961165033,412
+Wizz Air,focal,pre_covid,ground_service,1.7905308464849343,697
+Wizz Air,focal,pre_covid,inflight_entertainment,1.2440944881889757,254
+Wizz Air,focal,pre_covid,seat_comfort,2.1251612903225805,775
+Wizz Air,focal,pre_covid,value_for_money,2.338329764453963,934
+Wizz Air,focal,pre_covid,wifi_and_connectivity,1.0377358490566038,159
+easyJet,low_cost,pre_covid,cabin_staff_service,3.3962600178094466,1123
+easyJet,low_cost,pre_covid,food_and_beverages,2.9118541033434684,658
+easyJet,low_cost,pre_covid,ground_service,2.4907749077490786,813
+easyJet,low_cost,pre_covid,inflight_entertainment,1.2743362831858407,113
+easyJet,low_cost,pre_covid,seat_comfort,2.986760812003535,1133
+easyJet,low_cost,pre_covid,value_for_money,3.2154233025984986,1193
+easyJet,low_cost,pre_covid,wifi_and_connectivity,1.3414634146341464,82
+Air France,network,post_covid,cabin_staff_service,3.028846153846154,104
+Air France,network,post_covid,food_and_beverages,2.677777777777778,90
+Air France,network,post_covid,ground_service,2.36697247706422,109
+Air France,network,post_covid,inflight_entertainment,3.0869565217391304,69
+Air France,network,post_covid,seat_comfort,2.7238095238095235,105
+Air France,network,post_covid,value_for_money,2.403508771929824,114
+Air France,network,post_covid,wifi_and_connectivity,3.0204081632653064,49
+Austrian Airlines,network,post_covid,cabin_staff_service,2.526315789473684,76
+Austrian Airlines,network,post_covid,food_and_beverages,1.793103448275862,58
+Austrian Airlines,network,post_covid,ground_service,1.6790123456790123,81
+Austrian Airlines,network,post_covid,inflight_entertainment,1.9333333333333331,45
+Austrian Airlines,network,post_covid,seat_comfort,2.0128205128205128,78
+Austrian Airlines,network,post_covid,value_for_money,1.727272727272727,88
+Austrian Airlines,network,post_covid,wifi_and_connectivity,1.4,35
+British Airways,network,post_covid,cabin_staff_service,3.041958041958042,143
+British Airways,network,post_covid,food_and_beverages,2.2936507936507935,126
+British Airways,network,post_covid,ground_service,2.1883116883116878,154
+British Airways,network,post_covid,inflight_entertainment,2.6575342465753424,73
+British Airways,network,post_covid,seat_comfort,2.5,144
+British Airways,network,post_covid,value_for_money,2.187878787878788,165
+British Airways,network,post_covid,wifi_and_connectivity,2.317073170731707,41
+Jet2,low_cost,post_covid,cabin_staff_service,3.7,20
+Jet2,low_cost,post_covid,food_and_beverages,2.823529411764706,17
+Jet2,low_cost,post_covid,ground_service,3,21
+Jet2,low_cost,post_covid,inflight_entertainment,1.1666666666666667,6
+Jet2,low_cost,post_covid,seat_comfort,3.2,20
+Jet2,low_cost,post_covid,value_for_money,3.0454545454545454,22
+Jet2,low_cost,post_covid,wifi_and_connectivity,1.5714285714285716,7
+LOT Polish Airlines,network,post_covid,cabin_staff_service,2.5189873417721516,79
+LOT Polish Airlines,network,post_covid,food_and_beverages,2.408450704225352,71
+LOT Polish Airlines,network,post_covid,ground_service,2.0113636363636362,88
+LOT Polish Airlines,network,post_covid,inflight_entertainment,1.8599999999999999,50
+LOT Polish Airlines,network,post_covid,seat_comfort,2.5375,80
+LOT Polish Airlines,network,post_covid,value_for_money,2.053763440860215,93
+LOT Polish Airlines,network,post_covid,wifi_and_connectivity,1.2307692307692308,39
+Lufthansa,network,post_covid,cabin_staff_service,2.367003367003367,297
+Lufthansa,network,post_covid,food_and_beverages,1.7613168724279837,243
+Lufthansa,network,post_covid,ground_service,1.951612903225806,310
+Lufthansa,network,post_covid,inflight_entertainment,2.167539267015707,191
+Lufthansa,network,post_covid,seat_comfort,2.214765100671141,298
+Lufthansa,network,post_covid,value_for_money,1.8421052631578954,323
+Lufthansa,network,post_covid,wifi_and_connectivity,1.65625,128
+Norwegian,low_cost,post_covid,cabin_staff_service,3.2777777777777777,18
+Norwegian,low_cost,post_covid,food_and_beverages,3.4,10
+Norwegian,low_cost,post_covid,ground_service,2.85,20
+Norwegian,low_cost,post_covid,inflight_entertainment,1.75,4
+Norwegian,low_cost,post_covid,seat_comfort,2.888888888888889,18
+Norwegian,low_cost,post_covid,value_for_money,2.652173913043478,23
+Norwegian,low_cost,post_covid,wifi_and_connectivity,2.625,8
+Ryanair,low_cost,post_covid,cabin_staff_service,2.2625698324022343,179
+Ryanair,low_cost,post_covid,food_and_beverages,1.91358024691358,81
+Ryanair,low_cost,post_covid,ground_service,1.9358288770053478,187
+Ryanair,low_cost,post_covid,inflight_entertainment,1.0612244897959184,49
+Ryanair,low_cost,post_covid,seat_comfort,1.8784530386740332,181
+Ryanair,low_cost,post_covid,value_for_money,2.186528497409326,193
+Ryanair,low_cost,post_covid,wifi_and_connectivity,1.0681818181818181,44
+Turkish Airlines,network,post_covid,cabin_staff_service,2.3870967741935485,248
+Turkish Airlines,network,post_covid,food_and_beverages,2.4454545454545453,220
+Turkish Airlines,network,post_covid,ground_service,1.5615384615384618,260
+Turkish Airlines,network,post_covid,inflight_entertainment,2.707070707070707,198
+Turkish Airlines,network,post_covid,seat_comfort,2.25,248
+Turkish Airlines,network,post_covid,value_for_money,1.8408304498269896,289
+Turkish Airlines,network,post_covid,wifi_and_connectivity,1.7350427350427344,117
+Volotea,low_cost,post_covid,cabin_staff_service,3.8295454545454546,88
+Volotea,low_cost,post_covid,food_and_beverages,2.9743589743589745,39
+Volotea,low_cost,post_covid,ground_service,3.3777777777777778,90
+Volotea,low_cost,post_covid,inflight_entertainment,3.064516129032258,31
+Volotea,low_cost,post_covid,seat_comfort,3.50561797752809,89
+Volotea,low_cost,post_covid,value_for_money,3.4123711340206184,97
+Volotea,low_cost,post_covid,wifi_and_connectivity,2.935483870967742,31
+Vueling,low_cost,post_covid,cabin_staff_service,2.061224489795918,49
+Vueling,low_cost,post_covid,food_and_beverages,1.75,20
+Vueling,low_cost,post_covid,ground_service,1.4821428571428572,56
+Vueling,low_cost,post_covid,inflight_entertainment,1.2,15
+Vueling,low_cost,post_covid,seat_comfort,1.9,50
+Vueling,low_cost,post_covid,value_for_money,1.5245901639344264,61
+Vueling,low_cost,post_covid,wifi_and_connectivity,1.6470588235294117,17
+Wizz Air,focal,post_covid,cabin_staff_service,1.9897959183673468,196
+Wizz Air,focal,post_covid,food_and_beverages,1.6355140186915886,107
+Wizz Air,focal,post_covid,ground_service,1.5156950672645741,223
+Wizz Air,focal,post_covid,inflight_entertainment,1.1518987341772151,79
+Wizz Air,focal,post_covid,seat_comfort,1.7614213197969544,197
+Wizz Air,focal,post_covid,value_for_money,1.6352459016393446,244
+Wizz Air,focal,post_covid,wifi_and_connectivity,1.0845070422535212,71
+easyJet,low_cost,post_covid,cabin_staff_service,2.658536585365854,123
+easyJet,low_cost,post_covid,food_and_beverages,2.3454545454545452,55
+easyJet,low_cost,post_covid,ground_service,1.8560606060606062,132
+easyJet,low_cost,post_covid,inflight_entertainment,1,34
+easyJet,low_cost,post_covid,seat_comfort,2.2661290322580645,124
+easyJet,low_cost,post_covid,value_for_money,2.1897810218978107,137
+easyJet,low_cost,post_covid,wifi_and_connectivity,1.03125,32

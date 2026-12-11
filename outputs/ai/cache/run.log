@@ -1,0 +1,92 @@
+[16:02:05] Échantillon : 3849 avis (1849 post-Covid, 395 Wizz Air)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8582.81it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[16:02:19] Modèle cardiffnlp/twitter-roberta-base-sentiment-latest sur mps ; 0 avis en cache, 3849 à traiter
+[16:02:37]   64/3849 avis traités
+[16:02:39]   128/3849 avis traités
+[16:02:41]   192/3849 avis traités
+[16:02:43]   256/3849 avis traités
+[16:02:44]   320/3849 avis traités
+[16:02:46]   384/3849 avis traités
+[16:02:48]   448/3849 avis traités
+[16:02:50]   512/3849 avis traités
+[16:02:53]   576/3849 avis traités
+[16:02:55]   640/3849 avis traités
+[16:02:57]   704/3849 avis traités
+[16:03:00]   768/3849 avis traités
+[16:03:02]   832/3849 avis traités
+[16:03:04]   896/3849 avis traités
+[16:03:07]   960/3849 avis traités
+[16:03:09]   1024/3849 avis traités
+[16:03:12]   1088/3849 avis traités
+[16:03:15]   1152/3849 avis traités
+[16:03:18]   1216/3849 avis traités
+[16:03:21]   1280/3849 avis traités
+[16:03:24]   1344/3849 avis traités
+[16:03:28]   1408/3849 avis traités
+[16:03:31]   1472/3849 avis traités
+[16:03:34]   1536/3849 avis traités
+[16:03:37]   1600/3849 avis traités
+[16:03:41]   1664/3849 avis traités
+[16:03:45]   1728/3849 avis traités
+[16:03:48]   1792/3849 avis traités
+[16:03:52]   1856/3849 avis traités
+[16:03:56]   1920/3849 avis traités
+[16:04:01]   1984/3849 avis traités
+[16:04:05]   2048/3849 avis traités
+[16:04:09]   2112/3849 avis traités
+[16:04:13]   2176/3849 avis traités
+[16:04:17]   2240/3849 avis traités
+[16:04:22]   2304/3849 avis traités
+[16:04:26]   2368/3849 avis traités
+[16:04:30]   2432/3849 avis traités
+[16:04:35]   2496/3849 avis traités
+[16:04:40]   2560/3849 avis traités
+[16:04:45]   2624/3849 avis traités
+[16:04:50]   2688/3849 avis traités
+[16:04:55]   2752/3849 avis traités
+[16:05:01]   2816/3849 avis traités
+[16:05:07]   2880/3849 avis traités
+[16:05:13]   2944/3849 avis traités
+[16:05:20]   3008/3849 avis traités
+[16:05:28]   3072/3849 avis traités
+[16:05:34]   3136/3849 avis traités
+[16:05:45]   3200/3849 avis traités
+[16:05:52]   3264/3849 avis traités
+[16:06:00]   3328/3849 avis traités
+[16:06:08]   3392/3849 avis traités
+[16:06:16]   3456/3849 avis traités
+[16:06:25]   3520/3849 avis traités
+[16:06:35]   3584/3849 avis traités
+[16:06:46]   3648/3849 avis traités
+[16:06:59]   3712/3849 avis traités
+[16:07:14]   3776/3849 avis traités
+[16:07:29]   3840/3849 avis traités
+[16:07:34]   3849/3849 avis traités
+[16:07:35] Validation
+/Users/bryan/wizz-air-project/.claude/worktrees/setup-contract/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/bryan/wizz-air-project/.claude/worktrees/setup-contract/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/bryan/wizz-air-project/.claude/worktrees/setup-contract/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/bryan/wizz-air-project/.claude/worktrees/setup-contract/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/bryan/wizz-air-project/.claude/worktrees/setup-contract/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+[16:08:23] Divergences
+[16:08:23] Aspects
+[16:08:28] Figures
+[16:08:35] Terminé en 391 s (inférence cumulée 311 s)
+             method    n  accuracy  macro_f1    kappa  spearman_with_rating
+transformer_roberta 3849  0.842816  0.656354 0.687043              0.728411
+      lexicon_vader 3849  0.784879  0.548097 0.580813              0.663655
+   tfidf_logreg_cv5 3849  0.875032  0.674195 0.742777              0.796568

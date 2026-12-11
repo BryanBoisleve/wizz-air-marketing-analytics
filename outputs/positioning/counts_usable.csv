@@ -1,0 +1,40 @@
+airline,group,period,n_reviews,n_all_map_subratings,n_with_any_subrating,small_n
+Ryanair,low_cost,all,1984,1381,1982,FALSE
+British Airways,network,all,1791,1383,1791,FALSE
+Turkish Airlines,network,all,1700,1270,1700,FALSE
+Lufthansa,network,all,1485,998,1485,FALSE
+easyJet,low_cost,all,1330,899,1330,FALSE
+Wizz Air,focal,all,1178,865,1178,FALSE
+Norwegian,low_cost,all,1109,704,1108,FALSE
+Vueling,low_cost,all,1068,788,1068,FALSE
+Air France,network,all,814,555,814,FALSE
+LOT Polish Airlines,network,all,521,375,521,FALSE
+Jet2,low_cost,all,509,213,509,FALSE
+Austrian Airlines,network,all,485,303,485,FALSE
+Volotea,low_cost,all,249,214,249,FALSE
+Ryanair,low_cost,pre_covid,1791,1202,1789,FALSE
+British Airways,network,pre_covid,1626,1240,1626,FALSE
+Turkish Airlines,network,pre_covid,1411,1022,1411,FALSE
+easyJet,low_cost,pre_covid,1193,776,1193,FALSE
+Lufthansa,network,pre_covid,1162,701,1162,FALSE
+Norwegian,low_cost,pre_covid,1086,686,1085,FALSE
+Vueling,low_cost,pre_covid,1007,739,1007,FALSE
+Wizz Air,focal,pre_covid,934,669,934,FALSE
+Air France,network,pre_covid,700,451,700,FALSE
+Jet2,low_cost,pre_covid,487,193,487,FALSE
+LOT Polish Airlines,network,pre_covid,428,296,428,FALSE
+Austrian Airlines,network,pre_covid,397,227,397,FALSE
+Volotea,low_cost,pre_covid,152,126,152,FALSE
+Lufthansa,network,post_covid,323,297,323,FALSE
+Turkish Airlines,network,post_covid,289,248,289,FALSE
+Wizz Air,focal,post_covid,244,196,244,FALSE
+Ryanair,low_cost,post_covid,193,179,193,FALSE
+British Airways,network,post_covid,165,143,165,FALSE
+easyJet,low_cost,post_covid,137,123,137,FALSE
+Air France,network,post_covid,114,104,114,FALSE
+Volotea,low_cost,post_covid,97,88,97,FALSE
+LOT Polish Airlines,network,post_covid,93,79,93,FALSE
+Austrian Airlines,network,post_covid,88,76,88,FALSE
+Vueling,low_cost,post_covid,61,49,61,FALSE
+Norwegian,low_cost,post_covid,23,18,23,TRUE
+Jet2,low_cost,post_covid,22,20,22,TRUE

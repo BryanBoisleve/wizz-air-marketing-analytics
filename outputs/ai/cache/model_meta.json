@@ -1,0 +1,8 @@
+{
+  "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+  "device": "mps",
+  "head_tokens": 255,
+  "tail_tokens": 255,
+  "seconds": 311.24739146232605,
+  "n_truncated": 95
+}
