@@ -4,3 +4,4 @@ data/raw/
 .RData
 __pycache__/
 .DS_Store
+.venv/

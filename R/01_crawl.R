@@ -2,7 +2,7 @@
 # Usage : Rscript R/01_crawl.R [max_pages_par_compagnie]   (sans argument : tout crawler)
 # - Un CSV brut par compagnie dans data/raw/ ; une compagnie déjà crawlée n'est PAS recrawlée.
 # - Pause entre requêtes. Les noms d'auteurs ne sont pas conservés (pseudonymes, inutiles).
-suppressPackageStartupMessages({library(rvest); library(dplyr); library(purrr); library(stringr); library(readr)})
+suppressPackageStartupMessages({library(rvest); library(dplyr); library(purrr); library(stringr); library(readr); library(tibble)})
 
 BASE <- "http://www.appliedmarketinganalytics.com"
 PAUSE <- 2.5
