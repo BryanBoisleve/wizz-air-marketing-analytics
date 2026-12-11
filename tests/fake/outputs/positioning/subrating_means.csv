@@ -1,0 +1,274 @@
+"airline","group","period","subrating","mean","n"
+"Wizz Air","focal","all","sub_seat_comfort",2.60416666666667,144
+"easyJet","low_cost","all","sub_seat_comfort",3.44444444444444,72
+"Jet2","low_cost","all","sub_seat_comfort",3.76923076923077,91
+"Norwegian","low_cost","all","sub_seat_comfort",3.33333333333333,75
+"Ryanair","low_cost","all","sub_seat_comfort",2.94736842105263,95
+"Volotea","low_cost","all","sub_seat_comfort",2.92222222222222,90
+"Vueling","low_cost","all","sub_seat_comfort",2.84615384615385,91
+"Air France","network","all","sub_seat_comfort",3.32038834951456,103
+"Austrian Airlines","network","all","sub_seat_comfort",3.63855421686747,83
+"British Airways","network","all","sub_seat_comfort",3.45744680851064,94
+"LOT Polish Airlines","network","all","sub_seat_comfort",3.45833333333333,72
+"Lufthansa","network","all","sub_seat_comfort",3.72527472527473,91
+"Turkish Airlines","network","all","sub_seat_comfort",3.56989247311828,93
+"Wizz Air","focal","all","sub_cabin_staff_service",2.6044776119403,134
+"easyJet","low_cost","all","sub_cabin_staff_service",3.31506849315068,73
+"Jet2","low_cost","all","sub_cabin_staff_service",3.75268817204301,93
+"Norwegian","low_cost","all","sub_cabin_staff_service",3.41666666666667,84
+"Ryanair","low_cost","all","sub_cabin_staff_service",2.73684210526316,95
+"Volotea","low_cost","all","sub_cabin_staff_service",3.17241379310345,87
+"Vueling","low_cost","all","sub_cabin_staff_service",2.78350515463918,97
+"Air France","network","all","sub_cabin_staff_service",3.18269230769231,104
+"Austrian Airlines","network","all","sub_cabin_staff_service",3.59036144578313,83
+"British Airways","network","all","sub_cabin_staff_service",3.29787234042553,94
+"LOT Polish Airlines","network","all","sub_cabin_staff_service",3.33802816901408,71
+"Lufthansa","network","all","sub_cabin_staff_service",3.64044943820225,89
+"Turkish Airlines","network","all","sub_cabin_staff_service",3.58241758241758,91
+"Wizz Air","focal","all","sub_ground_service",2.54477611940298,134
+"easyJet","low_cost","all","sub_ground_service",3.36619718309859,71
+"Jet2","low_cost","all","sub_ground_service",3.67073170731707,82
+"Norwegian","low_cost","all","sub_ground_service",3.38271604938272,81
+"Ryanair","low_cost","all","sub_ground_service",2.59782608695652,92
+"Volotea","low_cost","all","sub_ground_service",3.13333333333333,90
+"Vueling","low_cost","all","sub_ground_service",2.91489361702128,94
+"Air France","network","all","sub_ground_service",3.23711340206186,97
+"Austrian Airlines","network","all","sub_ground_service",3.5,82
+"British Airways","network","all","sub_ground_service",3.48936170212766,94
+"LOT Polish Airlines","network","all","sub_ground_service",3.609375,64
+"Lufthansa","network","all","sub_ground_service",3.42528735632184,87
+"Turkish Airlines","network","all","sub_ground_service",3.44791666666667,96
+"Wizz Air","focal","all","sub_value_for_money",2.69230769230769,143
+"easyJet","low_cost","all","sub_value_for_money",3.26760563380282,71
+"Jet2","low_cost","all","sub_value_for_money",3.74712643678161,87
+"Norwegian","low_cost","all","sub_value_for_money",3.16049382716049,81
+"Ryanair","low_cost","all","sub_value_for_money",2.71739130434783,92
+"Volotea","low_cost","all","sub_value_for_money",3.08045977011494,87
+"Vueling","low_cost","all","sub_value_for_money",2.77777777777778,90
+"Air France","network","all","sub_value_for_money",3.19,100
+"Austrian Airlines","network","all","sub_value_for_money",3.68604651162791,86
+"British Airways","network","all","sub_value_for_money",3.51612903225806,93
+"LOT Polish Airlines","network","all","sub_value_for_money",3.61111111111111,72
+"Lufthansa","network","all","sub_value_for_money",3.56179775280899,89
+"Turkish Airlines","network","all","sub_value_for_money",3.38709677419355,93
+"Wizz Air","focal","all","sub_food_beverages",2.64473684210526,76
+"easyJet","low_cost","all","sub_food_beverages",3.42857142857143,35
+"Jet2","low_cost","all","sub_food_beverages",3.83333333333333,30
+"Norwegian","low_cost","all","sub_food_beverages",3.09756097560976,41
+"Ryanair","low_cost","all","sub_food_beverages",2.7,40
+"Volotea","low_cost","all","sub_food_beverages",2.97297297297297,37
+"Vueling","low_cost","all","sub_food_beverages",2.85365853658537,41
+"Air France","network","all","sub_food_beverages",3.15686274509804,102
+"Austrian Airlines","network","all","sub_food_beverages",3.74418604651163,86
+"British Airways","network","all","sub_food_beverages",3.40909090909091,88
+"LOT Polish Airlines","network","all","sub_food_beverages",3.52941176470588,68
+"Lufthansa","network","all","sub_food_beverages",3.55681818181818,88
+"Turkish Airlines","network","all","sub_food_beverages",3.5,92
+"Wizz Air","focal","all","sub_inflight_entertainment",2.2,15
+"easyJet","low_cost","all","sub_inflight_entertainment",3.75,4
+"Jet2","low_cost","all","sub_inflight_entertainment",3.75,8
+"Norwegian","low_cost","all","sub_inflight_entertainment",3.44444444444444,9
+"Ryanair","low_cost","all","sub_inflight_entertainment",3.28571428571429,7
+"Volotea","low_cost","all","sub_inflight_entertainment",2.6,10
+"Vueling","low_cost","all","sub_inflight_entertainment",3.28571428571429,7
+"Air France","network","all","sub_inflight_entertainment",3.27586206896552,87
+"Austrian Airlines","network","all","sub_inflight_entertainment",3.72058823529412,68
+"British Airways","network","all","sub_inflight_entertainment",3.36470588235294,85
+"LOT Polish Airlines","network","all","sub_inflight_entertainment",3.54838709677419,62
+"Lufthansa","network","all","sub_inflight_entertainment",3.64102564102564,78
+"Turkish Airlines","network","all","sub_inflight_entertainment",3.30487804878049,82
+"Wizz Air","focal","all","sub_wifi_connectivity",1.75,4
+"easyJet","low_cost","all","sub_wifi_connectivity",2.5,2
+"Jet2","low_cost","all","sub_wifi_connectivity",NA,0
+"Norwegian","low_cost","all","sub_wifi_connectivity",3.71428571428571,7
+"Ryanair","low_cost","all","sub_wifi_connectivity",2,2
+"Volotea","low_cost","all","sub_wifi_connectivity",3.25,4
+"Vueling","low_cost","all","sub_wifi_connectivity",2.6,5
+"Air France","network","all","sub_wifi_connectivity",3.08928571428571,56
+"Austrian Airlines","network","all","sub_wifi_connectivity",3.5531914893617,47
+"British Airways","network","all","sub_wifi_connectivity",3.19672131147541,61
+"LOT Polish Airlines","network","all","sub_wifi_connectivity",3.17142857142857,35
+"Lufthansa","network","all","sub_wifi_connectivity",3.59183673469388,49
+"Turkish Airlines","network","all","sub_wifi_connectivity",3.52083333333333,48
+"Wizz Air","focal","pre_covid","sub_seat_comfort",2.8,50
+"easyJet","low_cost","pre_covid","sub_seat_comfort",3.82608695652174,23
+"Jet2","low_cost","pre_covid","sub_seat_comfort",3.85,40
+"Norwegian","low_cost","pre_covid","sub_seat_comfort",3.65217391304348,23
+"Ryanair","low_cost","pre_covid","sub_seat_comfort",3.19444444444444,36
+"Volotea","low_cost","pre_covid","sub_seat_comfort",3.2962962962963,27
+"Vueling","low_cost","pre_covid","sub_seat_comfort",3.11764705882353,34
+"Air France","network","pre_covid","sub_seat_comfort",3.54545454545455,33
+"Austrian Airlines","network","pre_covid","sub_seat_comfort",3.90625,32
+"British Airways","network","pre_covid","sub_seat_comfort",3.68888888888889,45
+"LOT Polish Airlines","network","pre_covid","sub_seat_comfort",3.56666666666667,30
+"Lufthansa","network","pre_covid","sub_seat_comfort",4.12820512820513,39
+"Turkish Airlines","network","pre_covid","sub_seat_comfort",4.10714285714286,28
+"Wizz Air","focal","pre_covid","sub_cabin_staff_service",2.95833333333333,48
+"easyJet","low_cost","pre_covid","sub_cabin_staff_service",3.45833333333333,24
+"Jet2","low_cost","pre_covid","sub_cabin_staff_service",4.02564102564103,39
+"Norwegian","low_cost","pre_covid","sub_cabin_staff_service",3.56666666666667,30
+"Ryanair","low_cost","pre_covid","sub_cabin_staff_service",2.93939393939394,33
+"Volotea","low_cost","pre_covid","sub_cabin_staff_service",3.30769230769231,26
+"Vueling","low_cost","pre_covid","sub_cabin_staff_service",3.02777777777778,36
+"Air France","network","pre_covid","sub_cabin_staff_service",3.08333333333333,36
+"Austrian Airlines","network","pre_covid","sub_cabin_staff_service",3.64516129032258,31
+"British Airways","network","pre_covid","sub_cabin_staff_service",3.51162790697674,43
+"LOT Polish Airlines","network","pre_covid","sub_cabin_staff_service",3.67857142857143,28
+"Lufthansa","network","pre_covid","sub_cabin_staff_service",3.86111111111111,36
+"Turkish Airlines","network","pre_covid","sub_cabin_staff_service",3.89655172413793,29
+"Wizz Air","focal","pre_covid","sub_ground_service",2.8,50
+"easyJet","low_cost","pre_covid","sub_ground_service",3.48,25
+"Jet2","low_cost","pre_covid","sub_ground_service",3.71052631578947,38
+"Norwegian","low_cost","pre_covid","sub_ground_service",3.64285714285714,28
+"Ryanair","low_cost","pre_covid","sub_ground_service",2.73529411764706,34
+"Volotea","low_cost","pre_covid","sub_ground_service",3.39285714285714,28
+"Vueling","low_cost","pre_covid","sub_ground_service",3.12903225806452,31
+"Air France","network","pre_covid","sub_ground_service",3.33333333333333,33
+"Austrian Airlines","network","pre_covid","sub_ground_service",3.87096774193548,31
+"British Airways","network","pre_covid","sub_ground_service",3.62222222222222,45
+"LOT Polish Airlines","network","pre_covid","sub_ground_service",3.85185185185185,27
+"Lufthansa","network","pre_covid","sub_ground_service",3.56756756756757,37
+"Turkish Airlines","network","pre_covid","sub_ground_service",3.8,30
+"Wizz Air","focal","pre_covid","sub_value_for_money",2.90196078431373,51
+"easyJet","low_cost","pre_covid","sub_value_for_money",3.52,25
+"Jet2","low_cost","pre_covid","sub_value_for_money",3.91891891891892,37
+"Norwegian","low_cost","pre_covid","sub_value_for_money",3.36666666666667,30
+"Ryanair","low_cost","pre_covid","sub_value_for_money",2.875,32
+"Volotea","low_cost","pre_covid","sub_value_for_money",3.42857142857143,28
+"Vueling","low_cost","pre_covid","sub_value_for_money",3.17647058823529,34
+"Air France","network","pre_covid","sub_value_for_money",3.44117647058824,34
+"Austrian Airlines","network","pre_covid","sub_value_for_money",3.65625,32
+"British Airways","network","pre_covid","sub_value_for_money",3.81395348837209,43
+"LOT Polish Airlines","network","pre_covid","sub_value_for_money",4.03333333333333,30
+"Lufthansa","network","pre_covid","sub_value_for_money",3.82352941176471,34
+"Turkish Airlines","network","pre_covid","sub_value_for_money",3.72413793103448,29
+"Wizz Air","focal","pre_covid","sub_food_beverages",2.67857142857143,28
+"easyJet","low_cost","pre_covid","sub_food_beverages",3.45454545454545,11
+"Jet2","low_cost","pre_covid","sub_food_beverages",4,13
+"Norwegian","low_cost","pre_covid","sub_food_beverages",3.46666666666667,15
+"Ryanair","low_cost","pre_covid","sub_food_beverages",2.57142857142857,14
+"Volotea","low_cost","pre_covid","sub_food_beverages",3,9
+"Vueling","low_cost","pre_covid","sub_food_beverages",3.29411764705882,17
+"Air France","network","pre_covid","sub_food_beverages",3.17142857142857,35
+"Austrian Airlines","network","pre_covid","sub_food_beverages",3.6875,32
+"British Airways","network","pre_covid","sub_food_beverages",3.53488372093023,43
+"LOT Polish Airlines","network","pre_covid","sub_food_beverages",3.75862068965517,29
+"Lufthansa","network","pre_covid","sub_food_beverages",3.97058823529412,34
+"Turkish Airlines","network","pre_covid","sub_food_beverages",3.96296296296296,27
+"Wizz Air","focal","pre_covid","sub_inflight_entertainment",3,4
+"easyJet","low_cost","pre_covid","sub_inflight_entertainment",4,2
+"Jet2","low_cost","pre_covid","sub_inflight_entertainment",3,1
+"Norwegian","low_cost","pre_covid","sub_inflight_entertainment",3,3
+"Ryanair","low_cost","pre_covid","sub_inflight_entertainment",3.33333333333333,3
+"Volotea","low_cost","pre_covid","sub_inflight_entertainment",2.5,2
+"Vueling","low_cost","pre_covid","sub_inflight_entertainment",1.5,2
+"Air France","network","pre_covid","sub_inflight_entertainment",3.32142857142857,28
+"Austrian Airlines","network","pre_covid","sub_inflight_entertainment",3.60869565217391,23
+"British Airways","network","pre_covid","sub_inflight_entertainment",3.68292682926829,41
+"LOT Polish Airlines","network","pre_covid","sub_inflight_entertainment",3.67857142857143,28
+"Lufthansa","network","pre_covid","sub_inflight_entertainment",4.125,32
+"Turkish Airlines","network","pre_covid","sub_inflight_entertainment",3.79166666666667,24
+"Wizz Air","focal","pre_covid","sub_wifi_connectivity",NA,0
+"easyJet","low_cost","pre_covid","sub_wifi_connectivity",3,1
+"Jet2","low_cost","pre_covid","sub_wifi_connectivity",NA,0
+"Norwegian","low_cost","pre_covid","sub_wifi_connectivity",4.33333333333333,3
+"Ryanair","low_cost","pre_covid","sub_wifi_connectivity",1,1
+"Volotea","low_cost","pre_covid","sub_wifi_connectivity",5,1
+"Vueling","low_cost","pre_covid","sub_wifi_connectivity",3,3
+"Air France","network","pre_covid","sub_wifi_connectivity",3.33333333333333,18
+"Austrian Airlines","network","pre_covid","sub_wifi_connectivity",3.55555555555556,18
+"British Airways","network","pre_covid","sub_wifi_connectivity",3.40740740740741,27
+"LOT Polish Airlines","network","pre_covid","sub_wifi_connectivity",3.25,16
+"Lufthansa","network","pre_covid","sub_wifi_connectivity",3.85,20
+"Turkish Airlines","network","pre_covid","sub_wifi_connectivity",4,15
+"Wizz Air","focal","post_covid","sub_seat_comfort",2.5,94
+"easyJet","low_cost","post_covid","sub_seat_comfort",3.26530612244898,49
+"Jet2","low_cost","post_covid","sub_seat_comfort",3.70588235294118,51
+"Norwegian","low_cost","post_covid","sub_seat_comfort",3.19230769230769,52
+"Ryanair","low_cost","post_covid","sub_seat_comfort",2.79661016949153,59
+"Volotea","low_cost","post_covid","sub_seat_comfort",2.76190476190476,63
+"Vueling","low_cost","post_covid","sub_seat_comfort",2.68421052631579,57
+"Air France","network","post_covid","sub_seat_comfort",3.21428571428571,70
+"Austrian Airlines","network","post_covid","sub_seat_comfort",3.47058823529412,51
+"British Airways","network","post_covid","sub_seat_comfort",3.24489795918367,49
+"LOT Polish Airlines","network","post_covid","sub_seat_comfort",3.38095238095238,42
+"Lufthansa","network","post_covid","sub_seat_comfort",3.42307692307692,52
+"Turkish Airlines","network","post_covid","sub_seat_comfort",3.33846153846154,65
+"Wizz Air","focal","post_covid","sub_cabin_staff_service",2.40697674418605,86
+"easyJet","low_cost","post_covid","sub_cabin_staff_service",3.24489795918367,49
+"Jet2","low_cost","post_covid","sub_cabin_staff_service",3.55555555555556,54
+"Norwegian","low_cost","post_covid","sub_cabin_staff_service",3.33333333333333,54
+"Ryanair","low_cost","post_covid","sub_cabin_staff_service",2.62903225806452,62
+"Volotea","low_cost","post_covid","sub_cabin_staff_service",3.11475409836066,61
+"Vueling","low_cost","post_covid","sub_cabin_staff_service",2.63934426229508,61
+"Air France","network","post_covid","sub_cabin_staff_service",3.23529411764706,68
+"Austrian Airlines","network","post_covid","sub_cabin_staff_service",3.55769230769231,52
+"British Airways","network","post_covid","sub_cabin_staff_service",3.11764705882353,51
+"LOT Polish Airlines","network","post_covid","sub_cabin_staff_service",3.11627906976744,43
+"Lufthansa","network","post_covid","sub_cabin_staff_service",3.49056603773585,53
+"Turkish Airlines","network","post_covid","sub_cabin_staff_service",3.43548387096774,62
+"Wizz Air","focal","post_covid","sub_ground_service",2.39285714285714,84
+"easyJet","low_cost","post_covid","sub_ground_service",3.30434782608696,46
+"Jet2","low_cost","post_covid","sub_ground_service",3.63636363636364,44
+"Norwegian","low_cost","post_covid","sub_ground_service",3.24528301886792,53
+"Ryanair","low_cost","post_covid","sub_ground_service",2.51724137931034,58
+"Volotea","low_cost","post_covid","sub_ground_service",3.01612903225806,62
+"Vueling","low_cost","post_covid","sub_ground_service",2.80952380952381,63
+"Air France","network","post_covid","sub_ground_service",3.1875,64
+"Austrian Airlines","network","post_covid","sub_ground_service",3.27450980392157,51
+"British Airways","network","post_covid","sub_ground_service",3.36734693877551,49
+"LOT Polish Airlines","network","post_covid","sub_ground_service",3.43243243243243,37
+"Lufthansa","network","post_covid","sub_ground_service",3.32,50
+"Turkish Airlines","network","post_covid","sub_ground_service",3.28787878787879,66
+"Wizz Air","focal","post_covid","sub_value_for_money",2.57608695652174,92
+"easyJet","low_cost","post_covid","sub_value_for_money",3.1304347826087,46
+"Jet2","low_cost","post_covid","sub_value_for_money",3.62,50
+"Norwegian","low_cost","post_covid","sub_value_for_money",3.03921568627451,51
+"Ryanair","low_cost","post_covid","sub_value_for_money",2.63333333333333,60
+"Volotea","low_cost","post_covid","sub_value_for_money",2.91525423728814,59
+"Vueling","low_cost","post_covid","sub_value_for_money",2.53571428571429,56
+"Air France","network","post_covid","sub_value_for_money",3.06060606060606,66
+"Austrian Airlines","network","post_covid","sub_value_for_money",3.7037037037037,54
+"British Airways","network","post_covid","sub_value_for_money",3.26,50
+"LOT Polish Airlines","network","post_covid","sub_value_for_money",3.30952380952381,42
+"Lufthansa","network","post_covid","sub_value_for_money",3.4,55
+"Turkish Airlines","network","post_covid","sub_value_for_money",3.234375,64
+"Wizz Air","focal","post_covid","sub_food_beverages",2.625,48
+"easyJet","low_cost","post_covid","sub_food_beverages",3.41666666666667,24
+"Jet2","low_cost","post_covid","sub_food_beverages",3.70588235294118,17
+"Norwegian","low_cost","post_covid","sub_food_beverages",2.88461538461538,26
+"Ryanair","low_cost","post_covid","sub_food_beverages",2.76923076923077,26
+"Volotea","low_cost","post_covid","sub_food_beverages",2.96428571428571,28
+"Vueling","low_cost","post_covid","sub_food_beverages",2.54166666666667,24
+"Air France","network","post_covid","sub_food_beverages",3.14925373134328,67
+"Austrian Airlines","network","post_covid","sub_food_beverages",3.77777777777778,54
+"British Airways","network","post_covid","sub_food_beverages",3.28888888888889,45
+"LOT Polish Airlines","network","post_covid","sub_food_beverages",3.35897435897436,39
+"Lufthansa","network","post_covid","sub_food_beverages",3.2962962962963,54
+"Turkish Airlines","network","post_covid","sub_food_beverages",3.30769230769231,65
+"Wizz Air","focal","post_covid","sub_inflight_entertainment",1.90909090909091,11
+"easyJet","low_cost","post_covid","sub_inflight_entertainment",3.5,2
+"Jet2","low_cost","post_covid","sub_inflight_entertainment",3.85714285714286,7
+"Norwegian","low_cost","post_covid","sub_inflight_entertainment",3.66666666666667,6
+"Ryanair","low_cost","post_covid","sub_inflight_entertainment",3.25,4
+"Volotea","low_cost","post_covid","sub_inflight_entertainment",2.625,8
+"Vueling","low_cost","post_covid","sub_inflight_entertainment",4,5
+"Air France","network","post_covid","sub_inflight_entertainment",3.25423728813559,59
+"Austrian Airlines","network","post_covid","sub_inflight_entertainment",3.77777777777778,45
+"British Airways","network","post_covid","sub_inflight_entertainment",3.06818181818182,44
+"LOT Polish Airlines","network","post_covid","sub_inflight_entertainment",3.44117647058824,34
+"Lufthansa","network","post_covid","sub_inflight_entertainment",3.30434782608696,46
+"Turkish Airlines","network","post_covid","sub_inflight_entertainment",3.10344827586207,58
+"Wizz Air","focal","post_covid","sub_wifi_connectivity",1.75,4
+"easyJet","low_cost","post_covid","sub_wifi_connectivity",2,1
+"Jet2","low_cost","post_covid","sub_wifi_connectivity",NA,0
+"Norwegian","low_cost","post_covid","sub_wifi_connectivity",3.25,4
+"Ryanair","low_cost","post_covid","sub_wifi_connectivity",3,1
+"Volotea","low_cost","post_covid","sub_wifi_connectivity",2.66666666666667,3
+"Vueling","low_cost","post_covid","sub_wifi_connectivity",2,2
+"Air France","network","post_covid","sub_wifi_connectivity",2.97368421052632,38
+"Austrian Airlines","network","post_covid","sub_wifi_connectivity",3.55172413793103,29
+"British Airways","network","post_covid","sub_wifi_connectivity",3.02941176470588,34
+"LOT Polish Airlines","network","post_covid","sub_wifi_connectivity",3.10526315789474,19
+"Lufthansa","network","post_covid","sub_wifi_connectivity",3.41379310344828,29
+"Turkish Airlines","network","post_covid","sub_wifi_connectivity",3.3030303030303,33

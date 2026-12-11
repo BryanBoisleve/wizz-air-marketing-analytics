@@ -1,14 +1,14 @@
-airline,group,role
-Wizz Air,focal,focal
-Ryanair,low_cost,competitor
-easyJet,low_cost,competitor
-Vueling,low_cost,competitor
-Volotea,low_cost,competitor
-Norwegian,low_cost,competitor
-Jet2,low_cost,competitor
-LOT Polish Airlines,network,competitor
-Lufthansa,network,competitor
-British Airways,network,competitor
-Austrian Airlines,network,competitor
-Turkish Airlines,network,competitor
-Air France,network,competitor
+airline,slug,group,role
+Wizz Air,wizz-air,focal,focal
+Ryanair,ryanair,low_cost,competitor
+easyJet,easyjet,low_cost,competitor
+Vueling,vueling-airlines,low_cost,competitor
+Volotea,volotea,low_cost,competitor
+Norwegian,norwegian,low_cost,competitor
+Jet2,jet2-com,low_cost,competitor
+LOT Polish Airlines,lot-polish-airlines,network,competitor
+Lufthansa,lufthansa,network,competitor
+British Airways,british-airways,network,competitor
+Austrian Airlines,austrian-airlines,network,competitor
+Turkish Airlines,turkish-airlines,network,competitor
+Air France,air-france,network,competitor

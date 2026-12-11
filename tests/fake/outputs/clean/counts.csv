@@ -1,0 +1,27 @@
+"airline","period","n"
+"Air France","post_covid",71
+"Austrian Airlines","post_covid",55
+"British Airways","post_covid",52
+"easyJet","post_covid",54
+"Jet2","post_covid",56
+"LOT Polish Airlines","post_covid",44
+"Lufthansa","post_covid",57
+"Norwegian","post_covid",60
+"Ryanair","post_covid",69
+"Turkish Airlines","post_covid",68
+"Volotea","post_covid",66
+"Vueling","post_covid",65
+"Wizz Air","post_covid",102
+"Air France","pre_covid",36
+"Austrian Airlines","pre_covid",33
+"British Airways","pre_covid",46
+"easyJet","pre_covid",27
+"Jet2","pre_covid",43
+"LOT Polish Airlines","pre_covid",31
+"Lufthansa","pre_covid",39
+"Norwegian","pre_covid",31
+"Ryanair","pre_covid",38
+"Turkish Airlines","pre_covid",31
+"Volotea","pre_covid",30
+"Vueling","pre_covid",38
+"Wizz Air","pre_covid",58

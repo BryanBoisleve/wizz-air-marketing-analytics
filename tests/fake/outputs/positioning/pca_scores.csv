@@ -1,0 +1,79 @@
+"airline","group","period","method","x","y"
+"Wizz Air","focal","all","pca_relative",-5.2224965565509,-0.123664769209195
+"easyJet","low_cost","all","pca_relative",0.131787270424844,1.6411705268048
+"Jet2","low_cost","all","pca_relative",2.38103162396972,1.27968283164415
+"Norwegian","low_cost","all","pca_relative",1.03428605056469,-1.25495794209105
+"Ryanair","low_cost","all","pca_relative",-3.49332115751673,1.07920916079932
+"Volotea","low_cost","all","pca_relative",-1.17948214745007,-1.84328444254343
+"Vueling","low_cost","all","pca_relative",-2.34143760268588,0.0579755575606997
+"Air France","network","all","pca_relative",-0.142544794770576,-0.30829788480309
+"Austrian Airlines","network","all","pca_relative",2.54490720539849,0.0848655715549918
+"British Airways","network","all","pca_relative",0.969333163652028,-0.0674541605160244
+"LOT Polish Airlines","network","all","pca_relative",1.40581447925984,0.325959894332012
+"Lufthansa","network","all","pca_relative",2.31642855054322,-0.197096310785497
+"Turkish Airlines","network","all","pca_relative",1.59569391516133,-0.674108032747691
+"Wizz Air","focal","all","means",-4.97343398794371,-0.248313202484747
+"easyJet","low_cost","all","means",0.545333038874482,1.23956601785719
+"Jet2","low_cost","all","means",2.90365299717512,0.67846678622419
+"Norwegian","low_cost","all","means",0.524200217333013,-0.785121149604309
+"Ryanair","low_cost","all","means",-3.40395486316603,1.15044380259853
+"Volotea","low_cost","all","means",-1.52755625200557,-1.53587672950376
+"Vueling","low_cost","all","means",-2.57703350997428,0.36070805639728
+"Air France","network","all","means",-0.264595877203643,-0.161868529576218
+"Austrian Airlines","network","all","means",2.51383446023582,0.0483218684731379
+"British Airways","network","all","means",1.01618196665692,-0.141050030339156
+"LOT Polish Airlines","network","all","means",1.53558320478869,0.137257527444544
+"Lufthansa","network","all","means",2.22008622368452,-0.132458136045214
+"Turkish Airlines","network","all","means",1.48770238154467,-0.610076281441473
+"Wizz Air","focal","pre_covid","pca_relative",-2.09803414500272,-1.45195437239181
+"easyJet","low_cost","pre_covid","pca_relative",-0.0384459829648505,1.61497333045266
+"Jet2","low_cost","pre_covid","pca_relative",1.09398476475182,0.294997273507257
+"Norwegian","low_cost","pre_covid","pca_relative",1.21949268462666,-1.38839549420467
+"Ryanair","low_cost","pre_covid","pca_relative",-5.08818856670738,2.06262958488589
+"Volotea","low_cost","pre_covid","pca_relative",1.07204396739293,-3.29765811770483
+"Vueling","low_cost","pre_covid","pca_relative",-2.44518926040896,-2.38870844862809
+"Air France","network","pre_covid","pca_relative",-0.631694813856225,-0.0824056011231047
+"Austrian Airlines","network","pre_covid","pca_relative",1.12197685038038,0.710376339444529
+"British Airways","network","pre_covid","pca_relative",0.598026677663602,0.790251031395545
+"LOT Polish Airlines","network","pre_covid","pca_relative",0.824749910431745,1.14887602538297
+"Lufthansa","network","pre_covid","pca_relative",2.12609680081499,1.2993345305429
+"Turkish Airlines","network","pre_covid","pca_relative",2.245181112878,0.687683918440755
+"Wizz Air","focal","pre_covid","means",-3.62458807366772,-0.272557459194135
+"easyJet","low_cost","pre_covid","means",0.467332350918769,1.11646336967993
+"Jet2","low_cost","pre_covid","means",2.09831803396405,-0.322553442609502
+"Norwegian","low_cost","pre_covid","means",0.378612118193363,-0.995756825045779
+"Ryanair","low_cost","pre_covid","means",-3.87645057589009,2.17834861991875
+"Volotea","low_cost","pre_covid","means",-0.955078232851544,-2.00865495728534
+"Vueling","low_cost","pre_covid","means",-2.60945494722869,-1.36144795099564
+"Air France","network","pre_covid","means",-0.940664308239321,0.192697504910087
+"Austrian Airlines","network","pre_covid","means",1.56522688482579,0.170134581628571
+"British Airways","network","pre_covid","means",0.935855796939253,0.349031708986249
+"LOT Polish Airlines","network","pre_covid","means",1.67857545758205,0.267148190148766
+"Lufthansa","network","pre_covid","means",2.4024479455501,0.604260650342163
+"Turkish Airlines","network","pre_covid","means",2.479867549904,0.0828860095158757
+"Wizz Air","focal","post_covid","pca_relative",-5.10397642620775,1.25586133132914
+"easyJet","low_cost","post_covid","pca_relative",-0.207223873827144,-1.24263129784838
+"Jet2","low_cost","post_covid","pca_relative",2.60299322609521,-0.8071970059095
+"Norwegian","low_cost","post_covid","pca_relative",0.789054920004764,-0.393310223965318
+"Ryanair","low_cost","post_covid","pca_relative",-1.81744620579639,-0.056450515435058
+"Volotea","low_cost","post_covid","pca_relative",-1.55352162120378,1.06090155304025
+"Vueling","low_cost","post_covid","pca_relative",-2.40049586200032,-2.76637127741205
+"Air France","network","post_covid","pca_relative",0.241645394552327,0.212428093024249
+"Austrian Airlines","network","post_covid","pca_relative",2.97926886701679,0.193969418332382
+"British Airways","network","post_covid","pca_relative",0.493930319954557,0.710217456530091
+"LOT Polish Airlines","network","post_covid","pca_relative",1.17249575499421,0.0589758895600162
+"Lufthansa","network","post_covid","pca_relative",1.69017605181996,0.771758267422281
+"Turkish Airlines","network","post_covid","pca_relative",1.11309945459758,1.00184831133189
+"Wizz Air","focal","post_covid","means",-4.76845831188693,-1.34224713067997
+"easyJet","low_cost","post_covid","means",0.367443335593574,0.523651071217353
+"Jet2","low_cost","post_covid","means",3.05956960336483,0.410130344553388
+"Norwegian","low_cost","post_covid","means",0.401521474997221,0.64261122950328
+"Ryanair","low_cost","post_covid","means",-2.55259235377842,0.325056859767371
+"Volotea","low_cost","post_covid","means",-1.44057212504648,-0.874217954098547
+"Vueling","low_cost","post_covid","means",-2.89396181811402,2.15924124434526
+"Air France","network","post_covid","means",0.221290036877818,-0.0827301377589932
+"Austrian Airlines","network","post_covid","means",2.89307022722374,-0.149063855669834
+"British Airways","network","post_covid","means",0.642777872338044,-0.531999691843347
+"LOT Polish Airlines","network","post_covid","means",1.21068974957699,0.0193410575756441
+"Lufthansa","network","post_covid","means",1.68968358703787,-0.446514936828811
+"Turkish Airlines","network","post_covid","means",1.16953872181579,-0.653258100082796
