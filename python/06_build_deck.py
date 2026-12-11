@@ -275,14 +275,6 @@ image_slide(prs, nxt(), "Sur la carte, Wizz Air est collée à Vueling : le marc
             kicker="Résultats", source=SRC + " ACP relative sur écarts à la moyenne du marché.",
             notes="Limite à dire clairement : la carte est quasi unidimensionnelle. C'est un résultat honnête et non un défaut caché.")
 
-# 15 pré / post
-image_slide(prs, nxt(), "Tout le marché a perdu des points : Wizz Air perd 1,6 point, Lufthansa 3,2", P(FIG, "evolution_pre_post.png"),
-            takeaway=[f"Wizz Air : {fr(wz_pre.mean_rating,1)} avant, {fr(wz.mean_rating,1)} après.",
-                      "Elle était déjà la 2e plus basse avant le Covid (après Vueling).",
-                      "Seule Volotea progresse (petit effectif avant : 152 avis).",
-                      "Lecture : changement de niveau après 2021, pas seulement une crise propre à Wizz Air."],
-            kicker="Résultats", source=SRC + " Avant : avant juillet 2021.")
-
 # 16 drivers
 image_slide(prs, nxt(), "Équipage et assistance font monter la note ; annulations, service au sol et retards la font baisser", TF + "fig06_topic_drivers.png",
             takeaway=["Effet associé : +10 points de part d'un topic correspondent à l'écart de note indiqué (régression sur les 13 045 avis des concurrentes).",
@@ -290,29 +282,13 @@ image_slide(prs, nxt(), "Équipage et assistance font monter la note ; annulatio
                       "Les topics les plus négatifs : service au sol, annulations et remboursements, retards, bagages perdus."],
             kicker="Résultats", source="STM K = 10 ; régression note ~ topics (codage par déviation) ; outputs/topics/")
 
-# 17 écarts topics
-image_slide(prs, nxt(), "Les avis Wizz Air parlent plus d'annulations, de frais de bagages et de retards que ceux des concurrentes", P(FIG, "ecarts_topics_wizz.png"),
-            takeaway=[f"Annulations, remboursements, service client : {pc(t10.wizz_share)} du contenu des avis Wizz Air contre {pc(t10.competitor_share)}.",
-                      f"Retards : {pc(t7.wizz_share)} contre {pc(t7.competitor_share)}. Frais : {pc(t9.wizz_share)} contre {pc(t9.competitor_share)}. Bagages perdus : {pc(t8.wizz_share)} contre {pc(t8.competitor_share)}.",
-                      "Annulations et remboursements : 14,6 % avant le Covid, 31,1 % après.",
-                      "En miroir, l'équipage (T2) est 3,7 points moins présent : −0,33 point de note attendu (T10 : −0,27)."],
-            kicker="Résultats", source="Parts moyennes de topics par avis, post-Covid (244 avis Wizz Air, 1 605 avis concurrents). Part de contenu, pas taux d'incidents.")
-
 # 18 importance-performance
 image_slide(prs, nxt(), "Priorité : annulations, remboursements et service client ont le plus grand écart défavorable (+9 points)", P(FIG, "importance_performance.png"),
-            takeaway=["Axe horizontal : importance du topic pour la note ; axe vertical : écart de part avec les concurrentes.",
-                      "En haut : sujets négatifs dont Wizz Air parle plus que les autres (T10, T9, T7). À droite : équipage (T2) et assistance (T5), les plus associés à la note, mais moins présents chez Wizz Air.",
-                      "Les notes moyennes par topic dominant reposent sur peu d'avis chez Wizz Air."],
+            takeaway=["Horizontal : importance du topic. Vertical : écart de part avec les concurrentes.",
+                      "En haut : sujets négatifs plus présents chez Wizz Air (T10, T9, T7). À droite : équipage (T2) et assistance (T5), moins présents.",
+                      "Annulations et remboursements : 14,6 % du contenu avant le Covid, 31,1 % après.",
+                      "L'équipage (T2) est 3,7 points moins présent : −0,33 point de note attendu (T10 : −0,27). Petits effectifs par topic."],
             kicker="Résultats", source="outputs/topics/importance_performance.csv")
-
-# 19 texte vs sous-notes
-nc = cov[cov.iloc[:, -1].astype(str).str.upper() == "TRUE"].label.tolist()
-bullets_slide(prs, nxt(), "Le texte apporte ce que les sous-notes ne voient pas : annulations, retards, bagages, frais", [
-    f"Les 4 sous-notes expliquent {pc(r2['sous_notes_seules'])} de la variance de la note ; les topics seuls {pc(r2['topics_seuls'])} ; les deux ensemble {pc(r2['sous_notes_plus_topics'])}",
-    "Les sous-notes dominantes sont rapport qualité-prix (34 % de l'importance relative) et service au sol (27 %)",
-    f"{len(nc)} sujets importants n'ont aucune sous-note : " + "; ".join(x.lower() for x in nc),
-    "Lecture : une enquête de satisfaction à 4 questions passerait à côté des annulations, des retards et des frais"],
-    kicker="Résultats", size=19, source="outputs/topics/r2_text_vs_subratings.csv et topic_coverage.csv")
 
 # 20 IA aspects
 image_slide(prs, nxt(), "Annulations, retards et remboursements sont cités bien plus souvent dans les avis Wizz Air", AF + "aspects_mentions.png",
@@ -394,7 +370,41 @@ else:
         "Rafraîchissable : relancer le crawl et le nettoyage, puis recharger les données"], kicker="Recommandation", source="app/ (Shiny)")
 
 # ---------------- annexe
+def annex_block_0():
+    global n
+    image_slide(prs, nxt(), "Tout le marché a perdu des points : Wizz Air perd 1,6 point, Lufthansa 3,2", P(FIG, "evolution_pre_post.png"),
+                takeaway=[f"Wizz Air : {fr(wz_pre.mean_rating,1)} avant, {fr(wz.mean_rating,1)} après.",
+                          "Elle était déjà la 2e plus basse avant le Covid (après Vueling).",
+                          "Seule Volotea progresse (petit effectif avant : 152 avis).",
+                          "Lecture : changement de niveau après 2021, pas seulement une crise propre à Wizz Air."],
+                kicker="Annexe", source=SRC + " Avant : avant juillet 2021.")
+
+
+def annex_block_1():
+    global n
+    image_slide(prs, nxt(), "Les avis Wizz Air parlent plus d'annulations, de frais de bagages et de retards que ceux des concurrentes", P(FIG, "ecarts_topics_wizz.png"),
+                takeaway=[f"Annulations, remboursements, service client : {pc(t10.wizz_share)} du contenu des avis Wizz Air contre {pc(t10.competitor_share)}.",
+                          f"Retards : {pc(t7.wizz_share)} contre {pc(t7.competitor_share)}. Frais : {pc(t9.wizz_share)} contre {pc(t9.competitor_share)}. Bagages perdus : {pc(t8.wizz_share)} contre {pc(t8.competitor_share)}.",
+                          "Annulations et remboursements : 14,6 % avant le Covid, 31,1 % après.",
+                          "En miroir, l'équipage (T2) est 3,7 points moins présent : −0,33 point de note attendu (T10 : −0,27)."],
+                kicker="Annexe", source="Parts moyennes de topics par avis, post-Covid (244 avis Wizz Air, 1 605 avis concurrents). Part de contenu, pas taux d'incidents.")
+
+
+def annex_block_2():
+    global n
+    nc = cov[cov.iloc[:, -1].astype(str).str.upper() == "TRUE"].label.tolist()
+    bullets_slide(prs, nxt(), "Le texte apporte ce que les sous-notes ne voient pas : annulations, retards, bagages, frais", [
+        f"Les 4 sous-notes expliquent {pc(r2['sous_notes_seules'])} de la variance de la note ; les topics seuls {pc(r2['topics_seuls'])} ; les deux ensemble {pc(r2['sous_notes_plus_topics'])}",
+        "Les sous-notes dominantes sont rapport qualité-prix (34 % de l'importance relative) et service au sol (27 %)",
+        f"{len(nc)} sujets importants n'ont aucune sous-note : " + "; ".join(x.lower() for x in nc),
+        "Lecture : une enquête de satisfaction à 4 questions passerait à côté des annulations, des retards et des frais"],
+        kicker="Annexe", size=19, source="outputs/topics/r2_text_vs_subratings.csv et topic_coverage.csv")
+
+
 section_slide(prs, nxt(), "Annexe", "Détails méthodologiques et résultats complémentaires")
+annex_block_0()
+annex_block_1()
+annex_block_2()
 A = []
 def app(fn): A.append(fn)
 if len(dash_imgs) > 1:
