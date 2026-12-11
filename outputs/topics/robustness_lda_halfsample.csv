@@ -1,0 +1,11 @@
+topic,label,lda_topic,cor_lda,lda_top_terms,half_sample_cor,cor_theta_avg_vs_cov_prior,stable
+1,Repas et boissons à bord,9,0.852,"food, drink, meal, serv, servic, good, offer, water",0.914,0.996,TRUE
+2,Vol fluide et équipage aimable,4,0.892,"good, crew, friend, cabin_crew, comfort, nice, great, aircraft",0.827,0.987,TRUE
+3,Confort et divertissement long-courrier,3,0.214,"servic, experi, price, expect, year, better, disappoint, alway",0.629,0.992,FALSE
+4,Attribution des sièges et prix,5,0.835,"seat, plane, return, front, row, sit, aircraft, space",0.91,0.994,TRUE
+5,Assistance et attention aux passagers,6,0.634,"staff, help, passeng, travel, problem, rude, famili, peopl",0.551,0.991,TRUE
+6,"Personnel au sol, comptoir et documents",2,0.63,"board, check, gate, minut, passeng, airport, arriv, wait",0.115,0.995,FALSE
+7,"Retards, correspondances et attente",10,0.917,"hour, delay, airport, arriv, connect, wait, plane, due",0.966,0.996,TRUE
+8,Bagages perdus ou endommagés,1,0.71,"bag, luggag, never, baggag, worst, allow, carri, lost",0.912,0.998,TRUE
+9,Frais de bagages et d'embarquement,8,0.505,"book, pay, ticket, check, chang, money, charg, paid",0.91,0.996,TRUE
+10,"Annulations, remboursements et service client",7,0.836,"cancel, call, customer_servic, told, refund, receiv, email, book",0.978,0.998,TRUE

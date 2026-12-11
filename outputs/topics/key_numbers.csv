@@ -1,0 +1,14 @@
+metric,value
+n_competitor_docs,13045
+n_competitor_post,1605
+n_wizz_docs,1178
+n_wizz_post,244
+wizz_mean_rating_post,1.92213
+competitor_mean_rating_post,3.05607
+low_cost_mean_rating_post,3.53659
+wizz_share_satisfied_post,0.0901639
+competitor_share_satisfied_post,0.194393
+sum_rating_contribution,-0.734814
+vocab_size,2276
+n_bigrams,186
+K,10

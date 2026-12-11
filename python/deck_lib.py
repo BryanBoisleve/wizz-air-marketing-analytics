@@ -95,7 +95,7 @@ def bullets_slide(prs, n, title, bullets, kicker=None, source=None, size=20, not
         sub = b.startswith("  ")
         p.level = 1 if sub else 0
         p.space_after = Pt(9)
-        r = p.add_run(); r.text = ("– " if sub else "") + b.strip()
+        r = p.add_run(); r.text = ("- " if sub else "") + b.strip()
         r.font.size = Pt(size - 3 if sub else size); r.font.name = FONT
         r.font.color.rgb = MUTED if sub else INK
     _footer(s, n, source)
@@ -132,7 +132,10 @@ def table_slide(prs, n, title, header, rows, kicker=None, source=None, col_width
     s = _blank(prs)
     _title(s, title, kicker)
     nrows, ncols = len(rows) + 1, len(header)
-    gt = s.shapes.add_table(nrows, ncols, MARGIN, Inches(1.95), Inches(12.1), Inches(0.45) * nrows).table
+    rh = min(0.45, 4.85 / nrows)             # hauteur de ligne : tient dans la diapositive
+    if nrows > 9: size = min(size, 12)
+    gt = s.shapes.add_table(nrows, ncols, MARGIN, Inches(1.95), Inches(12.1), Inches(rh * nrows)).table
+    for ri in range(nrows): gt.rows[ri].height = Inches(rh)
     for j, h in enumerate(header):
         c = gt.cell(0, j); c.text = str(h)
         c.fill.solid(); c.fill.fore_color.rgb = INK
@@ -160,7 +163,7 @@ def stat_slide(prs, n, title, stats, kicker=None, source=None, notes=None):
     k = len(stats); w = 12.1 / k
     for i, (val, lab) in enumerate(stats):
         x = MARGIN + Inches(w * i)
-        _text(s, x, Inches(2.6), Inches(w - 0.2), Inches(1.4), val, 54, True, ACCENT)
+        _text(s, x, Inches(2.6), Inches(w - 0.2), Inches(1.4), val, 54 if len(val) <= 7 else 36, True, ACCENT)
         _text(s, x, Inches(4.1), Inches(w - 0.3), Inches(1.8), lab, 17, False, INK)
     _footer(s, n, source)
     if notes: s.notes_slide.notes_text_frame.text = notes

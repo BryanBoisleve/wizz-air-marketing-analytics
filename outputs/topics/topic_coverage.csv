@@ -1,0 +1,11 @@
+topic,label,natural_subrating,importance,coef_topics_only_same_sample,coef_after_subratings,p_after_subratings,share_of_effect_kept,best_subrating,max_abs_cor_subrating,cor_seat_comfort,cor_cabin_staff_service,cor_food_and_beverages,cor_inflight_entertainment,cor_ground_service,cor_value_for_money,cor_wifi_and_connectivity,not_covered
+1,Repas et boissons à bord,sub_food_and_beverages,0.125,-0.1248,-0.0556,7.87e-8,0.445,sub_ground_service,0.189,0.048,-0.042,-0.12,0.056,0.202,0.077,0.038,FALSE
+2,Vol fluide et équipage aimable,sub_cabin_staff_service,1,0.9019,0.2662,6.189999999999998e-159,0.295,sub_value_for_money,0.669,0.55,0.566,0.513,0.385,0.646,0.649,0.581,FALSE
+3,Confort et divertissement long-courrier,sub_seat_comfort / sub_inflight_entertainment,0.3231,0.2855,0.089,1.68e-20,0.312,sub_ground_service,0.357,0.143,0.24,0.241,0.266,0.368,0.303,0.268,FALSE
+4,Attribution des sièges et prix,aucune (partiellement sub_value_for_money),0.2686,-0.2643,-0.0856,7.1e-15,0.324,sub_seat_comfort,0.148,-0.159,-0.101,-0.181,-0.147,-0.011,-0.047,-0.128,TRUE
+5,Assistance et attention aux passagers,sub_cabin_staff_service / sub_ground_service,0.7437,0.6432,0.1802,1.94e-38,0.28,sub_value_for_money,0.264,0.218,0.216,0.162,0.085,0.254,0.29,0.133,FALSE
+6,"Personnel au sol, comptoir et documents",sub_ground_service,0.4164,-0.3451,-0.0952,4.9699999999999995e-24,0.276,sub_ground_service,0.389,-0.238,-0.303,-0.213,-0.183,-0.388,-0.341,-0.208,FALSE
+7,"Retards, correspondances et attente",aucune,0.3429,-0.2961,-0.0694,3.0900000000000003e-21,0.234,sub_ground_service,0.337,-0.218,-0.26,-0.22,-0.211,-0.329,-0.288,-0.187,TRUE
+8,Bagages perdus ou endommagés,aucune (partiellement sub_ground_service),0.329,-0.2902,-0.099,4.09e-25,0.341,sub_ground_service,0.253,-0.155,-0.162,-0.135,-0.109,-0.246,-0.227,-0.14,TRUE
+9,Frais de bagages et d'embarquement,aucune (partiellement sub_value_for_money),0.2489,-0.225,-0.0519,2.32e-9,0.231,sub_ground_service,0.195,-0.148,-0.149,-0.165,-0.185,-0.193,-0.154,-0.141,TRUE
+10,"Annulations, remboursements et service client",aucune,0.3358,-0.2851,-0.0788,2.1699999999999997e-24,0.276,sub_value_for_money,0.36,-0.281,-0.277,-0.247,-0.222,-0.339,-0.403,-0.23,TRUE

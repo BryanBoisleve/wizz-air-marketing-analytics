@@ -28,7 +28,10 @@ PERIOD_LAB <- c(all = "Toutes périodes", post_covid = "Post-Covid (mi-2021 et a
 SUB_LAB <- c(seat_comfort = "Confort du siège", cabin_staff_service = "Personnel de cabine",
              staff_service = "Personnel de cabine", ground_service = "Service au sol",
              value_for_money = "Rapport qualité-prix", food_beverages = "Repas et boissons",
-             inflight_entertainment = "Divertissement à bord", wifi_connectivity = "Wi-Fi et connectivité")
+             food_and_beverages = "Repas et boissons",
+             inflight_entertainment = "Divertissement à bord", wifi_connectivity = "Wi-Fi et connectivité",
+             wifi_and_connectivity = "Wi-Fi et connectivité")
+GROUP_COL_LAB <- setNames(c("#C6007E", "#1B9AAA", "#6C757D"), c("Wizz Air", "Low-cost", "Compagnies réseau"))
 
 sub_label <- function(x) {
   k <- sub("^sub_", "", x)
@@ -54,6 +57,8 @@ load_all <- function() {
     rev$overall_rating <- suppressWarnings(as.numeric(rev$overall_rating))
     for (s in sub_cols) rev[[s]] <- suppressWarnings(as.numeric(rev[[s]]))
     rev <- rev[!is.na(rev$overall_rating), , drop = FALSE]
+    # Le brief demande la classe Economy uniquement (même base que toutes les analyses).
+    if ("cabin" %in% names(rev)) rev <- rev[!is.na(rev$cabin) & rev$cabin == "Economy", , drop = FALSE]
     rev$cat <- factor(ifelse(rev$overall_rating >= SAT_MIN, "Satisfait",
                              ifelse(rev$overall_rating <= INSAT_MAX, "Insatisfait", "Neutre")),
                       levels = c("Insatisfait", "Neutre", "Satisfait"))
@@ -237,9 +242,10 @@ server <- function(input, output, session) {
     r
   })
   output$t1_vol <- renderPlotly({
-    x <- t1() %>% count(airline, group) %>% arrange(n) %>% mutate(airline = factor(airline, levels = airline))
-    plot_ly(x, x = ~n, y = ~airline, color = ~group, colors = GROUP_COL, type = "bar", orientation = "h",
-            text = ~paste0(airline, " : ", n, " avis"), hoverinfo = "text") %>%
+    x <- t1() %>% count(airline, group) %>% arrange(n) %>% mutate(airline = factor(airline, levels = airline),
+                                                                  groupe = unname(GROUP_LAB[group]))
+    plot_ly(x, x = ~n, y = ~airline, color = ~groupe, colors = GROUP_COL_LAB, type = "bar", orientation = "h",
+            text = ~paste0(airline, " : ", n, " avis"), hoverinfo = "text", textposition = "none") %>%
       layout(xaxis = list(title = "Nombre d'avis"), yaxis = list(title = "")) %>% style_plot()
   })
   output$t1_share <- renderPlotly({
@@ -248,13 +254,14 @@ server <- function(input, output, session) {
     ord <- c(setdiff(unique(x$airline), ord), ord)
     x$airline <- factor(x$airline, levels = ord)
     plot_ly(x, x = ~p, y = ~airline, color = ~cat, colors = CAT_COL, type = "bar", orientation = "h",
-            text = ~paste0(airline, ", ", cat, " : ", round(100 * p), " % (", n, " avis)"), hoverinfo = "text") %>%
+            text = ~paste0(airline, ", ", cat, " : ", round(100 * p), " % (", n, " avis)"), hoverinfo = "text", textposition = "none") %>%
       layout(barmode = "stack", xaxis = list(title = "Part des avis", tickformat = ".0%"), yaxis = list(title = "")) %>% style_plot()
   })
   output$t1_dist <- renderPlotly({
-    x <- t1() %>% mutate(note = round(overall_rating)) %>% count(group, note) %>% group_by(group) %>% mutate(p = n / sum(n)) %>% ungroup()
-    plot_ly(x, x = ~note, y = ~p, color = ~group, colors = GROUP_COL, type = "bar",
-            text = ~paste0(GROUP_LAB[group], ", note ", note, " : ", round(100 * p), " %"), hoverinfo = "text") %>%
+    x <- t1() %>% mutate(note = round(overall_rating)) %>% count(group, note) %>% group_by(group) %>% mutate(p = n / sum(n)) %>% ungroup() %>%
+      mutate(groupe = unname(GROUP_LAB[group]))
+    plot_ly(x, x = ~note, y = ~p, color = ~groupe, colors = GROUP_COL_LAB, type = "bar",
+            text = ~paste0(groupe, ", note ", note, " : ", round(100 * p), " %"), hoverinfo = "text", textposition = "none") %>%
       layout(barmode = "group", xaxis = list(title = "Note globale", dtick = 1), yaxis = list(title = "Part des avis", tickformat = ".0%")) %>% style_plot()
   })
   output$t1_time <- renderPlotly({
@@ -264,7 +271,7 @@ server <- function(input, output, session) {
     r$trim <- as.Date(sprintf("%s-%02d-01", format(r$review_date, "%Y"), (m - 1) %/% 3 * 3 + 1))
     x <- r %>% count(trim, group)
     plot_ly(x, x = ~trim, y = ~n, color = ~group, colors = GROUP_COL, type = "scatter", mode = "lines+markers",
-            text = ~paste0(GROUP_LAB[group], " : ", n, " avis"), hoverinfo = "text") %>%
+            text = ~paste0(GROUP_LAB[group], " : ", n, " avis"), hoverinfo = "text", textposition = "none") %>%
       layout(xaxis = list(title = ""), yaxis = list(title = "Avis par trimestre")) %>% style_plot()
   })
   output$t1_table <- renderDT({
@@ -366,7 +373,7 @@ server <- function(input, output, session) {
     plot_ly(dr, x = ~coef, y = ~label, type = "bar", orientation = "h",
             marker = list(color = ifelse(dr$coef < 0, "#C0392B", "#1B7F79")),
             error_x = list(type = "data", array = ~(1.96 * se), color = "#555"),
-            text = ~paste0(label, "<br>effet : ", round(coef, 2), " pt de note<br>p = ", signif(p_value, 2)), hoverinfo = "text") %>%
+            text = ~paste0(label, "<br>effet : ", round(coef, 2), " pt de note<br>p = ", signif(p_value, 2)), hoverinfo = "text", textposition = "none") %>%
       layout(xaxis = list(title = "Effet sur la note globale (barres : intervalle à 95 %)"), yaxis = list(title = "")) %>% style_plot()
   })
   output$t3_ip <- renderPlotly({
@@ -416,7 +423,7 @@ server <- function(input, output, session) {
   output$t4_dist <- renderPlotly({
     r <- pair(); x <- r %>% mutate(note = round(overall_rating)) %>% count(side, note) %>% group_by(side) %>% mutate(p = n / sum(n)) %>% ungroup()
     plot_ly(x, x = ~note, y = ~p, color = ~side, colors = SIDE_COL(input$t4_comp), type = "bar",
-            text = ~paste0(side, ", note ", note, " : ", round(100 * p), " %"), hoverinfo = "text") %>%
+            text = ~paste0(side, ", note ", note, " : ", round(100 * p), " %"), hoverinfo = "text", textposition = "none") %>%
       layout(barmode = "group", xaxis = list(title = "Note globale", dtick = 1), yaxis = list(title = "Part des avis", tickformat = ".0%")) %>% style_plot()
   })
   output$t4_subs <- renderPlotly({
@@ -424,7 +431,7 @@ server <- function(input, output, session) {
     x <- r %>% group_by(side) %>% summarise(across(all_of(sc), ~ mean(.x, na.rm = TRUE)), .groups = "drop") %>%
       pivot_longer(all_of(sc), names_to = "sub", values_to = "m") %>% mutate(lab = sub_label(sub), m = ifelse(is.nan(m), NA, m))
     plot_ly(x, x = ~m, y = ~lab, color = ~side, colors = SIDE_COL(input$t4_comp), type = "bar", orientation = "h",
-            text = ~paste0(side, ", ", lab, " : ", ifelse(is.na(m), "non renseignée", round(m, 2))), hoverinfo = "text") %>%
+            text = ~paste0(side, ", ", lab, " : ", ifelse(is.na(m), "non renseignée", round(m, 2))), hoverinfo = "text", textposition = "none") %>%
       layout(barmode = "group", xaxis = list(title = "Sous-note moyenne", range = c(0, 5)), yaxis = list(title = "", autorange = "reversed")) %>% style_plot()
   })
   output$t4_topics <- renderPlotly({
@@ -435,7 +442,7 @@ server <- function(input, output, session) {
     doc$side <- ifelse(doc$airline == input$t4_comp, input$t4_comp, "Wizz Air")
     s <- topic_shares(doc, dd$labels, by = "side")
     plot_ly(s, x = ~share, y = ~label, color = ~side, colors = SIDE_COL(input$t4_comp), type = "bar", orientation = "h",
-            text = ~paste0(side, ", ", label, " : ", pct(share)), hoverinfo = "text") %>%
+            text = ~paste0(side, ", ", label, " : ", pct(share)), hoverinfo = "text", textposition = "none") %>%
       layout(barmode = "group", xaxis = list(title = "Part moyenne du topic", tickformat = ".0%"), yaxis = list(title = "", autorange = "reversed")) %>% style_plot()
   })
   complaints <- function(r, who) {
@@ -507,7 +514,7 @@ server <- function(input, output, session) {
   output$sim_plot <- renderPlotly({
     dr <- sim()$dr %>% arrange(contrib) %>% mutate(label = factor(label, levels = label))
     plot_ly(dr, x = ~contrib, y = ~label, type = "bar", orientation = "h", marker = list(color = ifelse(dr$contrib < 0, "#C0392B", "#1B7F79")),
-            text = ~paste0(label, "<br>variation de part : ", sprintf("%+.0f", 100 * delta), " pt<br>contribution : ", sprintf("%+.2f", contrib), " pt de note"), hoverinfo = "text") %>%
+            text = ~paste0(label, "<br>variation de part : ", sprintf("%+.0f", 100 * delta), " pt<br>contribution : ", sprintf("%+.2f", contrib), " pt de note"), hoverinfo = "text", textposition = "none") %>%
       layout(xaxis = list(title = "Contribution à la note (points)"), yaxis = list(title = "")) %>% style_plot()
   })
   output$sim_caveats <- renderUI({

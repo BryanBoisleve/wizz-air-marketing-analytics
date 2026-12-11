@@ -1,0 +1,17 @@
+airport,n,mean_rating,share_dissatisfied
+Luton,29,1.55,0.966
+Athens,23,3.3,0.696
+Gatwick,22,1.5,0.909
+Abu Dhabi,20,2.05,0.85
+Rome,18,2.28,0.833
+Budapest,17,3,0.765
+Vienna,17,1.12,1
+London,16,1.19,1
+Larnaca,15,2,0.867
+London Gatwick,15,3.6,0.667
+Tel Aviv,14,2,0.929
+Bucharest,13,2.15,0.846
+Milan,11,1.82,0.909
+Warsaw,10,1.4,1
+Belgrade,9,2.56,0.778
+Tirana,9,1.33,1

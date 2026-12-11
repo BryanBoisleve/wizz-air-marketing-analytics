@@ -1,0 +1,21 @@
+K,topic,frex,closest_main_topic,cor_closest
+8,1,"water, chicken, bottl, vegetarian, eat, serv, chees, cup",1,0.997
+8,2,"effici, excel, profession, smooth, friend, clean, pleasant, nice",2,0.992
+8,3,"ife, economi, reclin, averag, cramp, movi, a380, economy_class",3,0.975
+8,4,"charg, extra, pay, euro, fee, paid, cost, cheap",4,0.742
+8,5,"queue, boarding_pass, children, young, print, son, card, priority_board",5,0.729
+8,6,"refund, email, contact, customer_servic, cancel, call, phone, confirm",10,0.965
+8,7,"delay, connect, hotel, bus, miss, wait, hours_lat, late",7,0.977
+8,8,"suitcas, bag, luggag, carri, baggag, cloth, damag, item",8,0.797
+12,1,"water, chees, chicken, vegetarian, eat, cup, pasta, bottl",1,0.992
+12,2,"effici, clean, friend, profession, smooth, crew, pleasant, cabin_crew",2,0.963
+12,3,"ife, movi, economi, boe, economy_class, a380, entertain, inflight_entertain",3,0.876
+12,4,"cheap, price, low_cost, fare, budget, cheaper, low, carrier",4,0.433
+12,5,"priority_board, holiday, bag_drop, east, read, thank, worri, outward",5,0.896
+12,6,"desk, counter, rude, gate, line, employe, secur, close",6,0.976
+12,7,"delay, bus, hours_lat, connect, explan, taxi, hotel, late",7,0.997
+12,8,"lost, luggag, deliv, damag, report, suitcas, cloth, baggag",8,0.995
+12,9,"carri, charg, hand_luggag, euro, fee, print, weight, cabin_bag",9,0.996
+12,10,"refund, cancel, customer_servic, email, confirm, contact, rebook, receiv",10,0.996
+12,11,"row, uncomfort, sit, front, reclin, seat, aisl, empti",4,0.9
+12,12,"test, enter, requir, daughter, mask, covid, parent, respect",5,0.519

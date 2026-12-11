@@ -1,0 +1,11 @@
+topic,label,top_terms
+1,Repas et boissons à bord,"food,meal,drink,serv,servic,offer,water,snack"
+2,Vol fluide et équipage aimable,"good,friend,crew,board,servic,nice,cabin_crew,clean"
+3,Confort et divertissement long-courrier,"seat,food,good,economi,servic,new,comfort,entertain"
+4,Attribution des sièges et prix,"seat,price,book,pay,row,plane,sit,paid"
+5,Assistance et attention aux passagers,"staff,return,travel,passeng,board,queue,book,thank"
+6,"Personnel au sol, comptoir et documents","told,check,staff,airport,gate,help,rude,desk"
+7,"Retards, correspondances et attente","delay,hour,plane,wait,airport,arriv,connect,passeng"
+8,Bagages perdus ou endommagés,"luggag,bag,lost,baggag,arriv,airport,call,claim"
+9,Frais de bagages et d'embarquement,"check,bag,pay,charg,luggag,carri,extra,allow"
+10,"Annulations, remboursements et service client","cancel,book,ticket,refund,customer_servic,call,chang,email"

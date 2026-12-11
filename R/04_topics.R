@@ -30,7 +30,7 @@ theme_slide <- theme_minimal(base_size = 15) +
         plot.title = element_text(face = "bold", size = 19),
         plot.subtitle = element_text(size = 13, colour = "grey30"),
         plot.caption = element_text(size = 10, colour = "grey40"),
-        legend.position = "top")
+        legend.position = "top", plot.title.position = "plot")
 save_fig <- function(p, name, w = 13.33, h = 7.5) {
   ggsave(file.path(fig_dir, name), p, width = w, height = h, dpi = 200, bg = "white")
 }
@@ -166,7 +166,7 @@ write_csv(sk_res, file.path(out_dir, "searchK_results.csv"))
 K <- 10
 
 sk_long <- sk_res %>%
-  select(K, heldout, semcoh, exclus, residual, lbound) %>%
+  dplyr::select(K, heldout, semcoh, exclus, residual, lbound) %>%
   pivot_longer(-K, names_to = "metric", values_to = "value") %>%
   mutate(metric = factor(metric,
     levels = c("heldout", "semcoh", "exclus", "residual", "lbound"),
@@ -206,17 +206,17 @@ exclus <- exclusivity(fit, M = 10)
 # (nouvelles données) déplace les topics, l'étiquette est remplacée par
 # "Topic k (à réétiqueter)" et un avertissement est émis.
 label_map <- tibble::tribble(
-  ~topic, ~label, ~signature,
-  1, "Topic 1", "",
-  2, "Topic 2", "",
-  3, "Topic 3", "",
-  4, "Topic 4", "",
-  5, "Topic 5", "",
-  6, "Topic 6", "",
-  7, "Topic 7", "",
-  8, "Topic 8", "",
-  9, "Topic 9", "",
-  10, "Topic 10", ""
+  ~topic, ~label, ~signature, ~natural_subrating,
+  1, "Repas et boissons à bord", "meal", "sub_food_and_beverages",
+  2, "Vol fluide et équipage aimable", "friend", "sub_cabin_staff_service",
+  3, "Confort et divertissement long-courrier", "entertain", "sub_seat_comfort / sub_inflight_entertainment",
+  4, "Attribution des sièges et prix", "togeth", "aucune (partiellement sub_value_for_money)",
+  5, "Assistance et attention aux passagers", "thank", "sub_cabin_staff_service / sub_ground_service",
+  6, "Personnel au sol, comptoir et documents", "rude", "sub_ground_service",
+  7, "Retards, correspondances et attente", "delay", "aucune",
+  8, "Bagages perdus ou endommagés", "lost", "aucune (partiellement sub_ground_service)",
+  9, "Frais de bagages et d'embarquement", "charg", "aucune (partiellement sub_value_for_money)",
+  10, "Annulations, remboursements et service client", "refund", "aucune"
 )
 stopifnot(nrow(label_map) == K)
 top_prob <- apply(lt$prob, 1, paste, collapse = ", ")
@@ -264,8 +264,12 @@ msg("Corrélation theta (a priori moyen vs covariables), min =", round(min(cor_t
 wizz <- d[d$is_focal, ]
 dfm_wizz <- dfm_match(dfm_all[which(d$is_focal), ], fit$vocab)
 wizz_keep <- rowSums(dfm_wizz) >= 3
-al_wizz <- alignCorpus(new = list(documents = convert(dfm_wizz[wizz_keep, ], to = "stm")$documents,
-                                  vocab = fit$vocab), old.vocab = fit$vocab, verbose = FALSE)
+# convert() retire les termes absents des avis Wizz Air : on passe donc son
+# propre vocabulaire à alignCorpus, qui ré-indexe sur le vocabulaire du modèle.
+conv_wizz <- suppressWarnings(convert(dfm_wizz[wizz_keep, ], to = "stm"))
+al_wizz <- alignCorpus(new = list(documents = conv_wizz$documents, vocab = conv_wizz$vocab),
+                       old.vocab = fit$vocab, verbose = FALSE)
+stopifnot(length(al_wizz$documents) == sum(wizz_keep))
 wizz <- wizz[wizz_keep, ]
 theta_wizz <- infer_theta(al_wizz$documents, "Average")
 # Sensibilité : a priori par covariables (Wizz Air traitée comme low_cost,
@@ -311,7 +315,7 @@ shares_sat_g <- dt_long %>% group_by(group, period, sat, topic, label) %>%
   summarise(share = mean(share), n = n(), .groups = "drop") %>%
   mutate(level = "satisfaction_group", airline = NA_character_)
 topic_shares <- bind_rows(shares_airline, shares_group, shares_sat, shares_sat_g) %>%
-  select(level, airline, group, period, sat, topic, label, share, n) %>%
+  dplyr::select(level, airline, group, period, sat, topic, label, share, n) %>%
   mutate(share = round(share, 4))
 write_csv(topic_shares, file.path(out_dir, "topic_shares.csv"))
 
@@ -341,7 +345,10 @@ write_csv(topic_examples, file.path(out_dir, "topic_examples.csv"))
 # -----------------------------------------------------------------------------
 msg("LDA de contrôle, K =", K)
 dtm <- convert(dfm_comp[keep_doc, ], to = "topicmodels")
-lda <- LDA(dtm, k = K, method = "VEM", control = list(seed = 42))
+# Gibbs : la variante VEM (alpha estimé) donnait des topics peu séparés,
+# dominés par les termes les plus fréquents, donc un mauvais point de contrôle.
+lda <- LDA(dtm, k = K, method = "Gibbs",
+           control = list(seed = 42, burnin = 300, iter = 700, thin = 100, alpha = 50 / K))
 beta_lda <- exp(lda@beta); colnames(beta_lda) <- lda@terms
 beta_lda <- beta_lda[, fit$vocab]
 cor_lda <- cor(t(beta_stm), t(beta_lda))         # K (STM) x K (LDA)
@@ -369,6 +376,20 @@ beta_half[, half_in$vocab] <- exp(fit_half$beta$logbeta[[1]])
 cor_half <- cor(t(beta_stm), t(beta_half))
 m_half <- greedy_match(cor_half)
 
+# Lecture qualitative des K voisins (8 et 12) pour justifier le choix de K
+alt_terms <- bind_rows(lapply(c(8, 12), function(k_alt) {
+  f <- stm(stm_in$documents, stm_in$vocab, K = k_alt, prevalence = prev_formula,
+           data = stm_in$meta, init.type = "Spectral", seed = 42,
+           max.em.its = 300, verbose = FALSE)
+  l <- labelTopics(f, n = 8)
+  cm <- cor(t(exp(f$beta$logbeta[[1]])), t(beta_stm))
+  tibble(K = k_alt, topic = seq_len(k_alt),
+         frex = apply(l$frex, 1, paste, collapse = ", "),
+         closest_main_topic = apply(cm, 1, which.max),
+         cor_closest = round(apply(cm, 1, max), 3))
+}))
+write_csv(alt_terms, file.path(out_dir, "alt_K_terms.csv"))
+
 robust <- tibble(topic = seq_len(K), label = labels,
                  lda_topic = m_lda,
                  cor_lda = round(cor_lda[cbind(seq_len(K), m_lda)], 3),
@@ -394,7 +415,7 @@ hc3 <- function(m) {
 topic_reg <- function(df, th, controls = c("group", "period")) {
   th10 <- th * 10                                  # unités : 10 points de part
   colnames(th10) <- tcols
-  dat <- bind_cols(df %>% select(overall_rating, any_of(controls)), as_tibble(th10))
+  dat <- bind_cols(df %>% dplyr::select(overall_rating, any_of(controls)), as_tibble(th10))
   ctr <- controls[sapply(controls, function(v) length(unique(dat[[v]])) > 1)]
   f <- reformulate(c(tcols[-1], ctr), response = "overall_rating")   # réf. = topic 1
   m <- lm(f, data = dat)
@@ -410,7 +431,7 @@ topic_reg <- function(df, th, controls = c("group", "period")) {
 drv_main <- topic_reg(comp, theta_comp)
 topic_drivers <- drv_main %>%
   mutate(importance = abs(coef) / max(abs(coef))) %>%
-  select(topic, label, coef, se, p_value, importance) %>%
+  dplyr::select(topic, label, coef, se, p_value, importance) %>%
   mutate(across(c(coef, se, importance), ~ round(.x, 4)), p_value = signif(p_value, 3))
 write_csv(topic_drivers, file.path(out_dir, "topic_drivers.csv"))
 
@@ -483,18 +504,31 @@ m_sub <- lm(reformulate(c(subs_main, "group", "period"), "overall_rating"), data
 m_both <- lm(reformulate(c(subs_main, tcols[-1], "group", "period"), "overall_rating"),
              data = dat_cov)
 m_top <- lm(reformulate(c(tcols[-1], "group", "period"), "overall_rating"), data = dat_cov)
-Vb <- hc3(m_both)
-b <- c(0, coef(m_both)[tcols[-1]]); Vt <- matrix(0, K, K)
-Vt[-1, -1] <- Vb[tcols[-1], tcols[-1]]; C <- diag(K) - 1 / K
-bd <- as.vector(C %*% b); sdd <- sqrt(diag(C %*% Vt %*% t(C)))
+dev_coef <- function(m) {
+  V <- hc3(m); b <- c(0, coef(m)[tcols[-1]]); Vt <- matrix(0, K, K)
+  Vt[-1, -1] <- V[tcols[-1], tcols[-1]]; C <- diag(K) - 1 / K
+  bd <- as.vector(C %*% b); s <- sqrt(diag(C %*% Vt %*% t(C)))
+  list(b = bd, se = s, p = 2 * pt(-abs(bd / s), m$df.residual))
+}
+dc_both <- dev_coef(m_both); dc_top <- dev_coef(m_top)
+# corrélations avec toutes les sous-notes (paires complètes), pour information
+cor_all <- sapply(sub_cols, function(s) {
+  ok <- !is.na(comp[[s]])
+  apply(theta_comp[ok, ], 2, function(x) cor(x, comp[[s]][ok]))
+})
+colnames(cor_all) <- paste0("cor_", sub("^sub_", "", sub_cols))
 coverage <- tibble(topic = seq_len(K), label = labels,
+                   natural_subrating = label_map$natural_subrating,
                    importance = topic_drivers$importance,
-                   coef_alone = topic_drivers$coef,
+                   coef_topics_only_same_sample = round(dc_top$b, 4),
+                   coef_after_subratings = round(dc_both$b, 4),
+                   p_after_subratings = signif(dc_both$p, 3),
+                   share_of_effect_kept = round(dc_both$b / dc_top$b, 3),
                    best_subrating = subs_main[apply(abs(cor_sub), 1, which.max)],
-                   max_abs_cor_subrating = round(apply(abs(cor_sub), 1, max), 3),
-                   coef_after_subratings = round(bd, 4),
-                   p_after_subratings = signif(2 * pt(-abs(bd / sdd), m_both$df.residual), 3),
-                   share_of_effect_kept = round(bd / topic_drivers$coef, 3))
+                   max_abs_cor_subrating = round(apply(abs(cor_sub), 1, max), 3)) %>%
+  bind_cols(as_tibble(round(cor_all, 3))) %>%
+  mutate(not_covered = grepl("^aucune", natural_subrating) & p_after_subratings < 0.01 &
+           max_abs_cor_subrating < 0.4)
 write_csv(coverage, file.path(out_dir, "topic_coverage.csv"))
 fit_compare <- tibble(model = c("sous_notes_seules", "topics_seuls", "sous_notes_plus_topics"),
                       n = nobs(m_sub),
@@ -531,7 +565,7 @@ ip_detail <- tibble(topic = seq_len(K), label = labels,
          rating_contribution = gap * 10 * coef)
 ip_detail$wizz_mean_rating_when_topic[ip_detail$n_wizz_dominant == 0] <- NA
 importance_performance <- ip_detail %>%
-  select(topic, label, importance, wizz_share, competitor_share, gap,
+  dplyr::select(topic, label, importance, wizz_share, competitor_share, gap,
          wizz_mean_rating_when_topic) %>%
   mutate(across(c(wizz_share, competitor_share, gap, wizz_mean_rating_when_topic),
                 ~ round(.x, 4)))
@@ -550,7 +584,38 @@ key <- tibble(
             mean(comp$overall_rating[lc_post]),
             mean(wizz$overall_rating[wz_post] >= 7), mean(comp$overall_rating[cp_post] >= 7),
             sum(ip_detail$rating_contribution), length(fit$vocab), nrow(bg), K))
-write_csv(key %>% mutate(value = signif(value, 4)), file.path(out_dir, "key_numbers.csv"))
+write_csv(key %>% mutate(value = signif(value, 6)), file.path(out_dir, "key_numbers.csv"))
+
+# Différences de moteurs entre low-cost et réseau (test z sur la différence)
+dl <- drv_sens %>% filter(model == "low_cost_only"); dn <- drv_sens %>% filter(model == "network_only")
+write_csv(tibble(topic = seq_len(K), label = labels, coef_low_cost = dl$coef,
+                 coef_network = dn$coef, diff = round(dl$coef - dn$coef, 4),
+                 z = round((dl$coef - dn$coef) / sqrt(dl$se^2 + dn$se^2), 2),
+                 p_value = signif(2 * pnorm(-abs((dl$coef - dn$coef) / sqrt(dl$se^2 + dn$se^2))), 3)),
+          file.path(out_dir, "topic_drivers_low_cost_vs_network.csv"))
+
+# Moteurs contrôlables ou sectoriels : mentions de causes dans les avis
+# post-Covid (recherche par expressions, indicative, sur le texte brut).
+cause_patterns <- c(
+  sectoriel_greve_controle_aerien = "strike|air traffic|\\batc\\b|eurocontrol",
+  sectoriel_meteo = "weather|storm|\\bfog\\b|\\bsnow|thunder|\\bwind\\b",
+  sectoriel_aeroport_securite_files = "security (queue|line|check)|passport control|airport (was )?(chaos|chaotic|congest|overcrowd)|staff shortage",
+  propre_technique_avion = "technical|mechanical|maintenance|aircraft change|plane change|broken down",
+  propre_annulation_compagnie = "cancel+ed|cancel+ation",
+  propre_remboursement_compensation = "refund|compensation|\\beu ?261|voucher",
+  propre_frais_bagages = "\\bfee\\b|\\bfees\\b|charged|extra charge|pay (for|extra)",
+  propre_service_client_injoignable = "customer serv[a-z]* .{0,40}(no answer|unreachable|impossible|never (answer|respond|repl))|chat ?bot|no response|never (heard|received a reply|replied)")
+all_post <- bind_rows(comp %>% filter(period == "post_covid") %>% mutate(g = as.character(group)),
+                      wizz %>% filter(period == "post_covid") %>% mutate(g = "focal"))
+causes <- bind_rows(lapply(names(cause_patterns), function(nm) {
+  hit <- grepl(cause_patterns[[nm]], tolower(paste(all_post$title, all_post$body)), perl = TRUE)
+  all_post %>% mutate(hit = hit) %>% group_by(group = g) %>%
+    summarise(share_mentioning = mean(hit), n_mentioning = sum(hit), n = n(),
+              mean_rating_if_mention = mean(overall_rating[hit]), .groups = "drop") %>%
+    mutate(cause = nm)
+})) %>% dplyr::select(cause, group, share_mentioning, n_mentioning, n, mean_rating_if_mention) %>%
+  mutate(across(c(share_mentioning, mean_rating_if_mention), ~ round(.x, 4)))
+write_csv(causes, file.path(out_dir, "cause_mentions_post_covid.csv"))
 
 # -----------------------------------------------------------------------------
 # 12. Figures
@@ -565,14 +630,15 @@ tt <- bind_rows(lapply(seq_len(K), function(k) {
 })) %>% mutate(panel = factor(short_lab[topic], levels = lab_levels),
                term_ord = paste(term, topic, sep = "___"))
 tt$term_ord <- factor(tt$term_ord, levels = rev(tt$term_ord))
-p <- ggplot(tt, aes(prob, term_ord)) +
+p <- ggplot(tt, aes(100 * prob, term_ord)) +
   geom_col(fill = "#2A6F97", width = 0.75) +
-  facet_wrap(~ panel, scales = "free", ncol = 5) +
+  facet_wrap(~ panel, scales = "free", ncol = 5,
+             labeller = labeller(panel = label_wrap_gen(24))) +
   scale_y_discrete(labels = function(x) sub("___.*$", "", x)) +
-  scale_x_continuous(labels = scales::label_number(accuracy = 0.01)) +
+  scale_x_continuous(breaks = scales::breaks_pretty(3)) +
   labs(title = "Termes les plus probables par topic (STM, racines)",
        subtitle = sprintf("Modèle STM, K = %d, avis Economy des concurrents ; termes racinisés, bigrammes reliés par _", K),
-       x = "Probabilité du terme dans le topic", y = NULL) +
+       x = "Probabilité du terme dans le topic (%)", y = NULL) +
   theme_slide + theme(strip.text = element_text(face = "bold", size = 10.5),
                       axis.text.y = element_text(size = 10), axis.text.x = element_text(size = 8))
 save_fig(p, "fig02_top_terms.png")
@@ -636,40 +702,45 @@ dr <- drv_main %>% mutate(lo = coef - 1.96 * se, hi = coef + 1.96 * se,
                                         "Associé à une moins bonne note"))
 p <- ggplot(dr, aes(coef, topic_lab, colour = sign)) +
   geom_vline(xintercept = 0, colour = "grey50") +
-  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 0.9) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), width = 0.25, linewidth = 0.9, orientation = "y") +
   geom_point(size = 3.5) +
   geom_text(aes(label = sprintf("%+.2f", coef)), vjust = -0.9, size = 4, show.legend = FALSE) +
   scale_colour_manual(values = c("Associé à une meilleure note" = "#2A6F97",
                                  "Associé à une moins bonne note" = "#C0504D")) +
   labs(title = "Moteurs de la note globale : régression sur les proportions de topics",
-       subtitle = sprintf("Concurrents, Economy, %d avis ; effet de +10 points de part du topic (vs mélange moyen), IC 95 %% robustes HC3 ; R² = %.2f",
+       subtitle = sprintf("Concurrents, Economy, %d avis, R² = %.2f\nEffet associé à +10 points de part du topic (par rapport au mélange moyen), IC 95 %% robustes HC3",
                           drv_main$n[1], drv_main$r2[1]),
        x = "Variation associée de la note globale (échelle 1 à 10)", y = NULL, colour = NULL) +
   theme_slide
 save_fig(p, "fig06_topic_drivers.png")
 
 # Matrice importance-performance Wizz Air
-ipp <- ip_detail %>% mutate(lab = short_lab[topic],
+ipp <- ip_detail %>% mutate(code = sprintf("T%d", topic),
   quad = case_when(gap > 0 & coef < 0 ~ "Défavorable : plus présent chez Wizz Air et négatif",
                    gap < 0 & coef > 0 ~ "Défavorable : moins présent chez Wizz Air et positif",
                    TRUE ~ "Favorable ou neutre"))
+key_txt <- paste(sprintf("T%d %s", seq_len(K), labels), collapse = "\n")
 p <- ggplot(ipp, aes(importance, 100 * gap)) +
   geom_hline(yintercept = 0, colour = "grey50") +
-  geom_point(aes(colour = quad, size = 100 * wizz_share)) +
-  geom_text(aes(label = stringr::str_wrap(lab, 22)), size = 3.8, vjust = -1.1, lineheight = 0.9) +
+  geom_point(aes(colour = quad, size = 100 * wizz_share), alpha = 0.9) +
+  geom_text(aes(label = code), size = 5, fontface = "bold", hjust = -0.5, vjust = -0.4) +
+  annotate("label", x = 1.1, y = max(100 * ipp$gap), label = key_txt, hjust = 0, vjust = 1,
+           size = 3.9, lineheight = 1.05, label.size = 0, fill = "grey97") +
   scale_colour_manual(values = c("Défavorable : plus présent chez Wizz Air et négatif" = "#C6007E",
                                  "Défavorable : moins présent chez Wizz Air et positif" = "#E58BC2",
                                  "Favorable ou neutre" = "#2A6F97")) +
-  scale_size_continuous(range = c(3, 11)) +
-  scale_x_continuous(limits = c(-0.05, 1.1)) +
-  scale_y_continuous(expand = expansion(mult = 0.15)) +
+  scale_size_continuous(range = c(3, 12)) +
+  scale_x_continuous(limits = c(0, 2.05), breaks = seq(0, 1, 0.25)) +
+  scale_y_continuous(expand = expansion(mult = 0.12)) +
+  guides(colour = guide_legend(ncol = 1, override.aes = list(size = 5))) +
   labs(title = "Importance-performance : Wizz Air face aux concurrents (post-Covid)",
-       subtitle = sprintf("Écart = part du topic chez Wizz Air (%d avis) moins chez les concurrents (%d avis) ; importance = |effet| normalisé",
+       subtitle = sprintf("Écart = part du topic chez Wizz Air (%d avis) moins chez les concurrents (%d avis)\nImportance = valeur absolue de l'effet sur la note, normalisée de 0 à 1",
                           sum(wz_post), sum(cp_post)),
        x = "Importance du topic pour la note globale (0 à 1)",
        y = "Écart de part, en points (Wizz Air moins concurrents)",
        colour = NULL, size = "Part chez Wizz Air (%)") +
-  theme_slide + theme(legend.box = "vertical", legend.text = element_text(size = 10))
+  theme_slide + theme(legend.position = "bottom", legend.box = "horizontal",
+                      legend.text = element_text(size = 11))
 save_fig(p, "fig07_importance_performance_wizz.png")
 
 # Sous-notes vs topics : parts LMG
