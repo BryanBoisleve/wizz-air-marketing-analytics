@@ -181,7 +181,8 @@ ui <- page_navbar(
       div(class = "callout", strong("Association, pas causalité. "),
           "La note prédite additionne les coefficients de la régression des notes sur les parts de topics (outputs/topics/topic_drivers.csv). ",
           "Elle décrit comment les avis des concurrents s'organisent autour de la note ; elle ne prouve pas qu'améliorer un sujet fasse monter la note d'autant. ",
-          "Les variations de parts ne sont pas renormalisées (la somme des parts peut s'écarter de 100 %)."),
+          "Les variations de parts ne sont pas renormalisées (la somme des parts peut s'écarter de 100 %). ",
+          "Scénario préréglé : ramener la part des annulations, remboursements et service client de Wizz Air au niveau des concurrentes (moins 9 points)."),
       layout_columns(col_widths = c(4, 4, 4), fill = FALSE,
         value_box("Note actuelle Wizz Air", textOutput("sim_base"), theme = "secondary", height = "110px"),
         value_box("Note prédite (indicative)", textOutput("sim_pred"), theme = "primary", height = "110px"),
@@ -373,7 +374,7 @@ server <- function(input, output, session) {
     plot_ly(dr, x = ~coef, y = ~label, type = "bar", orientation = "h",
             marker = list(color = ifelse(dr$coef < 0, "#C0392B", "#1B7F79")),
             error_x = list(type = "data", array = ~(1.96 * se), color = "#555"),
-            text = ~paste0(label, "<br>effet : ", round(coef, 2), " pt de note<br>p = ", signif(p_value, 2)), hoverinfo = "text", textposition = "none") %>%
+            text = ~paste0(label, "<br>effet : ", round(coef, 2), " pt de note pour +10 pt de part<br>p = ", signif(p_value, 2)), hoverinfo = "text", textposition = "none") %>%
       layout(xaxis = list(title = "Effet sur la note globale (barres : intervalle à 95 %)"), yaxis = list(title = "")) %>% style_plot()
   })
   output$t3_ip <- renderPlotly({
@@ -496,16 +497,19 @@ server <- function(input, output, session) {
     dr <- drivers()
     if (is.null(dr)) return(div(class = "callout", "outputs/topics/topic_drivers.csv est absent : la simulation est indisponible."))
     lapply(seq_len(nrow(dr)), function(i) sliderInput(paste0("sim_", dr$topic[i]),
-      label = paste0(dr$label[i], " (coefficient ", sprintf("%+.2f", dr$coef[i]), ")"), min = -20, max = 20, value = 0, step = 1, post = " pt"))
+      label = paste0(dr$label[i], " (coefficient ", sprintf("%+.2f", dr$coef[i]), " pt de note par tranche de 10 pt de part)"),
+      min = -20, max = 20, value = if (dr$topic[i] == 10) -9 else 0, step = 1, post = " pt"))
   })
   observeEvent(input$sim_reset, { dr <- drivers(); for (t in dr$topic) updateSliderInput(session, paste0("sim_", t), value = 0) })
   sim <- reactive({
     dr <- drivers(); validate(need(!is.null(dr), "Données indisponibles : outputs/topics/topic_drivers.csv est absent."))
     w <- wizz_p(); validate(need(nrow(w) > 0, "Aucun avis Wizz Air sur cette période."))
     delta <- vapply(dr$topic, function(t) (input[[paste0("sim_", t)]] %||% 0) / 100, numeric(1))
-    dr$contrib <- dr$coef * delta; dr$delta <- delta
+    # Les coefficients de topic_drivers.csv sont exprimés par tranche de 10 points de part (voir outputs/topics/METHOD.md) :
+    # un changement de `delta` (en fraction, 0,09 = 9 points) vaut donc coef x delta x 10.
+    dr$contrib <- dr$coef * delta * 10; dr$delta <- delta
     base <- mean(w$overall_rating); pred <- min(10, max(1, base + sum(dr$contrib)))
-    se <- if ("se" %in% names(dr)) sqrt(sum((dr$se * delta)^2, na.rm = TRUE)) else NA_real_
+    se <- if ("se" %in% names(dr)) sqrt(sum((dr$se * delta * 10)^2, na.rm = TRUE)) else NA_real_
     list(dr = dr, base = base, pred = pred, se = se)
   })
   output$sim_base <- renderText(paste0(fmt1(sim()$base), " / 10"))

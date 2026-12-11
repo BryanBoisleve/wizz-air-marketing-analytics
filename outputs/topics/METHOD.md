@@ -1,6 +1,6 @@
 # Topic model et moteurs de satisfaction : méthode
 
-Script : `R/04_topics.R` (lancer `Rscript R/04_topics.R` depuis la racine ; `set.seed(42)` ; chemins relatifs ; environ 10 minutes de bout en bout, dont 4 à 5 pour `searchK`). Variable optionnelle `TOPICS_USE_CACHE=1` pour réutiliser `outputs/topics/cache/searchK.rds`. Versions des paquets : `sessionInfo.txt`.
+Script : `R/04_topics.R` (lancer `Rscript R/04_topics.R` depuis la racine ; `set.seed(42)` ; chemins relatifs ; environ 16 minutes de bout en bout sur un Mac 8 cœurs, dont 13 pour `searchK`). Variable optionnelle `TOPICS_USE_CACHE=1` pour réutiliser `outputs/topics/cache/searchK.rds`. Versions des paquets : `sessionInfo.txt`.
 
 ## 1. Corpus
 - Avis `cabin == "Economy"` avec note globale, texte et période connus : 14 223 avis, dont 13 045 des 12 concurrents (entraînement) et 1 178 de Wizz Air (projetés sur le modèle, jamais utilisés pour l'estimer).

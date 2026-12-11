@@ -293,8 +293,9 @@ image_slide(prs, nxt(), "Équipage et assistance font monter la note ; annulatio
 # 17 écarts topics
 image_slide(prs, nxt(), "Les avis Wizz Air parlent plus d'annulations, de frais de bagages et de retards que ceux des concurrentes", P(FIG, "ecarts_topics_wizz.png"),
             takeaway=[f"Annulations, remboursements, service client : {pc(t10.wizz_share)} du contenu des avis Wizz Air contre {pc(t10.competitor_share)}.",
-                      f"Retards : {pc(t7.wizz_share)} contre {pc(t7.competitor_share)}. Frais de bagages : {pc(t9.wizz_share)} contre {pc(t9.competitor_share)}.",
-                      f"Bagages perdus : {pc(t8.wizz_share)} contre {pc(t8.competitor_share)} : un point moins critiqué."],
+                      f"Retards : {pc(t7.wizz_share)} contre {pc(t7.competitor_share)}. Frais : {pc(t9.wizz_share)} contre {pc(t9.competitor_share)}. Bagages perdus : {pc(t8.wizz_share)} contre {pc(t8.competitor_share)}.",
+                      "Annulations et remboursements : 14,6 % avant le Covid, 31,1 % après.",
+                      "En miroir, l'équipage (T2) est 3,7 points moins présent : −0,33 point de note attendu (T10 : −0,27)."],
             kicker="Résultats", source="Parts moyennes de topics par avis, post-Covid (244 avis Wizz Air, 1 605 avis concurrents). Part de contenu, pas taux d'incidents.")
 
 # 18 importance-performance
@@ -320,6 +321,34 @@ image_slide(prs, nxt(), "Annulations, retards et remboursements sont cités bien
                       f"Bagages et frais : {pc(aspect('bagages et frais','Wizz Air').share_mentions)} contre {pc(aspect('bagages et frais','low_cost').share_mentions)} chez les low-cost : moins de bagages perdus, mais plus de plaintes sur les frais.",
                       "Dictionnaires listés en annexe : une mention ne dit pas si l'aspect est loué ou critiqué."],
             kicker="Résultats", source="outputs/ai/aspect_keywords.csv, avis post-Covid")
+
+# 20b causes citées : propres à la compagnie ou sectorielles
+cm = pd.read_csv("outputs/topics/cause_mentions_post_covid.csv")
+lab_cause = {"propre_remboursement_compensation": "Remboursement ou compensation (propre à la compagnie)",
+             "propre_annulation_compagnie": "Annulation par la compagnie (propre)",
+             "propre_frais_bagages": "Frais de bagages (propre)",
+             "propre_technique_avion": "Problème technique (propre)",
+             "propre_service_client_injoignable": "Service client injoignable (propre)",
+             "sectoriel_aeroport_securite_files": "Aéroport : sécurité et files d'attente (sectoriel)",
+             "sectoriel_meteo": "Météo (sectoriel)",
+             "sectoriel_greve_controle_aerien": "Grève ou contrôle aérien (sectoriel)"}
+piv = cm.pivot(index="cause", columns="group", values="share_mentioning")
+rows = [[lab_cause[c], pc(piv.loc[c, "focal"], 1), pc(piv.loc[c, "low_cost"], 1), pc(piv.loc[c, "network"], 1)] for c in lab_cause]
+table_slide(prs, nxt(), "Les causes citées par les passagers Wizz Air sont surtout propres à la compagnie, rarement sectorielles",
+            ["Cause citée dans le texte (post-Covid)", "Wizz Air", "Low-cost", "Réseau"], rows,
+            kicker="Résultats", col_widths=[6.6, 1.8, 1.8, 1.9], size=14,
+            source="Recherche d'expressions dans le texte brut (cause_mentions_post_covid.csv) ; ignore négation et contexte : ordre de grandeur.",
+            notes="Réponse à la question guide : les moteurs que Wizz Air contrôle (annulations, remboursements, frais) dominent ; grèves, météo et aéroports sont rarement cités.")
+
+# 20c réponses aux questions guides
+bullets_slide(prs, nxt(), "Réponses aux cinq questions guides du brief", [
+    "Plus que « pas cher » ? Pas encore : les avis ne contiennent pas de force communicable évidente ; la promesse (tenir sa parole) doit d'abord être construite",
+    "Moteurs contrôlés ou sectoriels ? Surtout contrôlés : annulations, remboursements, frais ; grèves et météo sont citées dans 1 % des avis Wizz Air",
+    "Critères différents entre low-cost et réseau ? Peu sur les sous-notes ; dans le texte les low-cost parlent plus de frais, les réseau de repas et de bagages perdus",
+    "Texte et notes ? Ils concordent sur le service humain et la valeur ; le texte voit en plus annulations, retards, bagages, frais (aucune sous-note)",
+    "Trois chiffres pour le CMO : note moyenne, part d'insatisfaits, part du texte consacrée aux annulations, remboursements et service client"],
+    kicker="Recommandation", size=18, source="outputs/topics/READING.md, outputs/ai/READING.md",
+    notes="Les trois chiffres du CMO : le dashboard affiche les deux premiers ; le troisième se lit dans l'onglet Topics et moteurs.")
 
 # 21 positionnement
 statement_slide(prs, nxt(), "Positionnement recommandé : le low-cost qui tient sa parole",

@@ -725,7 +725,7 @@ p <- ggplot(ipp, aes(importance, 100 * gap)) +
   geom_point(aes(colour = quad, size = 100 * wizz_share), alpha = 0.9) +
   geom_text(aes(label = code), size = 5, fontface = "bold", hjust = -0.5, vjust = -0.4) +
   annotate("label", x = 1.1, y = max(100 * ipp$gap), label = key_txt, hjust = 0, vjust = 1,
-           size = 3.9, lineheight = 1.05, label.size = 0, fill = "grey97") +
+           size = 3.9, lineheight = 1.05, fill = "grey97") +
   scale_colour_manual(values = c("Défavorable : plus présent chez Wizz Air et négatif" = "#C6007E",
                                  "Défavorable : moins présent chez Wizz Air et positif" = "#E58BC2",
                                  "Favorable ou neutre" = "#2A6F97")) +

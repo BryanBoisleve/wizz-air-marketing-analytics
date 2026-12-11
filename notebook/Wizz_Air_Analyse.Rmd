@@ -1,0 +1,664 @@
+---
+title: "Wizz Air, Rebuilding the Brand After Covid : notebook d'analyse"
+subtitle: "Marketing Analytics, contenu généré par les utilisateurs, positionnement et moteurs de satisfaction"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: hide
+    self_contained: true
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center",
+                      out.width = "100%", dpi = 110)
+
+# Racine du projet : le notebook marche lancé depuis notebook/ ou depuis la racine
+ROOT <- if (file.exists("data/clean/reviews.csv")) "." else if (file.exists("../data/clean/reviews.csv")) ".." else
+  stop("Lancer le notebook depuis la racine du projet ou depuis notebook/.")
+ROOT <- normalizePath(ROOT)
+knitr::opts_knit$set(root.dir = ROOT)
+P <- function(...) file.path(ROOT, ...)
+
+suppressPackageStartupMessages({library(tidyverse); library(knitr)})
+set.seed(42)
+
+# Mise en forme française des nombres
+fx  <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = " ")
+fn  <- function(x) formatC(x, format = "d", big.mark = " ")
+pc  <- function(x, d = 1) paste0(formatC(100 * x, format = "f", digits = d, decimal.mark = ","), " %")
+tb  <- function(x, digits = 2, ...) kable(x, format = "html", digits = digits,
+         format.args = list(decimal.mark = ",", big.mark = " "), table.attr = 'class="tbl"', ...)
+rd  <- function(f, ...) read_csv(P(f), show_col_types = FALSE, ...)
+grp_lab <- c(focal = "Wizz Air", low_cost = "Low-cost", network = "Réseau")
+
+# Les scripts affichés dans les sections de code (lus, jamais exécutés)
+read_chunk(lines = readLines(P("R/01_crawl.R")),          labels = "src_crawl")
+read_chunk(lines = readLines(P("R/02_clean.R")),          labels = "src_clean")
+read_chunk(lines = readLines(P("R/03_positioning.R")),    labels = "src_positioning")
+read_chunk(lines = readLines(P("R/04_topics.R")),         labels = "src_topics")
+read_chunk(lines = readLines(P("python/05_ai_layer.py")), labels = "src_ai")
+```
+
+```{css, echo=FALSE}
+.tbl { font-size: 0.85em; width: auto !important; }
+.tbl th, .tbl td { padding: 3px 9px !important; }
+body { max-width: 1100px; margin: auto; }
+```
+
+# Lire ce notebook
+
+Ce document suit les cinq tâches du brief (`docs/BRIEF.md`) : (1) crawl et préparation, (2) carte de positionnement, (3) moteurs de satisfaction par topic model, (4) couche IA, (5) recommandation. Il répond ensuite aux cinq questions guides.
+
+**Ce qui est exécuté et ce qui ne l'est pas.** Les scripts du crawler, du nettoyage, du positionnement, du topic model et de la couche IA sont **affichés** (blocs repliables) mais **non relancés** : le crawl demande plusieurs heures de pauses polies, le STM environ dix minutes et le modèle de langue cinq minutes. Le notebook lit les résultats déjà calculés dans `data/clean/` et `outputs/`, calcule à la volée les agrégats simples (parts, moyennes) et affiche les figures produites par les scripts. Il se rend en quelques secondes, sans réseau, depuis la racine du projet ou depuis `notebook/`. Chaque chiffre du texte vient d'un calcul de ce document.
+
+**Vocabulaire.** Satisfait : note globale de 7 ou plus ; insatisfait : 4 ou moins ; neutre : 5 ou 6 (décision documentée dans `docs/ASSUMPTIONS.md`, la distribution des notes étant très bimodale). Post-Covid : vols de juillet 2021 et après ; pré-Covid : avant, utilisé comme référence. Seule la cabine Economy est analysée. Nous parlons d'associations entre sujets et notes, jamais de causes.
+
+# Tâche 1 : crawl et préparation des données
+
+## Source et compagnies
+
+Le site d'avis est une réplique pédagogique (`appliedmarketinganalytics.com/UGC`). Wizz Air y est présente. Eurowings est absente du site : elle est remplacée par Volotea, autre low-cost européenne avec des avis post-Covid (décision datée dans `docs/ASSUMPTIONS.md`).
+
+```{r airlines}
+airlines <- rd("config/airlines.csv")
+tb(airlines %>% mutate(group = grp_lab[group]) %>% rename(Compagnie = airline, `Identifiant (slug)` = slug, Groupe = group, Rôle = role))
+```
+
+## Le crawler
+
+Le crawler (`R/01_crawl.R`) parcourt chaque compagnie et chaque page de la liste d'avis, avec une pause de 2,5 secondes entre requêtes et des nouvelles tentatives espacées en cas d'échec. Il écrit un CSV brut par compagnie dans `data/raw/` et **ne re-crawle pas** une compagnie déjà présente sur le disque. Les noms d'auteurs ne sont pas conservés (pseudonymes, inutiles). Il collecte le titre, le texte, la note globale, la cabine, l'avion, la route, la date du vol, le type de voyageur, la recommandation et les sous-notes, découvertes dynamiquement dans le tableau de notes de chaque avis.
+
+```{r src_crawl, eval=FALSE, class.source="fold-hide"}
+```
+
+## Le nettoyage
+
+Le script `R/02_clean.R` applique les règles suivantes : suppression des avis sans note ou avec un texte de moins de 20 caractères ; suppression des doublons (même compagnie, même titre, même texte) ; retrait du préfixe « Trip Verified » (conservé comme indicateur `verified`) ; notes converties en numérique ; date d'analyse = date du vol si présente, sinon date de publication ; coupure Covid au 1er juillet 2021 ; cabine ramenée à « Economy », « Business », etc. ; routes normalisées (espaces, casse) ; recommandation convertie en logique ; sous-notes laissées à NA quand non données (les low-cost ne les renseignent pas toutes).
+
+```{r src_clean, eval=FALSE, class.source="fold-hide"}
+```
+
+## Avis utilisables par compagnie et période
+
+```{r load_data}
+rv <- rd("data/clean/reviews.csv") %>%
+  mutate(cat3 = case_when(overall_rating >= 7 ~ "Satisfait", overall_rating <= 4 ~ "Insatisfait", TRUE ~ "Neutre"),
+         grp = unname(grp_lab[group]))
+eco <- rv %>% filter(cabin == "Economy", !is.na(period))
+sub_cols <- grep("^sub_", names(rv), value = TRUE)
+
+n_all <- nrow(rv); n_eco_all <- sum(rv$cabin == "Economy", na.rm = TRUE); n_eco <- nrow(eco)
+n_post_eco <- sum(eco$period == "post_covid"); n_pre_eco <- sum(eco$period == "pre_covid")
+d_min <- min(rv$review_date, na.rm = TRUE); d_max <- max(rv$review_date, na.rm = TRUE)
+share_flown <- mean(rv$date_source == "date_flown", na.rm = TRUE)
+wz <- eco %>% filter(airline == "Wizz Air")
+n_wz <- nrow(wz); n_wz_post <- sum(wz$period == "post_covid"); n_wz_pre <- sum(wz$period == "pre_covid")
+```
+
+Après nettoyage, le fichier `data/clean/reviews.csv` contient **`r fn(n_all)` avis** de `r n_distinct(rv$airline)` compagnies, dont **`r fn(n_eco_all)` en Economy**, datés de `r format(d_min, "%m/%Y")` à `r format(d_max, "%m/%Y")` (la date est celle du vol pour `r pc(share_flown, 0)` des avis, sinon la date de publication). L'analyse porte sur `r fn(n_eco)` avis Economy datés : `r fn(n_pre_eco)` pré-Covid et `r fn(n_post_eco)` post-Covid. Wizz Air compte `r fn(n_wz)` avis Economy, dont `r fn(n_wz_post)` post-Covid.
+
+```{r tab_counts}
+counts <- eco %>% count(airline, grp, period) %>%
+  pivot_wider(names_from = period, values_from = n, values_fill = 0) %>%
+  mutate(Total = pre_covid + post_covid,
+         `Petit n post-Covid (< 50)` = ifelse(post_covid < 50, "oui", "")) %>%
+  arrange(factor(grp, levels = c("Wizz Air", "Low-cost", "Réseau")), desc(Total)) %>%
+  rename(Compagnie = airline, Groupe = grp, `Pré-Covid` = pre_covid, `Post-Covid` = post_covid)
+tb(counts, caption = "Avis Economy utilisables par compagnie et période")
+small_n <- counts %>% filter(`Post-Covid` < 50)
+small_txt <- paste0(small_n$Compagnie, " (", small_n$`Post-Covid`, ")", collapse = " et ")
+```
+
+Deux compagnies ont très peu d'avis post-Covid : `r small_txt`. Leurs moyennes post-Covid sont instables et marquées comme telles dans les figures.
+
+## Valeurs manquantes
+
+```{r missing}
+miss <- rd("outputs/clean/missing.csv") %>% arrange(desc(part_manquante)) %>% filter(part_manquante > 0)
+lcm <- eco %>% filter(group == "low_cost") %>% summarise(across(all_of(sub_cols), ~ mean(is.na(.x))))
+wifi_m <- lcm$sub_wifi_and_connectivity; ent_m <- lcm$sub_inflight_entertainment; food_m <- lcm$sub_food_and_beverages
+tb(miss %>% mutate(part_manquante = pc(part_manquante)) %>% rename(Colonne = colonne, `Part manquante` = part_manquante))
+```
+
+Chez les low-cost (Economy), les sous-notes de divertissement (`r pc(ent_m, 0)` de manquants) et de wifi (`r pc(wifi_m, 0)`) sont trop vides pour entrer dans une carte ; la restauration (`r pc(food_m, 0)`) est gardée en test de sensibilité. Les cartes utilisent les quatre sous-notes bien renseignées : confort du siège, service en cabine, service au sol, rapport qualité-prix.
+
+# Tâche 2 : carte de positionnement
+
+Script : `R/03_positioning.R` (affiché ci-dessous, non relancé).
+
+```{r src_positioning, eval=FALSE, class.source="fold-hide"}
+```
+
+## Distribution des notes, satisfaits et insatisfaits
+
+```{r shares}
+shares <- function(d, by) d %>% group_by(across(all_of(by))) %>%
+  summarise(n = n(), `Note moyenne` = mean(overall_rating), Satisfaits = mean(cat3 == "Satisfait"),
+            Neutres = mean(cat3 == "Neutre"), Insatisfaits = mean(cat3 == "Insatisfait"), .groups = "drop")
+sh_grp <- eco %>% shares(c("grp", "period"))
+sh_air <- eco %>% filter(period == "post_covid") %>% shares(c("airline", "grp")) %>%
+  mutate(rang_satisfaits = rank(-Satisfaits, ties.method = "min")) %>% arrange(desc(Satisfaits))
+g <- function(gr, per, col) sh_grp[[col]][sh_grp$grp == gr & sh_grp$period == per]
+wz_row <- sh_air %>% filter(airline == "Wizz Air")
+pct_one <- mean(wz$overall_rating[wz$period == "post_covid"] == 1)
+pct_ten <- mean(wz$overall_rating[wz$period == "post_covid"] == 10)
+tb(sh_grp %>% arrange(period, grp) %>%
+     mutate(across(c(Satisfaits, Neutres, Insatisfaits), pc)) %>%
+     rename(Groupe = grp, Période = period), caption = "Parts de satisfaits, neutres et insatisfaits par groupe et période")
+```
+
+Post-Covid, Wizz Air obtient une note moyenne de **`r fx(wz_row$"Note moyenne")`** sur 10 (n = `r wz_row$n`), avec **`r pc(wz_row$Satisfaits)` de satisfaits** et **`r pc(wz_row$Insatisfaits)` d'insatisfaits**, soit le **`r wz_row$rang_satisfaits`e rang sur `r nrow(sh_air)`** en part de satisfaits. Les low-cost pris ensemble sont à `r fx(g("Low-cost","post_covid","Note moyenne"))` de note moyenne (`r pc(g("Low-cost","post_covid","Satisfaits"))` de satisfaits) et les compagnies réseau à `r fx(g("Réseau","post_covid","Note moyenne"))` (`r pc(g("Réseau","post_covid","Satisfaits"))`). Avant Covid, Wizz Air était à `r fx(g("Wizz Air","pre_covid","Note moyenne"))` avec `r pc(g("Wizz Air","pre_covid","Satisfaits"))` de satisfaits. La note de 1 représente `r pc(pct_one)` des avis post-Covid de Wizz Air et la note de 10 `r pc(pct_ten)` : la distribution est polarisée aux deux extrémités, comme celle du marché.
+
+```{r tab_air_post}
+tb(sh_air %>% mutate(across(c(Satisfaits, Neutres, Insatisfaits), pc)) %>%
+     rename(Compagnie = airline, Groupe = grp, `Rang (satisfaits)` = rang_satisfaits),
+   caption = "Post-Covid, Economy, par compagnie (classées par part de satisfaits)")
+```
+
+```{r fig_pos1, fig.cap="Distribution des notes post-Covid (R/03_positioning.R)"}
+include_graphics(P("outputs/positioning/figures/01_distribution_notes_postcovid.png"))
+```
+
+```{r fig_pos2, fig.cap="Parts de satisfaits et d'insatisfaits post-Covid"}
+include_graphics(P("outputs/positioning/figures/02_parts_satisfaits_insatisfaits_postcovid.png"))
+```
+
+## Heatmap des sous-notes
+
+```{r heat}
+sm <- eco %>% filter(period == "post_covid") %>%
+  group_by(airline) %>% summarise(across(all_of(sub_cols), ~ mean(.x, na.rm = TRUE)), .groups = "drop")
+mk <- eco %>% filter(period == "post_covid") %>% summarise(across(all_of(sub_cols), ~ mean(.x, na.rm = TRUE)))
+gap <- as.numeric(sm[sm$airline == "Wizz Air", sub_cols] - mk[1, sub_cols]); names(gap) <- sub("^sub_", "", sub_cols)
+n_sub_wz <- sapply(sub_cols, function(s) sum(!is.na(wz[[s]][wz$period == "post_covid"])))
+best <- names(which.max(gap)); worst <- names(which.min(gap))
+sm_long <- sm %>% pivot_longer(-airline, names_to = "sous_note", values_to = "moyenne") %>%
+  mutate(sous_note = sub("^sub_", "", sous_note), moyenne = ifelse(is.nan(moyenne), NA, moyenne))
+ggplot(sm_long, aes(sous_note, reorder(airline, ifelse(airline == "Wizz Air", 99, 0)), fill = moyenne)) +
+  geom_tile(colour = "white") + geom_text(aes(label = ifelse(is.na(moyenne), "", sprintf("%.1f", moyenne))), size = 3) +
+  scale_fill_gradient2(low = "#b2182b", mid = "#f7f7f7", high = "#2166ac", midpoint = 2.5, na.value = "grey90", limits = c(1, 4)) +
+  labs(x = NULL, y = NULL, fill = "Moyenne\n(1 à 5)", title = "Sous-notes moyennes, Economy post-Covid") +
+  theme_minimal() + theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+L'écart de Wizz Air à la moyenne du marché post-Covid est le moins défavorable sur `r best` (`r fx(gap[best])`) et le plus défavorable sur `r worst` (`r fx(gap[worst])`, sur seulement `r n_sub_wz[paste0("sub_", worst)]` notes). Les cases de divertissement et de wifi reposent sur peu de notes chez les low-cost.
+
+## ACP relative contre moyennes simples
+
+Méthode : pour chaque période, moyenne par compagnie des quatre sous-notes bien renseignées, exprimée en écart à la moyenne du marché de la période, puis ACP centrée-réduite. La carte « moyennes simples » place les compagnies selon la moyenne brute du rapport qualité-prix (x) et du service en cabine (y).
+
+```{r pca}
+pv  <- rd("outputs/positioning/pca_variance.csv")
+pca_own <- rd("outputs/positioning/pca_scores_postcovid_own_fit.csv")
+pca_all <- rd("outputs/positioning/pca_scores.csv")
+rel <- pca_own %>% filter(method == "pca_relative")
+means <- pca_all %>% filter(method == "means", period == "post_covid")
+nearest <- function(d, k = 3) {
+  w <- d %>% filter(airline == "Wizz Air")
+  d %>% filter(airline != "Wizz Air") %>% mutate(distance = sqrt((x - w$x)^2 + (y - w$y)^2)) %>%
+    arrange(distance) %>% slice_head(n = k) %>% select(airline, group, distance)
+}
+nn_rel <- nearest(rel); nn_means <- nearest(means)
+common <- intersect(nn_rel$airline, nn_means$airline)
+var_own <- pv %>% filter(fit == "post_covid_own")
+v1 <- var_own$prop_var[var_own$pc == "PC1"]
+v2 <- var_own$prop_var[var_own$pc == "PC2"]
+nn_rel_txt <- paste0(nn_rel$airline, " (", fx(nn_rel$distance), ")", collapse = ", ")
+nn_means_txt <- paste0(nn_means$airline, " (", fx(nn_means$distance), ")", collapse = ", ")
+```
+
+Sur l'ACP relative post-Covid, l'axe 1 explique `r pc(v1)` de la variance et l'axe 2 `r pc(v2)` : l'axe 1 est un axe de niveau global (les quatre sous-notes y pèsent presque également), si bien que la carte oppose surtout les compagnies bien et mal notées sur l'ensemble. Les voisins les plus proches de Wizz Air (distance euclidienne dans le plan) sont : `r nn_rel_txt`. Sur la carte des moyennes simples : `r nn_means_txt`. Les voisins communs aux deux cartes : `r paste(common, collapse = " et ")`. Le voisinage se lit donc surtout par le niveau de satisfaction ; il ne nomme pas à lui seul un concurrent « direct » au sens de l'offre.
+
+```{r fig_pos4, fig.cap="Carte ACP relative post-Covid"}
+include_graphics(P("outputs/positioning/figures/04_carte_acp_relative_postcovid.png"))
+```
+
+```{r fig_pos5, fig.cap="Carte des moyennes simples post-Covid (rapport qualité-prix et service en cabine)"}
+include_graphics(P("outputs/positioning/figures/05_carte_moyennes_postcovid.png"))
+```
+
+```{r fig_pos6, fig.cap="Mouvements pré-Covid vers post-Covid (post-Covid projeté dans l'espace pré-Covid)"}
+include_graphics(P("outputs/positioning/figures/06_carte_pre_post_fleches.png"))
+```
+
+Les positions libres de la carte sont des extrapolations géométriques à l'intérieur de l'enveloppe de 13 points : elles indiquent une combinaison de sous-notes qu'aucune compagnie n'occupe, pas un segment de clientèle observé (voir `outputs/positioning/READING.md`).
+
+```{r pca_table}
+tb(rel %>% left_join(means %>% select(airline, x_prix = x, y_service = y), by = "airline") %>%
+     mutate(group = grp_lab[group]) %>%
+     select(Compagnie = airline, Groupe = group, `Axe 1` = x, `Axe 2` = y,
+            `Moy. prix` = x_prix, `Moy. service` = y_service),
+   caption = "Coordonnées post-Covid : ACP relative (axes 1 et 2) et moyennes simples")
+```
+
+# Tâche 3 : moteurs de satisfaction par topic model
+
+Script : `R/04_topics.R` (affiché ci-dessous, non relancé ; la méthode complète est dans `outputs/topics/METHOD.md`).
+
+```{r src_topics, eval=FALSE, class.source="fold-hide"}
+```
+
+## Méthode en bref
+
+```{r topics_keys}
+kn <- rd("outputs/topics/key_numbers.csv") %>% deframe()
+sk <- rd("outputs/topics/searchK_results.csv")
+bg <- rd("outputs/topics/bigrams_kept.csv")
+Kmod <- as.integer(kn["K"])
+tb(sk %>% select(K, `Exclusivité` = exclus, `Cohérence sémantique` = semcoh, `Vraisemblance hors échantillon` = heldout, Résidus = residual),
+   digits = 3, caption = "Choix du nombre de topics : searchK, K de 6 à 16")
+```
+
+- **Corpus** : avis Economy des 12 concurrents, pré et post-Covid (`r fn(kn["n_competitor_docs"])` avis), car le post-Covid seul n'en compte que `r fn(kn["n_competitor_post"])` ; la période entre comme covariable. Les `r fn(kn["n_wizz_docs"])` avis de Wizz Air ne servent pas à estimer le modèle : ils sont projetés dessus.
+- **Prétraitement** : minuscules, sans ponctuation ni chiffres ; mots vides anglais ; **noms de compagnies, de villes et d'aéroports retirés** (sinon les topics se forment par compagnie ou par destination) ; mots de remplissage ; `r nrow(bg)` bigrammes retenus (customer service, cabin crew, hand luggage...) ; racinisation de Porter ; élagage des termes trop rares (moins de 25 avis) ou trop fréquents (plus de 40 % des avis) ; vocabulaire final de `r fn(kn["vocab_size"])` termes.
+- **Modèle** : STM (structural topic model) avec la note, le groupe et la période comme covariables de prévalence. **K = `r Kmod`** : la vraisemblance hors échantillon s'améliore de façon monotone sans coude net, la cohérence sémantique baisse quand K augmente, et K = 10 est le compromis le plus interprétable ; K = 8 fusionne des thèmes distincts et K = 12 isole surtout un petit thème de règles Covid (`outputs/topics/alt_K_terms.csv`).
+- **Robustesse** : comparaison à une LDA (Gibbs) et à un STM sur la moitié des avis (tableau plus bas).
+
+## Les topics et leurs libellés
+
+```{r topic_labels}
+tl <- rd("outputs/topics/topic_labels.csv")
+rob <- rd("outputs/topics/robustness_lda_halfsample.csv")
+unstable <- rob %>% filter(!stable) %>% pull(topic)
+tb(tl %>% left_join(rob %>% select(topic, `Corr. LDA` = cor_lda, `Corr. demi-échantillon` = half_sample_cor, stable), by = "topic") %>%
+     mutate(Stable = ifelse(stable, "oui", "non")) %>% select(-stable) %>%
+     rename(Topic = topic, Libellé = label, `Termes principaux (racines)` = top_terms),
+   caption = "Topics, libellés, termes principaux et stabilité")
+```
+
+Les libellés sont posés à la main à partir des termes les plus probables, des termes distinctifs (FREX) et des avis les plus typiques. Les topics `r paste(unstable, collapse = " et ")` sont instables (corrélation faible avec la LDA ou avec le demi-échantillon) : leurs résultats sont à lire avec prudence.
+
+```{r fig_topterms, fig.cap="Termes principaux par topic"}
+include_graphics(P("outputs/topics/figures/fig02_top_terms.png"))
+```
+
+### Avis typiques
+
+```{r examples}
+ex <- rd("outputs/topics/topic_examples.csv") %>% group_by(topic) %>% slice(1) %>% ungroup() %>%
+  left_join(tl %>% select(topic, label), by = "topic") %>%
+  mutate(excerpt = str_trunc(excerpt, 170))
+tb(ex %>% select(Topic = topic, Libellé = label, Compagnie = airline, Note = overall_rating, Extrait = excerpt))
+```
+
+## Parts de topics par compagnie, groupe et satisfaction
+
+```{r topic_shares}
+ts <- rd("outputs/topics/topic_shares.csv")
+wide_grp <- ts %>% filter(level == "group", period == "post_covid", is.na(sat)) %>%
+  select(group, topic, label, share) %>%
+  pivot_wider(names_from = group, values_from = share) %>%
+  left_join(ts %>% filter(level == "satisfaction", group == "competitors", period == "post_covid") %>%
+              mutate(sat = str_extract(sat, "^[A-Za-zé]+")) %>%
+              select(topic, sat, share) %>% pivot_wider(names_from = sat, values_from = share, names_prefix = "Concurrents "), by = "topic") %>%
+  arrange(topic)
+tb(wide_grp %>% mutate(across(c(focal, low_cost, network, starts_with("Concurrents")), ~ pc(.x))) %>%
+     rename(Topic = topic, Libellé = label, `Wizz Air` = focal, `Low-cost` = low_cost, `Réseau` = network),
+   caption = "Part moyenne de chaque topic dans les avis post-Covid (groupes), et chez les concurrents satisfaits, neutres et insatisfaits")
+```
+
+```{r fig_shares_air, fig.cap="Parts de topics par compagnie, post-Covid"}
+include_graphics(P("outputs/topics/figures/fig03_topic_shares_airline_post.png"))
+```
+
+```{r fig_shares_sat, fig.cap="Parts de topics selon la satisfaction, post-Covid"}
+include_graphics(P("outputs/topics/figures/fig05_topic_shares_satisfaction_post.png"))
+```
+
+## Relier topics et note globale
+
+```{r drivers}
+dr <- rd("outputs/topics/topic_drivers.csv")
+sens <- rd("outputs/topics/topic_drivers_sensitivity.csv")
+r2m <- rd("outputs/topics/r2_text_vs_subratings.csv")
+r2v <- deframe(r2m[, c("model", "r2")]); r2n <- r2m$n[1]
+r2_topics_only <- sens$r2[sens$model == "main_all_competitors"][1]
+top_pos <- dr %>% slice_max(coef, n = 1); top_neg <- dr %>% slice_min(coef, n = 1)
+n_sig <- sum(dr$p_value < 0.01)
+tb(dr %>% mutate(p_value = ifelse(p_value < 0.001, "< 0,001", sprintf("%.3f", p_value))) %>%
+     select(Topic = topic, Libellé = label, `Coef. (points de note)` = coef, `Erreur-type` = se, `p` = p_value, Importance = importance),
+   digits = 3, caption = "Régression de la note globale (1 à 10) sur les proportions de topics, concurrents, codage par déviation")
+```
+
+La note globale des concurrents est régressée sur les proportions de topics (avec groupe et période en contrôles, erreurs-types robustes) ; les coefficients sont exprimés en écart à la moyenne des dix effets, donc ils ne dépendent pas du topic de référence. Les proportions utilisées sont estimées sans l'information de la note, pour éviter la circularité. Lecture : un déplacement de 10 points de part vers le topic k, pris uniformément sur les autres topics, est **associé à** « coef » points de note en plus ou en moins. Sur les `r nrow(dr)` topics, `r n_sig` ont un effet significatif au seuil de 1 %. Le topic le plus associé à de bonnes notes est « `r top_pos$label` » (`r fx(top_pos$coef)`) ; le plus associé à de mauvaises notes est « `r top_neg$label` » (`r fx(top_neg$coef)`). Le R² du modèle à topics est de `r fx(r2_topics_only)` sur l'ensemble des concurrents.
+
+```{r fig_drivers, fig.cap="Association entre part de topic et note globale"}
+include_graphics(P("outputs/topics/figures/fig06_topic_drivers.png"))
+```
+
+## Comparaison avec les sous-notes
+
+```{r subdrivers}
+sd <- rd("outputs/topics/subrating_drivers.csv")
+sd_all <- sd %>% filter(scope == "competitors_all") %>% arrange(desc(lmg_share))
+sd_lc <- sd %>% filter(scope == "low_cost_all") %>% arrange(desc(lmg_share))
+sd_nw <- sd %>% filter(scope == "network_all") %>% arrange(desc(lmg_share))
+tb(sd %>% filter(scope %in% c("competitors_all", "low_cost_all", "network_all", "competitors_post_covid")) %>%
+     mutate(sub = sub("^sub_", "", subrating)) %>%
+     select(Périmètre = scope, `Sous-note` = sub, Coef. = coef, `Part du R² (LMG)` = lmg_share, `Part forêt aléatoire` = rf_share, n, R2 = r2),
+   digits = 3, caption = "Moteurs de la note globale selon les sous-notes (4 sous-notes bien renseignées)")
+r2tab <- tibble(Modèle = c("Sous-notes seules", "Topics seuls", "Sous-notes et topics"), R2 = unname(r2v[c("sous_notes_seules", "topics_seuls", "sous_notes_plus_topics")]))
+tb(r2tab, digits = 3, caption = paste0("Pouvoir explicatif de la note globale, mêmes avis (n = ", fn(r2n), ")"))
+```
+
+Sur les quatre sous-notes, le rapport qualité-prix (part du R² de `r pc(sd_all$lmg_share[1], 0)`) et le service au sol (`r pc(sd_all$lmg_share[2], 0)`) pèsent le plus sur la note globale ; les sous-notes expliquent `r pc(r2v["sous_notes_seules"], 0)` de la variance contre `r pc(r2v["topics_seuls"], 0)` pour les topics seuls, et ajouter les topics aux sous-notes fait passer le R² à `r pc(r2v["sous_notes_plus_topics"], 0)`. Les sous-notes sont des jugements de synthèse donnés par l'auteur, très proches de la note globale ; les topics décrivent ce dont l'auteur parle, avec moins de pouvoir prédictif mais un contenu explicatif.
+
+### Sujets importants non couverts par une sous-note
+
+```{r coverage}
+cov <- rd("outputs/topics/topic_coverage.csv")
+unc <- cov %>% filter(not_covered)
+tb(cov %>% transmute(Topic = topic, Libellé = label, `Sous-note naturelle` = sub("sub_", "", natural_subrating),
+                     Importance = importance, `Effet gardé après sous-notes` = share_of_effect_kept,
+                     `Corr. max. avec une sous-note` = max_abs_cor_subrating, `Non couvert` = ifelse(not_covered, "oui", "")),
+   digits = 2, caption = "Couverture des topics par les sous-notes")
+```
+
+Un topic est déclaré non couvert si aucune sous-note ne le couvre par construction, s'il reste significatif après contrôle des quatre sous-notes et si sa corrélation maximale avec une sous-note reste faible. `r nrow(unc)` topics répondent à ce critère : `r paste0("« ", unc$label, " »", collapse = ", ")`. Ce sont des sujets que la grille de sous-notes (siège, personnel, restauration, service au sol, prix...) ne mesure pas directement : bagages, annulations et remboursements, frais.
+
+## Appliquer le modèle à Wizz Air : importance-performance
+
+```{r ip}
+ip <- rd("outputs/topics/importance_performance_detail.csv")
+ip_t <- ip %>% transmute(Topic = topic, Libellé = label, Importance = importance,
+                         `Part Wizz Air` = wizz_share, `Part concurrents` = competitor_share,
+                         `Écart (points)` = 100 * gap, `p (Welch)` = gap_p_value,
+                         `Note moyenne si topic dominant` = round(wizz_mean_rating_when_topic, 2), `n dominant` = n_wizz_dominant)
+tb(ip_t %>% mutate(`p (Welch)` = ifelse(`p (Welch)` < 0.001, "< 0,001", sprintf("%.3f", `p (Welch)`))) %>%
+     mutate(across(c(`Part Wizz Air`, `Part concurrents`), pc)) %>%
+     mutate(`Note moyenne si topic dominant` = ifelse(is.na(`Note moyenne si topic dominant`), "aucun avis", format(`Note moyenne si topic dominant`, decimal.mark = ","))),
+   caption = "Importance et performance de Wizz Air, post-Covid (avis Wizz Air contre avis des concurrents)")
+over <- ip %>% filter(gap > 0, importance >= 0.2) %>% arrange(desc(gap))
+under <- ip %>% filter(gap < 0) %>% arrange(gap)
+```
+
+Post-Covid, Wizz Air est **surreprésentée** par rapport aux concurrents sur les topics d'importance non négligeable : `r paste0("« ", over$label, " » (+", fx(100*over$gap, 1), " points, importance ", fx(over$importance), ")", collapse = " ; ")`. Elle est **sous-représentée** surtout sur `r paste0("« ", under$label[1:2], " » (", fx(100*under$gap[1:2], 1), " points)", collapse = " et ")`. Les avis de Wizz Air dont le topic dominant est un topic négatif ont des notes moyennes proches de 1 ; les effectifs par topic dominant sont petits (colonne « n dominant »). L'écart de composition thématique est **associé à** un écart de note ; ce n'est pas une décomposition causale.
+
+```{r fig_ip, fig.cap="Importance (concurrents) et performance (écart de part, Wizz Air moins concurrents)"}
+include_graphics(P("outputs/topics/figures/fig07_importance_performance_wizz.png"))
+```
+
+# Tâche 4 : couche IA
+
+Script : `python/05_ai_layer.py` (affiché, non relancé ; méthode dans `outputs/ai/METHOD.md`). Trois méthodes de sentiment sont comparées, plus des dictionnaires d'aspects.
+
+```{python src_ai, eval=FALSE, python.reticulate=FALSE, class.source="fold-hide"}
+```
+
+```{r ai_meta}
+meta <- jsonlite::fromJSON(P("outputs/ai/cache/model_meta.json"))
+val <- rd("outputs/ai/validation.csv")
+vg <- rd("outputs/ai/validation_by_group.csv")
+div <- rd("outputs/ai/divergences.csv")
+asp <- rd("outputs/ai/aspect_keywords.csv")
+v <- function(m, col) val[[col]][val$method == m]
+```
+
+- **Transformer** : `r meta$model` (modèle de sentiment à trois classes de Hugging Face, **sans réentraînement** sur nos données), appliqué au titre et au texte ; les avis longs sont tronqués en gardant le début et la fin (`r meta$n_truncated` avis concernés). Durée d'inférence : environ `r round(meta$seconds / 60, 1)` minutes sur puce Apple (`r meta$device`).
+- **Lexique** : VADER, seuils +0,05 et -0,05.
+- **Référence supervisée** : TF-IDF et régression logistique en validation croisée à 5 plis ; entraînée sur la référence elle-même, c'est un plafond, pas une comparaison à armes égales.
+- **Échantillon** : tous les avis Economy post-Covid et 2 000 avis pré-Covid tirés avec `seed = 42`, soit n = `r fn(val$n[1])`.
+- **Aspects** : dictionnaires d'expressions régulières, sans modèle ; ils mesurent des mentions, pas leur polarité.
+
+## Validation des modèles
+
+La référence est la note globale découpée en trois classes (1 à 4, 5-6, 7 à 10). **Aucun avis n'a été codé à la main** : il s'agit d'une validation contre un proxy, et un désaccord peut venir du modèle ou d'un écart réel entre texte et note.
+
+```{r validation}
+tb(val %>% rename(Méthode = method, n = n, Exactitude = accuracy, `F1 macro` = macro_f1, Kappa = kappa, Spearman = spearman_with_rating),
+   digits = 3, caption = "Validation globale contre la note (proxy)")
+vgp <- vg %>% filter(method == "transformer_roberta") %>%
+  mutate(group = grp_lab[group]) %>%
+  select(Période = period, Groupe = group, n, Exactitude = accuracy, `F1 macro` = macro_f1, Kappa = kappa, Spearman = spearman_with_rating)
+tb(vgp, digits = 3, caption = "Transformer : validation par groupe et période")
+acc_wz_post <- vg$accuracy[vg$method == "transformer_roberta" & vg$period == "post_covid" & vg$group == "focal"]
+sp_wz_post <- vg$spearman_with_rating[vg$method == "transformer_roberta" & vg$period == "post_covid" & vg$group == "focal"]
+```
+
+Le transformer atteint `r pc(v("transformer_roberta","accuracy"), 0)` d'exactitude et un kappa de `r fx(v("transformer_roberta","kappa"))`, contre `r pc(v("lexicon_vader","accuracy"), 0)` et `r fx(v("lexicon_vader","kappa"))` pour VADER ; la référence supervisée est à `r pc(v("tfidf_logreg_cv5","accuracy"), 0)` (kappa `r fx(v("tfidf_logreg_cv5","kappa"))`), mais elle a vu la référence. Chez Wizz Air post-Covid l'exactitude est la plus haute (`r pc(acc_wz_post, 0)`) alors que la corrélation de Spearman est plus faible (`r fx(sp_wz_post)`) : près de 9 avis sur 10 ont une note de 4 ou moins, il y a donc peu de variance à expliquer (restriction d'étendue) ; ce n'est pas un échec du modèle. La classe neutre (notes 5 et 6) est la moins bien reconnue par toutes les méthodes.
+
+## Sentiment par groupe
+
+```{r sentiment}
+st <- rd("outputs/ai/sentiment_transformer.csv")
+ss <- st %>% inner_join(rv %>% select(review_id, grp, period, airline, overall_rating, recommended), by = "review_id") %>%
+  mutate(sent = p_pos - p_neg)
+sent_tab <- ss %>% filter(period == "post_covid") %>% group_by(Groupe = grp) %>%
+  summarise(n = n(), `Sentiment moyen (p_pos - p_neg)` = mean(sent), `Textes négatifs` = mean(label == "negative"),
+            `Notes <= 4` = mean(overall_rating <= 4), `Note moyenne` = mean(overall_rating), .groups = "drop")
+tb(sent_tab %>% mutate(across(c(`Textes négatifs`, `Notes <= 4`), pc)), caption = "Sentiment du texte et note, post-Covid")
+sw <- sent_tab[sent_tab$Groupe == "Wizz Air", ]; sl <- sent_tab[sent_tab$Groupe == "Low-cost", ]
+```
+
+Post-Covid, le sentiment moyen du texte est de `r fx(sw$"Sentiment moyen (p_pos - p_neg)")` pour Wizz Air contre `r fx(sl$"Sentiment moyen (p_pos - p_neg)")` pour les low-cost : le texte et la note racontent la même histoire de niveau (`r pc(sw$"Textes négatifs", 0)` de textes négatifs chez Wizz Air contre `r pc(sw$"Notes <= 4", 0)` de notes de 4 ou moins).
+
+```{r fig_ai_sent, fig.cap="Sentiment par compagnie (couche IA)"}
+include_graphics(P("outputs/ai/figures/sentiment_par_compagnie.png"))
+```
+
+```{r fig_ai_conf, fig.cap="Matrice de confusion entre classe de note et sentiment du texte"}
+include_graphics(P("outputs/ai/figures/confusion_note_sentiment.png"))
+```
+
+## Où le texte et la note divergent
+
+```{r divergence}
+dv <- div %>% count(divergence_type, name = "n_cas") %>%
+  mutate(Type = recode(divergence_type, note_haute_texte_negatif = "Note haute (>= 8), texte négatif", note_basse_texte_positif = "Note basse (<= 3), texte positif"))
+n_hi <- sum(ss$overall_rating >= 8); n_lo <- sum(ss$overall_rating <= 3)
+n_hi_neg <- dv$n_cas[dv$divergence_type == "note_haute_texte_negatif"]
+n_lo_pos <- dv$n_cas[dv$divergence_type == "note_basse_texte_positif"]
+n_hi_norec <- sum(div$divergence_type == "note_haute_texte_negatif" & div$recommended %in% FALSE)
+mid <- ss %>% filter(overall_rating %in% 5:6)
+mid_neg <- mean(mid$label == "negative")
+tb(dv %>% select(Type, `Nombre de cas` = n_cas), caption = "Divergences nettes entre note et texte (probabilité de la classe opposée >= 0,5)")
+```
+
+Les divergences nettes sont rares : `r n_hi_neg` avis sur `r fn(n_hi)` notes de 8 ou plus ont un texte nettement négatif (`r pc(n_hi_neg / n_hi)`), et `r n_lo_pos` sur `r fn(n_lo)` notes de 3 ou moins ont un texte nettement positif (`r pc(n_lo_pos / n_lo)`). Parmi les premiers, `r n_hi_norec` sur `r n_hi_neg` ne recommandent pas la compagnie : cela évoque des erreurs de saisie de l'échelle (10 pris pour la pire note) plutôt que des erreurs du modèle. Dans d'autres cas, le texte est négatif parce qu'il raconte un incident (retard dû à l'aéroport, annulation pour maladie) alors que la note juge la réponse de la compagnie. La vraie zone de désaccord est le milieu de l'échelle : sur `r nrow(mid)` avis notés 5 ou 6, le texte est classé négatif dans `r pc(mid_neg, 0)` des cas. Un avis moyen se raconte surtout par ses incidents.
+
+## Aspects mentionnés (dictionnaires, post-Covid)
+
+```{r aspects}
+as_g <- asp %>% filter(level == "group") %>%
+  mutate(Groupe = recode(unit, low_cost = "Low-cost", network = "Réseau"))
+as_w <- as_g %>% select(Aspect = aspect, Groupe, share_mentions, mean_rating_when_mentioned) %>%
+  pivot_wider(names_from = Groupe, values_from = c(share_mentions, mean_rating_when_mentioned))
+tb(as_w %>% arrange(Aspect) %>% transmute(Aspect,
+     `Mentions Wizz Air` = pc(`share_mentions_Wizz Air`, 0), `Mentions Low-cost` = pc(`share_mentions_Low-cost`, 0), `Mentions Réseau` = pc(`share_mentions_Réseau`, 0),
+     `Note si mentionné, Wizz Air` = `mean_rating_when_mentioned_Wizz Air`, `Note si mentionné, Low-cost` = `mean_rating_when_mentioned_Low-cost`, `Note si mentionné, Réseau` = `mean_rating_when_mentioned_Réseau`),
+   digits = 1, caption = "Part d'avis mentionnant chaque aspect et note moyenne quand il est mentionné")
+a_cx <- as_w[as_w$Aspect == "annulations et retards", ]
+a_rb <- as_w[as_w$Aspect == "remboursements et réclamations", ]
+```
+
+Les annulations et retards sont mentionnés dans `r pc(a_cx$"share_mentions_Wizz Air", 0)` des avis de Wizz Air contre `r pc(a_cx$"share_mentions_Low-cost", 0)` pour les low-cost et `r pc(a_cx$"share_mentions_Réseau", 0)` pour les compagnies réseau ; les remboursements et réclamations dans `r pc(a_rb$"share_mentions_Wizz Air", 0)` contre `r pc(a_rb$"share_mentions_Low-cost", 0)` et `r pc(a_rb$"share_mentions_Réseau", 0)`. Une mention ne dit pas si l'aspect est loué ou critiqué ; la note moyenne quand il est mentionné donne le sens.
+
+```{r fig_ai_aspects, fig.cap="Aspects mentionnés par groupe (couche IA)"}
+include_graphics(P("outputs/ai/figures/aspects_mentions.png"))
+```
+
+# Tâche 5 : recommandation de positionnement
+
+Les chiffres d'appui viennent de `R/07_recommendation_inputs.R` (`outputs/recommendation/`). Les énoncés ci-dessous sont des **hypothèses de travail** appuyées sur des associations observées dans des avis auto-sélectionnés ; ils doivent être validés par une enquête ou un test auprès de passagers avant toute campagne.
+
+```{r reco_data}
+evo <- rd("outputs/recommendation/evolution_pre_post.csv")
+rec <- rd("outputs/recommendation/recommended_share_post.csv")
+swg <- rd("outputs/recommendation/subratings_wizz_vs_groups_post.csv")
+tt <- rd("outputs/recommendation/wizz_traveller_types_post.csv")
+apt <- rd("outputs/recommendation/wizz_airports_post.csv")
+wq <- rd("outputs/recommendation/wizz_quarterly.csv")
+evo_wz <- evo %>% filter(airline == "Wizz Air")
+rank_drop <- rank(evo$delta_rating)[evo$airline == "Wizz Air"]
+evo_volotea <- evo %>% filter(airline == "Volotea")
+n_up <- sum(evo$delta_rating > 0)
+vfm_w <- swg$sub_value_for_money[swg$grp == "Wizz Air"]; vfm_l <- swg$sub_value_for_money[swg$grp == "low_cost"]; vfm_n <- swg$sub_value_for_money[swg$grp == "network"]
+rec_w <- rec$share_recommended[rec$grp == "Wizz Air"]; rec_l <- rec$share_recommended[rec$grp == "low_cost"]; rec_n <- rec$share_recommended[rec$grp == "network"]
+```
+
+## Où en est Wizz Air depuis Covid
+
+```{r evo_table}
+tb(evo %>% mutate(group = grp_lab[group]) %>%
+     select(Compagnie = airline, Groupe = group, `n pré` = n_pre_covid, `n post` = n_post_covid,
+            `Note pré` = mean_rating_pre_covid, `Note post` = mean_rating_post_covid, `Variation` = delta_rating,
+            `Insatisfaits pré` = share_dissatisfied_pre_covid, `Insatisfaits post` = share_dissatisfied_post_covid) %>%
+     mutate(across(c(`Insatisfaits pré`, `Insatisfaits post`), pc)),
+   caption = "Évolution pré/post-Covid par compagnie (Economy), triée par variation de la note moyenne")
+```
+
+```{r wz_quarterly, fig.height=3.6, fig.cap="Note moyenne trimestrielle des avis Wizz Air (Economy)"}
+ggplot(wq, aes(quarter, mean_rating, group = 1)) + geom_line(colour = "#6a1b9a") + geom_point(aes(size = n), colour = "#6a1b9a") +
+  geom_vline(xintercept = "2021-T3", linetype = 2, colour = "grey40") +
+  labs(x = NULL, y = "Note moyenne (1 à 10)", size = "Avis") + theme_minimal() +
+  theme(axis.text.x = element_text(angle = 60, hjust = 1))
+```
+
+La note moyenne de Wizz Air passe de `r fx(evo_wz$mean_rating_pre_covid)` à `r fx(evo_wz$mean_rating_post_covid)` (variation de `r fx(evo_wz$delta_rating)`), le `r rank_drop`e plus fort recul sur `r nrow(evo)` compagnies ; la dégradation touche presque tout le marché (seulement `r n_up` compagnie sur `r nrow(evo)` progresse : Volotea, de `r fx(evo_volotea$mean_rating_pre_covid, 1)` à `r fx(evo_volotea$mean_rating_post_covid, 1)`, sur `r evo_volotea$n_pre_covid` puis `r evo_volotea$n_post_covid` avis). Wizz Air finit parmi les compagnies les plus basses : `r pc(rec_w, 0)` seulement de ses auteurs post-Covid recommandent la compagnie, contre `r pc(rec_l, 0)` pour les low-cost et `r pc(rec_n, 0)` pour les compagnies réseau.
+
+## Cibles et cadre de référence
+
+- **Cibles** : voyageurs loisirs en couple, seuls ou en famille, qui forment l'essentiel des avis post-Covid de Wizz Air (`r paste0(tt$traveller_type[1:3], " : ", tt$n[1:3], collapse = " ; ")`) ; le voyage d'affaires est trop rare dans les données (`r tt$n[tt$traveller_type == "Business"]` avis) pour être une cible étayée.
+- **Cadre de référence** : la low-cost à bas prix, **et non** la compagnie réseau. Les deux groupes sont jugés sur des moteurs très proches (voir les questions guides) ; la promesse est donc évaluée sur les mêmes critères que ceux des concurrents.
+- **Points de parité** (le minimum pour être considérée) : un vol qui part, un bagage qui arrive, un remboursement qui se fait. Ce sont les sujets sur lesquels Wizz Air est la plus pénalisée post-Covid (voir les écarts importance-performance).
+- **Points de différence** (candidats, à tester) : le rapport qualité-prix est la sous-note qui pèse le plus sur la note globale chez les concurrents ; pour Wizz Air il est de `r fx(vfm_w)` sur 5 contre `r fx(vfm_l)` pour les low-cost et `r fx(vfm_n)` pour les compagnies réseau. Aujourd'hui les avis ne donnent donc **pas** de base pour une promesse de différence ; le seul point de différence défendable est à reconquérir : un prix bas **sans mauvaise surprise** (frais de bagages lisibles, politique d'annulation et de remboursement claire).
+- **Raisons de croire** : elles doivent être des engagements mesurables (délai de remboursement, taux de régularité, frais affichés d'emblée), suivis publiquement, plutôt que des qualificatifs de marque. Les données actuelles ne fournissent pas de raison de croire déjà acquise.
+- **Énoncé proposé (à valider)** : « Des prix bas et une promesse tenue : on vous dit ce que vous payez, on vous emmène à destination, et on vous rembourse quand ce n'est pas le cas. »
+
+## Problèmes opérationnels à corriger avant que la promesse soit crédible
+
+```{r ops}
+ipw <- ip %>% filter(gap > 0) %>% arrange(desc(gap)) %>% slice_head(n = 3)
+tb(ipw %>% transmute(Topic = label, `Part Wizz Air` = pc(wizz_share), `Part concurrents` = pc(competitor_share),
+                     `Écart (points)` = 100 * gap, Importance = importance, `Note si dominant` = wizz_mean_rating_when_topic),
+   caption = "Les trois sujets où Wizz Air est la plus surreprésentée (post-Covid)")
+tb(apt %>% slice_head(n = 8) %>% rename(Aéroport = airport, `Avis post-Covid` = n, `Note moyenne` = mean_rating, `Part insatisfaits` = share_dissatisfied),
+   caption = "Aéroports les plus cités dans les avis Wizz Air post-Covid")
+tb(tt %>% rename(`Type de voyageur` = traveller_type, `Note moyenne` = mean_rating, `Part insatisfaits` = share_dissatisfied),
+   caption = "Wizz Air post-Covid par type de voyageur")
+min_dis <- min(tt$share_dissatisfied[tt$n >= 15])
+```
+
+Les problèmes à traiter en premier sont, par ordre d'écart : `r paste0("« ", ipw$label, " » (+", fx(100*ipw$gap, 1), " points)", collapse = ", ")`. Ces sujets sont aussi associés à de plus mauvaises notes chez les concurrents. Par ailleurs, `r pc(mean(wz$overall_rating[wz$period == "post_covid"] <= 4), 0)` des avis post-Covid de Wizz Air sont insatisfaits et la part d'insatisfaits est d'au moins `r pc(min_dis, 0)` dans chaque segment de voyageurs d'au moins 15 avis : cela suggère un problème général plutôt qu'un segment particulier.
+
+## Forces à communiquer et faiblesses de concurrents à attaquer
+
+```{r strengths}
+tb(swg %>% mutate(grp = recode(grp, low_cost = "Low-cost", network = "Réseau")) %>%
+     rename_with(~ sub("^sub_", "", .x)) %>% rename(Groupe = grp), digits = 2,
+   caption = "Sous-notes moyennes post-Covid : Wizz Air contre groupes")
+vv <- evo %>% filter(n_post_covid >= 50, airline != "Wizz Air") %>% arrange(desc(share_dissatisfied_post_covid)) %>% slice_head(n = 3)
+best_dom <- ip %>% filter(n_wizz_dominant >= 10) %>% slice_max(wizz_mean_rating_when_topic, n = 1)
+```
+
+- **Forces à communiquer** : les avis ne permettent aujourd'hui de revendiquer qu'avec réserve. Les avis de Wizz Air dominés par le topic « `r best_dom$label` » sont bien notés (`r fx(best_dom$wizz_mean_rating_when_topic, 1)` en moyenne, n = `r best_dom$n_wizz_dominant`), mais ils sont peu nombreux. Il faut d'abord produire des preuves (régularité, remboursements) avant de communiquer.
+- **Faiblesses de concurrents** : sur les compagnies avec au moins 50 avis post-Covid, les plus fortes parts d'insatisfaits sont `r paste0(vv$airline, " (", pc(vv$share_dissatisfied_post_covid, 0), ")", collapse = ", ")`. Les concurrents réseau et low-cost sont aussi touchés par les perturbations du secteur : une attaque frontale sur la ponctualité serait peu crédible tant que Wizz Air n'a pas rétabli ses propres chiffres.
+- **Routes** : les effectifs par route sont trop petits pour des recommandations route par route (au plus `r max(rd("outputs/recommendation/wizz_routes_post.csv")$n)` avis par route) ; la lecture se fait à l'échelle de l'aéroport, tableau ci-dessus.
+
+## Limites des données et validation
+
+- Avis volontaires et auto-sélectionnés : les expériences extrêmes sont surreprésentées (`r pc(pct_one, 0)` des avis post-Covid de Wizz Air ont la note 1). Ils ne représentent pas l'ensemble des passagers.
+- Effectifs post-Covid faibles pour certaines compagnies et pour les notes par topic dominant chez Wizz Air.
+- Associations, pas causes : les coefficients ne disent pas ce qui ferait monter la note si l'on agissait sur un thème.
+- Il s'agit d'une réplique pédagogique de site d'avis (mars 2023) : aucune conclusion ne vaut pour la vraie compagnie.
+- Validation à prévoir : enquête de perception auprès de passagers, test des énoncés, et suivi des trois indicateurs mensuels proposés plus bas à mesure que de nouveaux avis arrivent.
+
+# Limites
+
+- **Données** : réplique pédagogique, avis jusqu'à mars 2023 ; aucune donnée de vol réelle (retards, annulations) pour valider ce que disent les avis. Auto-sélection des auteurs. Aucun avis codé à la main : la validation de la couche IA se fait contre la note, qui est un proxy.
+- **Période** : la coupure au 1er juillet 2021 est un choix ; `r pc(1 - share_flown, 0)` des avis n'ont pas de date de vol et sont datés par leur date de publication.
+- **Petits effectifs** : `r small_txt` en post-Covid ; les comparaisons de moyennes par compagnie et par topic dominant sont fragiles.
+- **Topic model** : le modèle est appris sur les concurrents ; un thème propre à Wizz Air qui n'existerait pas chez eux serait absorbé dans les thèmes existants. Les topics `r paste(unstable, collapse = " et ")` sont instables. Les étiquettes sont des interprétations humaines. Racines anglaises : les rares avis non anglophones sont mal représentés.
+- **Cartes** : l'ACP porte sur 13 points et 4 variables, elle est descriptive ; les positions sont relatives au marché de la période ; les « positions libres » sont des extrapolations.
+- **IA** : le transformer est entraîné sur des tweets, tronque les avis longs et capte mal l'ironie ; les dictionnaires d'aspects ont un rappel et une précision imparfaits.
+- **Associations, pas causes** dans tout le document.
+
+# Réponses aux questions guides
+
+```{r answers_prep}
+# Q2 : indicateurs grossiers sur le texte brut post-Covid (sans gestion de la négation)
+causes <- list(`Grève ou action sociale` = "strike|industrial action",
+               `Contrôle aérien` = "air traffic|\\batc\\b",
+               `Météo` = "weather|storm|snow|\\bfog\\b",
+               `Files de sécurité ou congestion d'aéroport` = "security (queue|check|line)|long queue|queues|overcrowd|chaos",
+               `Problème technique` = "technical (problem|issue|fault)|mechanical",
+               `Annulation` = "cancel",
+               `Remboursement ou compensation` = "refund|compensation|reimburs",
+               `Service client` = "customer (service|support)|call centre|no (reply|response|answer)")
+txt <- tolower(paste(eco$title, eco$text))
+cm <- map_dfr(names(causes), function(nm) {
+  hit <- str_detect(txt, causes[[nm]])
+  eco %>% mutate(hit = hit) %>% filter(period == "post_covid") %>% group_by(grp) %>%
+    summarise(Sujet = nm, part = mean(hit), .groups = "drop")
+})
+cm_w <- cm %>% pivot_wider(names_from = grp, values_from = part) %>%
+  select(Sujet, `Wizz Air`, `Low-cost`, `Réseau`) %>% mutate(across(-Sujet, ~ pc(.x, 0)))
+cp <- function(s, gr) cm$part[cm$Sujet == s & cm$grp == gr]
+ipt <- ip %>% mutate(gap_pts = 100 * gap)
+tshare <- function(k) ts %>% filter(level == "group", period == "post_covid", is.na(sat), topic == k) %>% select(group, share) %>% deframe()
+topic7 <- tshare(7); topic9 <- tshare(9); topic10 <- tshare(10)
+# Q3 : low-cost contre réseau
+lcnw <- sens %>% filter(model %in% c("low_cost_only", "network_only")) %>% select(topic, label, model, coef) %>%
+  pivot_wider(names_from = model, values_from = coef) %>% mutate(ecart = low_cost_only - network_only)
+cor_lcnw <- cor(lcnw$low_cost_only, lcnw$network_only)
+lmg_lc <- setNames(sd_lc$lmg_share, sub("^sub_", "", sd_lc$subrating)); lmg_nw <- setNames(sd_nw$lmg_share, sub("^sub_", "", sd_nw$subrating))
+big_diff <- lcnw %>% slice_max(abs(ecart), n = 2)
+```
+
+## 1. Un ultra-low-cost peut-il être plus que « cheap » ? Que peut-il promettre de crédible après Covid ?
+
+Les avis disent que le prix seul ne suffit pas à satisfaire : le rapport qualité-prix est la sous-note la plus associée à la note globale (`r pc(sd_all$lmg_share[sd_all$subrating == "sub_value_for_money"], 0)` du R²), puis vient le service au sol (`r pc(sd_all$lmg_share[sd_all$subrating == "sub_ground_service"], 0)`), et chez Wizz Air post-Covid la sous-note de rapport qualité-prix est de `r fx(vfm_w)` sur 5 contre `r fx(vfm_l)` pour les low-cost. Un prix bas n'est donc pas perçu comme « de la valeur » quand les incidents se multiplient. Ce que Wizz Air peut promettre de **crédible** après Covid est d'abord une promesse de fiabilité et de traitement des problèmes (vols assurés, remboursement, frais lisibles), car ce sont les sujets sur lesquels elle s'écarte le plus du marché (`r pc(topic10["focal"], 0)` de ses avis relèvent du topic annulations, remboursements et service client contre `r pc(topic10["low_cost"], 0)` chez les low-cost et `r pc(topic10["network"], 0)` chez les compagnies réseau). Une promesse « plus que cheap » (confort, expérience) ne trouve pas d'appui dans les avis actuels : la sous-note de confort du siège est de `r fx(swg$sub_seat_comfort[swg$grp == "Wizz Air"], 1)` contre `r fx(swg$sub_seat_comfort[swg$grp == "low_cost"], 1)` pour les low-cost.
+
+## 2. Quels moteurs Wizz Air contrôle-t-elle, lesquels sont communs à l'industrie ?
+
+```{r q2_table}
+tb(cm_w, caption = "Part des avis Economy post-Covid dont le texte contient l'expression (indicateur grossier, sans gestion de la négation)")
+```
+
+Les sujets où Wizz Air est surreprésentée relèvent surtout de ce que la compagnie gère elle-même : annulations, remboursements et service client (écart de `r fx(ipt$gap_pts[ipt$topic == 10], 1)` points avec les concurrents), frais de bagages et d'embarquement (`r fx(ipt$gap_pts[ipt$topic == 9], 1)` points) et retards et correspondances (`r fx(ipt$gap_pts[ipt$topic == 7], 1)` points). Les retards et l'attente sont aussi un sujet de **tout le secteur** : le topic « Retards, correspondances et attente » pèse `r pc(topic7["low_cost"], 0)` chez les low-cost et `r pc(topic7["network"], 0)` chez les compagnies réseau (`r pc(topic7["focal"], 0)` chez Wizz Air). Les mentions de grèves (`r pc(cp("Grève ou action sociale", "Wizz Air"), 0)` des avis Wizz Air, `r pc(cp("Grève ou action sociale", "Low-cost"), 0)` pour les low-cost, `r pc(cp("Grève ou action sociale", "Réseau"), 0)` pour le réseau), de contrôle aérien (`r pc(cp("Contrôle aérien", "Wizz Air"), 0)`, `r pc(cp("Contrôle aérien", "Low-cost"), 0)`, `r pc(cp("Contrôle aérien", "Réseau"), 0)`) et de files ou de congestion d'aéroport (`r pc(cp("Files de sécurité ou congestion d'aéroport", "Wizz Air"), 0)`, `r pc(cp("Files de sécurité ou congestion d'aéroport", "Low-cost"), 0)`, `r pc(cp("Files de sécurité ou congestion d'aéroport", "Réseau"), 0)`) concernent tous les groupes : ces causes extérieures sont communes à l'industrie et rarement citées. Cette recherche de mots ne dit pas si la cause est réelle. Ce qui distingue Wizz Air est donc moins l'exposition aux perturbations que le traitement qui suit : mentions d'annulation (`r pc(cp("Annulation", "Wizz Air"), 0)` contre `r pc(cp("Annulation", "Low-cost"), 0)` pour les low-cost), de remboursement (`r pc(cp("Remboursement ou compensation", "Wizz Air"), 0)` contre `r pc(cp("Remboursement ou compensation", "Low-cost"), 0)`) et de service client. Notre lecture : les moteurs « contrôlables » sont la gestion des annulations, le remboursement, le service client et la clarté des frais ; les moteurs « sectoriels » sont les retards d'ensemble et la congestion des aéroports.
+
+## 3. Les passagers jugent-ils les low-cost sur d'autres critères que les compagnies réseau ?
+
+Les critères sont très proches. Les deux sous-notes les plus associées à la note sont les mêmes pour les deux groupes (rapport qualité-prix `r pc(lmg_lc["value_for_money"], 0)` chez les low-cost et `r pc(lmg_nw["value_for_money"], 0)` chez le réseau, puis service au sol `r pc(lmg_lc["ground_service"], 0)` et `r pc(lmg_nw["ground_service"], 0)`). Sur les topics, les coefficients des modèles estimés séparément sur les low-cost et sur le réseau sont corrélés à `r fx(cor_lcnw)` : les mêmes sujets sont associés à de bonnes ou mauvaises notes. Les écarts les plus nets concernent « `r big_diff$label[1]` » (coefficient `r fx(big_diff$low_cost_only[1])` chez les low-cost contre `r fx(big_diff$network_only[1])` chez le réseau) et « `r big_diff$label[2]` » (`r fx(big_diff$low_cost_only[2])` contre `r fx(big_diff$network_only[2])`). Nous n'avons pas testé formellement ces différences. Les passagers des deux groupes jugent donc en grande partie sur les mêmes critères, avec des écarts de poids sur certains sujets.
+
+## 4. Où les résultats texte et notes concordent-ils ou divergent-ils, et pourquoi ?
+
+Ils **concordent** sur le niveau : chez Wizz Air post-Covid, `r pc(sw$"Textes négatifs", 0)` des textes sont négatifs et `r pc(sw$"Notes <= 4", 0)` des notes valent 4 ou moins ; le transformer retrouve la classe de la note avec `r pc(v("transformer_roberta","accuracy"), 0)` d'exactitude. Ils concordent aussi sur les moteurs : les topics seuls expliquent `r pc(r2v["topics_seuls"], 0)` de la variance de la note, et ajouter les topics aux sous-notes fait passer le R² de `r pc(r2v["sous_notes_seules"], 1)` à `r pc(r2v["sous_notes_plus_topics"], 1)`. Ils **divergent** : (a) sur les sujets que les sous-notes ne couvrent pas (`r nrow(unc)` topics, dont `r paste0("« ", unc$label, " »", collapse = ", ")`) ; (b) sur les avis notés 5 ou 6, dont `r pc(mid_neg, 0)` sont négatifs dans le texte ; (c) sur de rares cas de note haute avec texte négatif (`r n_hi_neg` avis), souvent liés à une inversion probable de l'échelle (`r n_hi_norec` de ces auteurs ne recommandent pas la compagnie) ou à un incident raconté puis bien géré. La note résume un jugement, le texte raconte un événement : l'écart tient à ce que le texte décrit l'incident et la note juge la réponse.
+
+## 5. Quels 3 chiffres le CMO doit-il regarder chaque mois dans le dashboard ?
+
+```{r q5_numbers}
+tri <- tibble(
+  Indicateur = c("Part de satisfaits (note >= 7)", "Part des avis sur annulations, remboursements et service client", "Part d'avis recommandant la compagnie"),
+  `Wizz Air post-Covid` = c(pc(wz_row$Satisfaits), pc(topic10["focal"]), pc(rec_w)),
+  `Référence low-cost post-Covid` = c(pc(g("Low-cost", "post_covid", "Satisfaits")), pc(topic10["low_cost"]), pc(rec_l)))
+tb(tri, caption = "Trois indicateurs mensuels proposés, avec leur valeur actuelle")
+```
+
+Nous proposons : (1) la **part de satisfaits** (`r pc(wz_row$Satisfaits, 0)` pour Wizz Air contre `r pc(g("Low-cost","post_covid","Satisfaits"), 0)` pour les low-cost) comme indicateur de niveau ; (2) la **part des avis relevant du topic annulations, remboursements et service client** (`r pc(topic10["focal"], 0)`), sujet le plus surreprésenté chez Wizz Air et l'un de ceux associés aux plus mauvaises notes ; (3) la **part d'auteurs qui recommandent la compagnie** (`r pc(rec_w, 0)`), qui complète la note par un comportement déclaré. Tous trois sont à suivre par mois **avec le nombre d'avis**, car certains mois reposent sur peu d'avis.
+
+# Packages et versions
+
+```{r sessioninfo}
+sessionInfo()
+```
+
+```{r pyvers}
+py <- P(".venv", "bin", "python")
+if (file.exists(py)) {
+  out <- suppressWarnings(system2(py, c("-m", "pip", "list"), stdout = TRUE, stderr = FALSE))
+  want <- c("transformers", "torch", "scikit-learn", "vaderSentiment", "pandas")
+  keep <- out[tolower(sub("\\s.*$", "", out)) %in% tolower(want)]
+  cat("Python (.venv) :", system2(py, "--version", stdout = TRUE), "\n"); cat(c(out[1:2], keep), sep = "\n")
+} else cat("Environnement Python .venv absent : voir README.md pour le recréer.\n")
+```
+
+Les versions des paquets utilisés par `R/04_topics.R` (stm, quanteda, relaimpo, randomForest, topicmodels) figurent dans `outputs/topics/sessionInfo.txt`.
+
+```{r topics_session, class.output="fold-hide"}
+cat(head(readLines(P("outputs/topics/sessionInfo.txt")), 60), sep = "\n")
+```
