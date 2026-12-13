@@ -1,4 +1,4 @@
 model,n,r2
-sous_notes_seules,9083,0.8595
-topics_seuls,9083,0.6689
-sous_notes_plus_topics,9083,0.8802
+subratings_only,9083,0.8595
+topics_only,9083,0.6689
+subratings_plus_topics,9083,0.8802

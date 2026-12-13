@@ -1,78 +1,78 @@
-# Codebook de `data/clean/reviews.csv`
+# Codebook of `data/clean/reviews.csv`
 
-Avis de 13 compagnies collectés sur le site d'avis réplique `appliedmarketinganalytics.com/UGC` (avis jusqu'à mars 2023), produits par `R/01_crawl.R` puis nettoyés par `R/02_clean.R`. Une ligne par avis. Encodage UTF-8, séparateur virgule, `NA` pour les valeurs manquantes. **18 059 lignes, 22 colonnes**, dont 14 223 avis en cabine Economy (seule cabine analysée dans le projet).
+Reviews of 13 airlines collected from the replica review site `appliedmarketinganalytics.com/UGC` (reviews up to March 2023), produced by `R/01_crawl.R` and then cleaned by `R/02_clean.R`. One row per review. UTF-8 encoding, comma separator, `NA` for missing values. **18,059 rows, 22 columns**, of which 14,223 reviews are in the Economy cabin (the only cabin analysed in the project).
 
-## Colonnes
+## Columns
 
-| Colonne | Type | Description | Valeurs | Manquants |
+| Column | Type | Description | Values | Missing |
 |---|---|---|---|---|
-| `review_id` | texte | identifiant stable : nom de compagnie en snake_case, tiret bas, identifiant de l'avis sur le site | ex. `wizz_air_141267` | 0,0 % |
-| `airline` | texte | compagnie, nom de `config/airlines.csv` | 13 valeurs (Wizz Air, Ryanair, easyJet, Vueling, Volotea, Norwegian, Jet2, LOT Polish Airlines, Lufthansa, British Airways, Austrian Airlines, Turkish Airlines, Air France) | 0,0 % |
-| `group` | texte | groupe de la compagnie | `focal` (Wizz Air), `low_cost`, `network` | 0,0 % |
-| `cabin` | texte | cabine déclarée, sans le mot « Class » | Economy, Premium Economy, Business, First ; 6 avis NA | 0,0 % (6 avis) |
-| `review_date` | date | date de référence de l'avis : date du vol si connue, sinon date de publication | du 2009-12 au 2023-03 | 0,0 % |
-| `date_source` | texte | origine de `review_date` | `date_flown` (13 685 avis, 76 %), `published` (4 374 avis) | 0,0 % |
-| `period` | texte | période par rapport à la coupure du 1er juillet 2021 | `pre_covid`, `post_covid` | 0,0 % |
-| `title` | texte | titre de l'avis, guillemets retirés | texte libre (anglais en grande majorité) | 0,0 % |
-| `text` | texte | corps de l'avis, sans le préfixe « Trip Verified » ; au moins 20 caractères | texte libre | 0,0 % |
-| `overall_rating` | numérique | note globale | entiers de 1 à 10 | 0,0 % |
-| `sub_seat_comfort` | numérique | sous-note confort du siège | entiers de 1 à 5 | 6,6 % |
-| `sub_cabin_staff_service` | numérique | sous-note service du personnel de cabine | 1 à 5 | 7,0 % |
-| `sub_food_and_beverages` | numérique | sous-note restauration | 1 à 5 | 26,9 % |
-| `sub_inflight_entertainment` | numérique | sous-note divertissement à bord | 1 à 5 | 48,4 % |
-| `sub_ground_service` | numérique | sous-note service au sol | 1 à 5 | 27,1 % |
-| `sub_value_for_money` | numérique | sous-note rapport qualité-prix | 1 à 5 | 0,1 % |
-| `sub_wifi_and_connectivity` | numérique | sous-note wifi et connectivité | 1 à 5 | 81,2 % |
-| `route` | texte | route déclarée, mise en forme standardisée (espaces normalisés, casse « Titre ») | ex. `London To San Jose Via Paris` | 24,2 % |
-| `aircraft` | texte | type d'avion déclaré, texte libre non standardisé | ex. `A320`, `Boeing 737-800` | 64,2 % |
-| `traveller_type` | texte | type de voyageur | Solo Leisure, Couple Leisure, Family Leisure, Business | 24,1 % |
-| `recommended` | logique | l'auteur recommande la compagnie | `TRUE` (7 895 avis), `FALSE` (10 164 avis) | 0,0 % |
-| `verified` | logique | l'avis portait la mention « Trip Verified » sur le site | `TRUE` (6 712 avis), `FALSE` (11 347 avis) | 0,0 % |
+| `review_id` | text | stable identifier: airline name in snake_case, underscore, review identifier on the site | e.g. `wizz_air_141267` | 0.0% |
+| `airline` | text | airline, name from `config/airlines.csv` | 13 values (Wizz Air, Ryanair, easyJet, Vueling, Volotea, Norwegian, Jet2, LOT Polish Airlines, Lufthansa, British Airways, Austrian Airlines, Turkish Airlines, Air France) | 0.0% |
+| `group` | text | airline group | `focal` (Wizz Air), `low_cost`, `network` | 0.0% |
+| `cabin` | text | declared cabin, without the word "Class" | Economy, Premium Economy, Business, First; 6 reviews NA | 0.0% (6 reviews) |
+| `review_date` | date | reference date of the review: flight date if known, otherwise publication date | from 2009-12 to 2023-03 | 0.0% |
+| `date_source` | text | origin of `review_date` | `date_flown` (13,685 reviews, 76%), `published` (4,374 reviews) | 0.0% |
+| `period` | text | period relative to the cut-off of 1 July 2021 | `pre_covid`, `post_covid` | 0.0% |
+| `title` | text | review title, quotation marks removed | free text (mostly English) | 0.0% |
+| `text` | text | review body, without the "Trip Verified" prefix; at least 20 characters | free text | 0.0% |
+| `overall_rating` | numeric | overall rating | integers from 1 to 10 | 0.0% |
+| `sub_seat_comfort` | numeric | seat comfort sub-rating | integers from 1 to 5 | 6.6% |
+| `sub_cabin_staff_service` | numeric | cabin staff service sub-rating | 1 to 5 | 7.0% |
+| `sub_food_and_beverages` | numeric | food and beverages sub-rating | 1 to 5 | 26.9% |
+| `sub_inflight_entertainment` | numeric | inflight entertainment sub-rating | 1 to 5 | 48.4% |
+| `sub_ground_service` | numeric | ground service sub-rating | 1 to 5 | 27.1% |
+| `sub_value_for_money` | numeric | value for money sub-rating | 1 to 5 | 0.1% |
+| `sub_wifi_and_connectivity` | numeric | wifi and connectivity sub-rating | 1 to 5 | 81.2% |
+| `route` | text | declared route, standardised formatting (normalised spaces, "Title" case) | e.g. `London To San Jose Via Paris` | 24.2% |
+| `aircraft` | text | declared aircraft type, free non-standardised text | e.g. `A320`, `Boeing 737-800` | 64.2% |
+| `traveller_type` | text | traveller type | Solo Leisure, Couple Leisure, Family Leisure, Business | 24.1% |
+| `recommended` | logical | the author recommends the airline | `TRUE` (7,895 reviews), `FALSE` (10,164 reviews) | 0.0% |
+| `verified` | logical | the review carried the "Trip Verified" label on the site | `TRUE` (6,712 reviews), `FALSE` (11,347 reviews) | 0.0% |
 
-Parts de manquants calculées sur les 18 059 lignes du CSV, arrondies au dixième (reproductibles avec `colMeans(is.na(read.csv("data/clean/reviews.csv")))`).
+Shares of missing values are computed on the 18,059 rows of the CSV, rounded to one decimal (reproducible with `colMeans(is.na(read.csv("data/clean/reviews.csv")))`).
 
-Remarques :
-- Les sous-notes sont découvertes dynamiquement par le préfixe `sub_` : toute colonne `sub_*` ajoutée par un futur crawl est reprise par le nettoyage. Une sous-note absente d'un avis est `NA`, jamais 0. Les low-cost ne renseignent pas toujours divertissement, wifi ou restauration : en Economy chez les low-cost, divertissement manque dans 77 % des avis, wifi dans 86 % et restauration dans 48 %.
-- `recommended` n'a pas de `NA` dans ce fichier : le site affiche toujours oui ou non.
-- Les noms d'auteurs ne sont pas conservés (pseudonymisés sur la réplique, inutiles pour l'analyse).
-- Définitions d'analyse (docs/ASSUMPTIONS.md) : satisfait = `overall_rating` >= 7 ; insatisfait = `overall_rating` <= 4 ; neutre = 5 ou 6.
+Notes:
+- Sub-ratings are discovered dynamically through the `sub_` prefix: any `sub_*` column added by a future crawl is picked up by the cleaning. A sub-rating absent from a review is `NA`, never 0. Low-cost airlines do not always fill in entertainment, wifi or food: in Economy for low-cost airlines, entertainment is missing in 77% of reviews, wifi in 86% and food in 48%.
+- `recommended` has no `NA` in this file: the site always shows yes or no.
+- Author names are not kept (pseudonymised on the replica, not useful for the analysis).
+- Analysis definitions (docs/ASSUMPTIONS.md): satisfied = `overall_rating` >= 7; dissatisfied = `overall_rating` <= 4; neutral = 5 or 6.
 
-## Règles de nettoyage appliquées (`R/02_clean.R`)
+## Cleaning rules applied (`R/02_clean.R`)
 
-1. Lecture de tous les CSV bruts de `data/raw/` (18 539 lignes pour 13 compagnies), tous champs lus en texte puis convertis.
-2. Jointure avec `config/airlines.csv` pour ajouter le groupe.
-3. Sous-notes et note globale converties en numérique ; date de publication convertie en date.
-4. Date du vol (`date_flown`) analysée aux formats « mois année » ; `review_date` = date du vol, sinon date de publication (`date_source` garde l'origine).
-5. `period` : `post_covid` si `review_date` >= 2021-07-01 (mi-2021, comme le brief), sinon `pre_covid`.
-6. Cabine : suppression du suffixe « Class » et des espaces superflus.
-7. Route : espaces normalisés, casse « Titre » (`str_to_title`).
-8. Recommandation : « yes » devient `TRUE`, « no » devient `FALSE`.
-9. Préfixe « Trip Verified » (ou « Not Verified ») retiré du texte au crawl ; il est conservé sous forme de l'indicateur `verified`.
-10. Suppression des avis sans note globale, sans texte, ou dont le texte fait moins de 20 caractères.
-11. Suppression des doublons (même compagnie, même titre, même texte) ; les doublons d'identifiant de site sont déjà retirés au crawl.
-12. Espaces multiples réduits dans le titre et le texte.
+1. Reading of all raw CSVs in `data/raw/` (18,539 rows for 13 airlines), all fields read as text and then converted.
+2. Join with `config/airlines.csv` to add the group.
+3. Sub-ratings and overall rating converted to numeric; publication date converted to a date.
+4. Flight date (`date_flown`) parsed from "month year" formats; `review_date` = flight date, otherwise publication date (`date_source` keeps the origin).
+5. `period`: `post_covid` if `review_date` >= 2021-07-01 (mid-2021, as in the brief), otherwise `pre_covid`.
+6. Cabin: removal of the "Class" suffix and of superfluous spaces.
+7. Route: normalised spaces, "Title" case (`str_to_title`).
+8. Recommendation: "yes" becomes `TRUE`, "no" becomes `FALSE`.
+9. "Trip Verified" (or "Not Verified") prefix removed from the text at crawl time; it is kept as the `verified` flag.
+10. Removal of reviews without an overall rating, without text, or whose text is shorter than 20 characters.
+11. Removal of duplicates (same airline, same title, same text); duplicates of the site identifier are already removed at crawl time.
+12. Multiple spaces reduced in the title and the text.
 
-Résultat : 18 539 lignes brutes, 18 059 avis propres.
+Result: 18,539 raw rows, 18,059 clean reviews.
 
-## Tailles : avis par compagnie
+## Sizes: reviews by airline
 
-| Compagnie | Groupe | Avis (toutes cabines) | Avis Economy |
+| Airline | Group | Reviews (all cabins) | Economy reviews |
 |---|---|---|---|
-| Wizz Air | focal | 1 187 | 1 178 |
-| Ryanair | low_cost | 2 001 | 1 984 |
-| easyJet | low_cost | 1 341 | 1 330 |
-| Vueling | low_cost | 1 089 | 1 068 |
+| Wizz Air | focal | 1,187 | 1,178 |
+| Ryanair | low_cost | 2,001 | 1,984 |
+| easyJet | low_cost | 1,341 | 1,330 |
+| Vueling | low_cost | 1,089 | 1,068 |
 | Volotea | low_cost | 254 | 249 |
-| Norwegian | low_cost | 1 230 | 1 109 |
+| Norwegian | low_cost | 1,230 | 1,109 |
 | Jet2 | low_cost | 510 | 509 |
 | LOT Polish Airlines | network | 629 | 521 |
-| Lufthansa | network | 2 177 | 1 485 |
-| British Airways | network | 3 481 | 1 791 |
+| Lufthansa | network | 2,177 | 1,485 |
+| British Airways | network | 3,481 | 1,791 |
 | Austrian Airlines | network | 672 | 485 |
-| Turkish Airlines | network | 2 257 | 1 700 |
-| Air France | network | 1 231 | 814 |
-| **Total** | | **18 059** | **14 223** |
+| Turkish Airlines | network | 2,257 | 1,700 |
+| Air France | network | 1,231 | 814 |
+| **Total** | | **18,059** | **14,223** |
 
-Par période (Economy) : 12 374 avis pré-Covid et 1 849 post-Covid (dont 244 pour Wizz Air). Le détail compagnie x cabine x période est dans `outputs/clean/counts.csv`, et les parts de manquants (arrondies) dans `outputs/clean/missing.csv`.
+By period (Economy): 12,374 pre-Covid reviews and 1,849 post-Covid reviews (of which 244 for Wizz Air). The airline x cabin x period detail is in `outputs/clean/counts.csv`, and the (rounded) shares of missing values in `outputs/clean/missing.csv`.
 
-Faibles effectifs post-Covid en Economy : Jet2 (22 avis) et Norwegian (23 avis), à manier avec prudence. Eurowings, prévue par le brief, est absente du site réplique et remplacée par Volotea (docs/ASSUMPTIONS.md).
+Small post-Covid samples in Economy: Jet2 (22 reviews) and Norwegian (23 reviews), to be handled with caution. Eurowings, planned by the brief, is not on the replica site and is replaced by Volotea (docs/ASSUMPTIONS.md).

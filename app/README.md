@@ -1,36 +1,36 @@
-# Dashboard de veille Wizz Air (Shiny)
+# Wizz Air passenger review monitor (Shiny dashboard)
 
 ## Packages
-shiny, bslib, plotly, DT, dplyr, tidyr (R 4.6 ou plus récent conseillé). Installation : `install.packages(c("shiny", "bslib", "plotly", "DT", "dplyr", "tidyr"))`.
+shiny, bslib, plotly, DT, dplyr, tidyr (R 4.6 or later recommended). Installation: `install.packages(c("shiny", "bslib", "plotly", "DT", "dplyr", "tidyr"))`.
 
-## Lancer le dashboard
-Depuis la racine du projet :
+## Launch the dashboard
+From the project root:
 
 ```r
 shiny::runApp("app")
 ```
 
-ou en ligne de commande : `Rscript -e 'shiny::runApp("app", port = 4321)'`.
+or from the command line: `Rscript -e 'shiny::runApp("app", port = 4321)'`.
 
-L'application lit uniquement `data/clean/reviews.csv` et les fichiers de `outputs/` listés dans `docs/OUTPUT_CONTRACT.md`. Elle ne fait aucune préparation de données. Si un fichier de `outputs/` est absent, l'onglet concerné affiche un message à la place du graphique ; si `reviews.csv` est absent, tout l'écran l'indique.
+The app only reads `data/clean/reviews.csv` and the files in `outputs/` listed in `docs/OUTPUT_CONTRACT.md`. It does no data preparation. If a file in `outputs/` is missing, the affected tab shows a message in place of the chart; if `reviews.csv` is missing, the whole screen says so.
 
-La racine des données se règle avec la variable d'environnement `WIZZ_DATA_ROOT` (par défaut, le dossier parent de `app/`, soit la racine du projet).
+The data root is set with the environment variable `WIZZ_DATA_ROOT` (by default, the parent folder of `app/`, that is the project root).
 
-## Rafraîchir avec de nouveaux avis
-1. `Rscript R/01_crawl.R` : collecte les avis (pauses entre requêtes, pas de re-crawl des pages déjà sauvegardées) et écrit `data/raw/`.
-2. `Rscript R/02_clean.R` : nettoie et produit `data/clean/reviews.csv` et `outputs/clean/`.
-3. Relancer l'analyse des topics et du positionnement pour régénérer `outputs/topics/` et `outputs/positioning/`.
-4. Dans l'application, cliquer sur « Recharger les données » (ou relancer `shiny::runApp("app")`).
+## Refresh with new reviews
+1. `Rscript R/01_crawl.R`: collects the reviews (pauses between requests, no re-crawl of pages already saved) and writes `data/raw/`.
+2. `Rscript R/02_clean.R`: cleans the data and produces `data/clean/reviews.csv` and `outputs/clean/`.
+3. Rerun the topic and positioning analysis to regenerate `outputs/topics/` and `outputs/positioning/`.
+4. In the app, click "Reload data" (or relaunch `shiny::runApp("app")`).
 
-## Tester avec de fausses données
+## Test with fake data
 ```sh
-Rscript tests/make_fake_data.R                              # écrit tests/fake/
+Rscript tests/make_fake_data.R                              # writes tests/fake/
 WIZZ_DATA_ROOT=tests/fake Rscript -e 'shiny::runApp("app")'
 ```
-Pour tester l'absence d'un fichier, supprimer par exemple `tests/fake/outputs/topics/topic_drivers.csv`.
+To test a missing file, delete for example `tests/fake/outputs/topics/topic_drivers.csv`.
 
-## Contenu
-- En-tête : période analysée (filtre global) et 3 chiffres clés (note moyenne Wizz Air, part d'insatisfaits, écart avec la moyenne des low-cost).
-- Onglets : Vue marché, Positionnement, Topics et moteurs, Face-à-face, Simulation, Notes pour l'utilisateur.
-- Définitions : satisfait = note de 7 ou plus ; insatisfait = note de 4 ou moins (constantes `SAT_MIN` et `INSAT_MAX` en tête de `app.R`).
-- Simulation : note prédite = note moyenne actuelle + somme (coefficient x variation de part), d'après `outputs/topics/topic_drivers.csv`. C'est une association, pas une causalité.
+## Contents
+- Header: analysis period (global filter) and 3 key figures (Wizz Air average rating, share of dissatisfied passengers, gap vs the low-cost average).
+- Tabs: Market overview, Positioning, Topics and drivers, Head-to-head, Simulation, Notes for users.
+- Definitions: satisfied = rating of 7 or more; dissatisfied = rating of 4 or less (constants `SAT_MIN` and `INSAT_MAX` at the top of `app.R`).
+- Simulation: predicted rating = current average rating + sum (coefficient x share change), based on `outputs/topics/topic_drivers.csv`. This is an association, not causation.

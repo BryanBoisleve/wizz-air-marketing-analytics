@@ -1,561 +1,561 @@
 level,airline,group,period,sat,topic,label,share,n
-airline,Air France,network,post_covid,NA,1,Repas et boissons à bord,0.0975,114
-airline,Air France,network,post_covid,NA,2,Vol fluide et équipage aimable,0.1173,114
-airline,Air France,network,post_covid,NA,3,Confort et divertissement long-courrier,0.075,114
-airline,Air France,network,post_covid,NA,4,Attribution des sièges et prix,0.0484,114
-airline,Air France,network,post_covid,NA,5,Assistance et attention aux passagers,0.0545,114
-airline,Air France,network,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1053,114
-airline,Air France,network,post_covid,NA,7,"Retards, correspondances et attente",0.1167,114
-airline,Air France,network,post_covid,NA,8,Bagages perdus ou endommagés,0.1532,114
-airline,Air France,network,post_covid,NA,9,Frais de bagages et d'embarquement,0.0698,114
-airline,Air France,network,post_covid,NA,10,"Annulations, remboursements et service client",0.1623,114
-airline,Air France,network,pre_covid,NA,1,Repas et boissons à bord,0.1293,700
-airline,Air France,network,pre_covid,NA,2,Vol fluide et équipage aimable,0.1717,700
-airline,Air France,network,pre_covid,NA,3,Confort et divertissement long-courrier,0.1898,700
-airline,Air France,network,pre_covid,NA,4,Attribution des sièges et prix,0.076,700
-airline,Air France,network,pre_covid,NA,5,Assistance et attention aux passagers,0.0578,700
-airline,Air France,network,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0759,700
-airline,Air France,network,pre_covid,NA,7,"Retards, correspondances et attente",0.1111,700
-airline,Air France,network,pre_covid,NA,8,Bagages perdus ou endommagés,0.0598,700
-airline,Air France,network,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0504,700
-airline,Air France,network,pre_covid,NA,10,"Annulations, remboursements et service client",0.0782,700
-airline,Austrian Airlines,network,post_covid,NA,1,Repas et boissons à bord,0.0634,88
-airline,Austrian Airlines,network,post_covid,NA,2,Vol fluide et équipage aimable,0.0657,88
-airline,Austrian Airlines,network,post_covid,NA,3,Confort et divertissement long-courrier,0.037,88
-airline,Austrian Airlines,network,post_covid,NA,4,Attribution des sièges et prix,0.0829,88
-airline,Austrian Airlines,network,post_covid,NA,5,Assistance et attention aux passagers,0.0438,88
-airline,Austrian Airlines,network,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1479,88
-airline,Austrian Airlines,network,post_covid,NA,7,"Retards, correspondances et attente",0.1359,88
-airline,Austrian Airlines,network,post_covid,NA,8,Bagages perdus ou endommagés,0.164,88
-airline,Austrian Airlines,network,post_covid,NA,9,Frais de bagages et d'embarquement,0.0674,88
-airline,Austrian Airlines,network,post_covid,NA,10,"Annulations, remboursements et service client",0.192,88
-airline,Austrian Airlines,network,pre_covid,NA,1,Repas et boissons à bord,0.1528,397
-airline,Austrian Airlines,network,pre_covid,NA,2,Vol fluide et équipage aimable,0.1953,397
-airline,Austrian Airlines,network,pre_covid,NA,3,Confort et divertissement long-courrier,0.1975,397
-airline,Austrian Airlines,network,pre_covid,NA,4,Attribution des sièges et prix,0.0786,397
-airline,Austrian Airlines,network,pre_covid,NA,5,Assistance et attention aux passagers,0.0452,397
-airline,Austrian Airlines,network,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0669,397
-airline,Austrian Airlines,network,pre_covid,NA,7,"Retards, correspondances et attente",0.1185,397
-airline,Austrian Airlines,network,pre_covid,NA,8,Bagages perdus ou endommagés,0.0361,397
-airline,Austrian Airlines,network,pre_covid,NA,9,Frais de bagages et d'embarquement,0.044,397
-airline,Austrian Airlines,network,pre_covid,NA,10,"Annulations, remboursements et service client",0.0652,397
-airline,British Airways,network,post_covid,NA,1,Repas et boissons à bord,0.0957,165
-airline,British Airways,network,post_covid,NA,2,Vol fluide et équipage aimable,0.0996,165
-airline,British Airways,network,post_covid,NA,3,Confort et divertissement long-courrier,0.0928,165
-airline,British Airways,network,post_covid,NA,4,Attribution des sièges et prix,0.0715,165
-airline,British Airways,network,post_covid,NA,5,Assistance et attention aux passagers,0.0814,165
-airline,British Airways,network,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.0941,165
-airline,British Airways,network,post_covid,NA,7,"Retards, correspondances et attente",0.1321,165
-airline,British Airways,network,post_covid,NA,8,Bagages perdus ou endommagés,0.0679,165
-airline,British Airways,network,post_covid,NA,9,Frais de bagages et d'embarquement,0.047,165
-airline,British Airways,network,post_covid,NA,10,"Annulations, remboursements et service client",0.2179,165
-airline,British Airways,network,pre_covid,NA,1,Repas et boissons à bord,0.1421,1626
-airline,British Airways,network,pre_covid,NA,2,Vol fluide et équipage aimable,0.1514,1626
-airline,British Airways,network,pre_covid,NA,3,Confort et divertissement long-courrier,0.1817,1626
-airline,British Airways,network,pre_covid,NA,4,Attribution des sièges et prix,0.1203,1626
-airline,British Airways,network,pre_covid,NA,5,Assistance et attention aux passagers,0.0785,1626
-airline,British Airways,network,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0571,1626
-airline,British Airways,network,pre_covid,NA,7,"Retards, correspondances et attente",0.0964,1626
-airline,British Airways,network,pre_covid,NA,8,Bagages perdus ou endommagés,0.0354,1626
-airline,British Airways,network,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0533,1626
-airline,British Airways,network,pre_covid,NA,10,"Annulations, remboursements et service client",0.0836,1626
-airline,Jet2,low_cost,post_covid,NA,1,Repas et boissons à bord,0.0425,22
-airline,Jet2,low_cost,post_covid,NA,2,Vol fluide et équipage aimable,0.1661,22
-airline,Jet2,low_cost,post_covid,NA,3,Confort et divertissement long-courrier,0.0307,22
-airline,Jet2,low_cost,post_covid,NA,4,Attribution des sièges et prix,0.0676,22
-airline,Jet2,low_cost,post_covid,NA,5,Assistance et attention aux passagers,0.1877,22
-airline,Jet2,low_cost,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.0529,22
-airline,Jet2,low_cost,post_covid,NA,7,"Retards, correspondances et attente",0.1623,22
-airline,Jet2,low_cost,post_covid,NA,8,Bagages perdus ou endommagés,0.0553,22
-airline,Jet2,low_cost,post_covid,NA,9,Frais de bagages et d'embarquement,0.0253,22
-airline,Jet2,low_cost,post_covid,NA,10,"Annulations, remboursements et service client",0.2096,22
-airline,Jet2,low_cost,pre_covid,NA,1,Repas et boissons à bord,0.0579,487
-airline,Jet2,low_cost,pre_covid,NA,2,Vol fluide et équipage aimable,0.243,487
-airline,Jet2,low_cost,pre_covid,NA,3,Confort et divertissement long-courrier,0.0814,487
-airline,Jet2,low_cost,pre_covid,NA,4,Attribution des sièges et prix,0.1162,487
-airline,Jet2,low_cost,pre_covid,NA,5,Assistance et attention aux passagers,0.1981,487
-airline,Jet2,low_cost,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0436,487
-airline,Jet2,low_cost,pre_covid,NA,7,"Retards, correspondances et attente",0.1111,487
-airline,Jet2,low_cost,pre_covid,NA,8,Bagages perdus ou endommagés,0.0252,487
-airline,Jet2,low_cost,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0655,487
-airline,Jet2,low_cost,pre_covid,NA,10,"Annulations, remboursements et service client",0.058,487
-airline,LOT Polish Airlines,network,post_covid,NA,1,Repas et boissons à bord,0.0728,93
-airline,LOT Polish Airlines,network,post_covid,NA,2,Vol fluide et équipage aimable,0.1073,93
-airline,LOT Polish Airlines,network,post_covid,NA,3,Confort et divertissement long-courrier,0.0499,93
-airline,LOT Polish Airlines,network,post_covid,NA,4,Attribution des sièges et prix,0.0623,93
-airline,LOT Polish Airlines,network,post_covid,NA,5,Assistance et attention aux passagers,0.047,93
-airline,LOT Polish Airlines,network,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1423,93
-airline,LOT Polish Airlines,network,post_covid,NA,7,"Retards, correspondances et attente",0.1493,93
-airline,LOT Polish Airlines,network,post_covid,NA,8,Bagages perdus ou endommagés,0.0683,93
-airline,LOT Polish Airlines,network,post_covid,NA,9,Frais de bagages et d'embarquement,0.0423,93
-airline,LOT Polish Airlines,network,post_covid,NA,10,"Annulations, remboursements et service client",0.2587,93
-airline,LOT Polish Airlines,network,pre_covid,NA,1,Repas et boissons à bord,0.1101,428
-airline,LOT Polish Airlines,network,pre_covid,NA,2,Vol fluide et équipage aimable,0.1813,428
-airline,LOT Polish Airlines,network,pre_covid,NA,3,Confort et divertissement long-courrier,0.1286,428
-airline,LOT Polish Airlines,network,pre_covid,NA,4,Attribution des sièges et prix,0.0815,428
-airline,LOT Polish Airlines,network,pre_covid,NA,5,Assistance et attention aux passagers,0.0478,428
-airline,LOT Polish Airlines,network,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0864,428
-airline,LOT Polish Airlines,network,pre_covid,NA,7,"Retards, correspondances et attente",0.1515,428
-airline,LOT Polish Airlines,network,pre_covid,NA,8,Bagages perdus ou endommagés,0.0508,428
-airline,LOT Polish Airlines,network,pre_covid,NA,9,Frais de bagages et d'embarquement,0.041,428
-airline,LOT Polish Airlines,network,pre_covid,NA,10,"Annulations, remboursements et service client",0.121,428
-airline,Lufthansa,network,post_covid,NA,1,Repas et boissons à bord,0.1304,323
-airline,Lufthansa,network,post_covid,NA,2,Vol fluide et équipage aimable,0.0513,323
-airline,Lufthansa,network,post_covid,NA,3,Confort et divertissement long-courrier,0.0689,323
-airline,Lufthansa,network,post_covid,NA,4,Attribution des sièges et prix,0.0698,323
-airline,Lufthansa,network,post_covid,NA,5,Assistance et attention aux passagers,0.0446,323
-airline,Lufthansa,network,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1213,323
-airline,Lufthansa,network,post_covid,NA,7,"Retards, correspondances et attente",0.1406,323
-airline,Lufthansa,network,post_covid,NA,8,Bagages perdus ou endommagés,0.1111,323
-airline,Lufthansa,network,post_covid,NA,9,Frais de bagages et d'embarquement,0.0516,323
-airline,Lufthansa,network,post_covid,NA,10,"Annulations, remboursements et service client",0.2104,323
-airline,Lufthansa,network,pre_covid,NA,1,Repas et boissons à bord,0.1143,1162
-airline,Lufthansa,network,pre_covid,NA,2,Vol fluide et équipage aimable,0.1916,1162
-airline,Lufthansa,network,pre_covid,NA,3,Confort et divertissement long-courrier,0.2254,1162
-airline,Lufthansa,network,pre_covid,NA,4,Attribution des sièges et prix,0.0768,1162
-airline,Lufthansa,network,pre_covid,NA,5,Assistance et attention aux passagers,0.0616,1162
-airline,Lufthansa,network,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0656,1162
-airline,Lufthansa,network,pre_covid,NA,7,"Retards, correspondances et attente",0.1096,1162
-airline,Lufthansa,network,pre_covid,NA,8,Bagages perdus ou endommagés,0.0281,1162
-airline,Lufthansa,network,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0374,1162
-airline,Lufthansa,network,pre_covid,NA,10,"Annulations, remboursements et service client",0.0899,1162
-airline,Norwegian,low_cost,post_covid,NA,1,Repas et boissons à bord,0.0213,23
-airline,Norwegian,low_cost,post_covid,NA,2,Vol fluide et équipage aimable,0.1559,23
-airline,Norwegian,low_cost,post_covid,NA,3,Confort et divertissement long-courrier,0.035,23
-airline,Norwegian,low_cost,post_covid,NA,4,Attribution des sièges et prix,0.0752,23
-airline,Norwegian,low_cost,post_covid,NA,5,Assistance et attention aux passagers,0.074,23
-airline,Norwegian,low_cost,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.0612,23
-airline,Norwegian,low_cost,post_covid,NA,7,"Retards, correspondances et attente",0.1395,23
-airline,Norwegian,low_cost,post_covid,NA,8,Bagages perdus ou endommagés,0.0632,23
-airline,Norwegian,low_cost,post_covid,NA,9,Frais de bagages et d'embarquement,0.1118,23
-airline,Norwegian,low_cost,post_covid,NA,10,"Annulations, remboursements et service client",0.2628,23
-airline,Norwegian,low_cost,pre_covid,NA,1,Repas et boissons à bord,0.0861,1086
-airline,Norwegian,low_cost,pre_covid,NA,2,Vol fluide et équipage aimable,0.1979,1086
-airline,Norwegian,low_cost,pre_covid,NA,3,Confort et divertissement long-courrier,0.1139,1086
-airline,Norwegian,low_cost,pre_covid,NA,4,Attribution des sièges et prix,0.101,1086
-airline,Norwegian,low_cost,pre_covid,NA,5,Assistance et attention aux passagers,0.0791,1086
-airline,Norwegian,low_cost,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0633,1086
-airline,Norwegian,low_cost,pre_covid,NA,7,"Retards, correspondances et attente",0.1314,1086
-airline,Norwegian,low_cost,pre_covid,NA,8,Bagages perdus ou endommagés,0.0337,1086
-airline,Norwegian,low_cost,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0941,1086
-airline,Norwegian,low_cost,pre_covid,NA,10,"Annulations, remboursements et service client",0.0994,1086
-airline,Ryanair,low_cost,post_covid,NA,1,Repas et boissons à bord,0.0354,193
-airline,Ryanair,low_cost,post_covid,NA,2,Vol fluide et équipage aimable,0.0934,193
-airline,Ryanair,low_cost,post_covid,NA,3,Confort et divertissement long-courrier,0.0354,193
-airline,Ryanair,low_cost,post_covid,NA,4,Attribution des sièges et prix,0.0948,193
-airline,Ryanair,low_cost,post_covid,NA,5,Assistance et attention aux passagers,0.1041,193
-airline,Ryanair,low_cost,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1442,193
-airline,Ryanair,low_cost,post_covid,NA,7,"Retards, correspondances et attente",0.1256,193
-airline,Ryanair,low_cost,post_covid,NA,8,Bagages perdus ou endommagés,0.0467,193
-airline,Ryanair,low_cost,post_covid,NA,9,Frais de bagages et d'embarquement,0.1369,193
-airline,Ryanair,low_cost,post_covid,NA,10,"Annulations, remboursements et service client",0.1835,193
-airline,Ryanair,low_cost,pre_covid,NA,1,Repas et boissons à bord,0.0349,1791
-airline,Ryanair,low_cost,pre_covid,NA,2,Vol fluide et équipage aimable,0.1381,1791
-airline,Ryanair,low_cost,pre_covid,NA,3,Confort et divertissement long-courrier,0.0445,1791
-airline,Ryanair,low_cost,pre_covid,NA,4,Attribution des sièges et prix,0.1443,1791
-airline,Ryanair,low_cost,pre_covid,NA,5,Assistance et attention aux passagers,0.1408,1791
-airline,Ryanair,low_cost,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0805,1791
-airline,Ryanair,low_cost,pre_covid,NA,7,"Retards, correspondances et attente",0.1113,1791
-airline,Ryanair,low_cost,pre_covid,NA,8,Bagages perdus ou endommagés,0.0307,1791
-airline,Ryanair,low_cost,pre_covid,NA,9,Frais de bagages et d'embarquement,0.169,1791
-airline,Ryanair,low_cost,pre_covid,NA,10,"Annulations, remboursements et service client",0.106,1791
-airline,Turkish Airlines,network,post_covid,NA,1,Repas et boissons à bord,0.0565,289
-airline,Turkish Airlines,network,post_covid,NA,2,Vol fluide et équipage aimable,0.055,289
-airline,Turkish Airlines,network,post_covid,NA,3,Confort et divertissement long-courrier,0.0516,289
-airline,Turkish Airlines,network,post_covid,NA,4,Attribution des sièges et prix,0.0723,289
-airline,Turkish Airlines,network,post_covid,NA,5,Assistance et attention aux passagers,0.0559,289
-airline,Turkish Airlines,network,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1729,289
-airline,Turkish Airlines,network,post_covid,NA,7,"Retards, correspondances et attente",0.1216,289
-airline,Turkish Airlines,network,post_covid,NA,8,Bagages perdus ou endommagés,0.0757,289
-airline,Turkish Airlines,network,post_covid,NA,9,Frais de bagages et d'embarquement,0.0449,289
-airline,Turkish Airlines,network,post_covid,NA,10,"Annulations, remboursements et service client",0.2936,289
-airline,Turkish Airlines,network,pre_covid,NA,1,Repas et boissons à bord,0.1,1411
-airline,Turkish Airlines,network,pre_covid,NA,2,Vol fluide et équipage aimable,0.1388,1411
-airline,Turkish Airlines,network,pre_covid,NA,3,Confort et divertissement long-courrier,0.1612,1411
-airline,Turkish Airlines,network,pre_covid,NA,4,Attribution des sièges et prix,0.0639,1411
-airline,Turkish Airlines,network,pre_covid,NA,5,Assistance et attention aux passagers,0.0547,1411
-airline,Turkish Airlines,network,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.1257,1411
-airline,Turkish Airlines,network,pre_covid,NA,7,"Retards, correspondances et attente",0.1278,1411
-airline,Turkish Airlines,network,pre_covid,NA,8,Bagages perdus ou endommagés,0.0631,1411
-airline,Turkish Airlines,network,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0354,1411
-airline,Turkish Airlines,network,pre_covid,NA,10,"Annulations, remboursements et service client",0.1296,1411
-airline,Volotea,low_cost,post_covid,NA,1,Repas et boissons à bord,0.0287,97
-airline,Volotea,low_cost,post_covid,NA,2,Vol fluide et équipage aimable,0.2384,97
-airline,Volotea,low_cost,post_covid,NA,3,Confort et divertissement long-courrier,0.0454,97
-airline,Volotea,low_cost,post_covid,NA,4,Attribution des sièges et prix,0.0947,97
-airline,Volotea,low_cost,post_covid,NA,5,Assistance et attention aux passagers,0.097,97
-airline,Volotea,low_cost,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.0566,97
-airline,Volotea,low_cost,post_covid,NA,7,"Retards, correspondances et attente",0.0777,97
-airline,Volotea,low_cost,post_covid,NA,8,Bagages perdus ou endommagés,0.041,97
-airline,Volotea,low_cost,post_covid,NA,9,Frais de bagages et d'embarquement,0.1375,97
-airline,Volotea,low_cost,post_covid,NA,10,"Annulations, remboursements et service client",0.183,97
-airline,Volotea,low_cost,pre_covid,NA,1,Repas et boissons à bord,0.0285,152
-airline,Volotea,low_cost,pre_covid,NA,2,Vol fluide et équipage aimable,0.1725,152
-airline,Volotea,low_cost,pre_covid,NA,3,Confort et divertissement long-courrier,0.0432,152
-airline,Volotea,low_cost,pre_covid,NA,4,Attribution des sièges et prix,0.102,152
-airline,Volotea,low_cost,pre_covid,NA,5,Assistance et attention aux passagers,0.0917,152
-airline,Volotea,low_cost,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0649,152
-airline,Volotea,low_cost,pre_covid,NA,7,"Retards, correspondances et attente",0.1255,152
-airline,Volotea,low_cost,pre_covid,NA,8,Bagages perdus ou endommagés,0.037,152
-airline,Volotea,low_cost,pre_covid,NA,9,Frais de bagages et d'embarquement,0.1222,152
-airline,Volotea,low_cost,pre_covid,NA,10,"Annulations, remboursements et service client",0.2126,152
-airline,Vueling,low_cost,post_covid,NA,1,Repas et boissons à bord,0.0356,61
-airline,Vueling,low_cost,post_covid,NA,2,Vol fluide et équipage aimable,0.0625,61
-airline,Vueling,low_cost,post_covid,NA,3,Confort et divertissement long-courrier,0.0171,61
-airline,Vueling,low_cost,post_covid,NA,4,Attribution des sièges et prix,0.0867,61
-airline,Vueling,low_cost,post_covid,NA,5,Assistance et attention aux passagers,0.0542,61
-airline,Vueling,low_cost,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1477,61
-airline,Vueling,low_cost,post_covid,NA,7,"Retards, correspondances et attente",0.1193,61
-airline,Vueling,low_cost,post_covid,NA,8,Bagages perdus ou endommagés,0.0756,61
-airline,Vueling,low_cost,post_covid,NA,9,Frais de bagages et d'embarquement,0.097,61
-airline,Vueling,low_cost,post_covid,NA,10,"Annulations, remboursements et service client",0.3043,61
-airline,Vueling,low_cost,pre_covid,NA,1,Repas et boissons à bord,0.0391,1007
-airline,Vueling,low_cost,pre_covid,NA,2,Vol fluide et équipage aimable,0.1162,1007
-airline,Vueling,low_cost,pre_covid,NA,3,Confort et divertissement long-courrier,0.053900000000000003,1007
-airline,Vueling,low_cost,pre_covid,NA,4,Attribution des sièges et prix,0.0949,1007
-airline,Vueling,low_cost,pre_covid,NA,5,Assistance et attention aux passagers,0.0682,1007
-airline,Vueling,low_cost,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.101,1007
-airline,Vueling,low_cost,pre_covid,NA,7,"Retards, correspondances et attente",0.2052,1007
-airline,Vueling,low_cost,pre_covid,NA,8,Bagages perdus ou endommagés,0.0792,1007
-airline,Vueling,low_cost,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0775,1007
-airline,Vueling,low_cost,pre_covid,NA,10,"Annulations, remboursements et service client",0.1647,1007
-airline,Wizz Air,focal,post_covid,NA,1,Repas et boissons à bord,0.0244,244
-airline,Wizz Air,focal,post_covid,NA,2,Vol fluide et équipage aimable,0.0527,244
-airline,Wizz Air,focal,post_covid,NA,3,Confort et divertissement long-courrier,0.0216,244
-airline,Wizz Air,focal,post_covid,NA,4,Attribution des sièges et prix,0.0828,244
-airline,Wizz Air,focal,post_covid,NA,5,Assistance et attention aux passagers,0.0616,244
-airline,Wizz Air,focal,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1188,244
-airline,Wizz Air,focal,post_covid,NA,7,"Retards, correspondances et attente",0.1619,244
-airline,Wizz Air,focal,post_covid,NA,8,Bagages perdus ou endommagés,0.0406,244
-airline,Wizz Air,focal,post_covid,NA,9,Frais de bagages et d'embarquement,0.1245,244
-airline,Wizz Air,focal,post_covid,NA,10,"Annulations, remboursements et service client",0.3111,244
-airline,Wizz Air,focal,pre_covid,NA,1,Repas et boissons à bord,0.0318,934
-airline,Wizz Air,focal,pre_covid,NA,2,Vol fluide et équipage aimable,0.1204,934
-airline,Wizz Air,focal,pre_covid,NA,3,Confort et divertissement long-courrier,0.0483,934
-airline,Wizz Air,focal,pre_covid,NA,4,Attribution des sièges et prix,0.1283,934
-airline,Wizz Air,focal,pre_covid,NA,5,Assistance et attention aux passagers,0.0797,934
-airline,Wizz Air,focal,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0854,934
-airline,Wizz Air,focal,pre_covid,NA,7,"Retards, correspondances et attente",0.1054,934
-airline,Wizz Air,focal,pre_covid,NA,8,Bagages perdus ou endommagés,0.036,934
-airline,Wizz Air,focal,pre_covid,NA,9,Frais de bagages et d'embarquement,0.2183,934
-airline,Wizz Air,focal,pre_covid,NA,10,"Annulations, remboursements et service client",0.1463,934
-airline,easyJet,low_cost,post_covid,NA,1,Repas et boissons à bord,0.0282,137
-airline,easyJet,low_cost,post_covid,NA,2,Vol fluide et équipage aimable,0.1045,137
-airline,easyJet,low_cost,post_covid,NA,3,Confort et divertissement long-courrier,0.0283,137
-airline,easyJet,low_cost,post_covid,NA,4,Attribution des sièges et prix,0.0877,137
-airline,easyJet,low_cost,post_covid,NA,5,Assistance et attention aux passagers,0.0848,137
-airline,easyJet,low_cost,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1024,137
-airline,easyJet,low_cost,post_covid,NA,7,"Retards, correspondances et attente",0.1622,137
-airline,easyJet,low_cost,post_covid,NA,8,Bagages perdus ou endommagés,0.0648,137
-airline,easyJet,low_cost,post_covid,NA,9,Frais de bagages et d'embarquement,0.1586,137
-airline,easyJet,low_cost,post_covid,NA,10,"Annulations, remboursements et service client",0.1786,137
-airline,easyJet,low_cost,pre_covid,NA,1,Repas et boissons à bord,0.0386,1193
-airline,easyJet,low_cost,pre_covid,NA,2,Vol fluide et équipage aimable,0.2047,1193
-airline,easyJet,low_cost,pre_covid,NA,3,Confort et divertissement long-courrier,0.0569,1193
-airline,easyJet,low_cost,pre_covid,NA,4,Attribution des sièges et prix,0.0956,1193
-airline,easyJet,low_cost,pre_covid,NA,5,Assistance et attention aux passagers,0.1335,1193
-airline,easyJet,low_cost,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0726,1193
-airline,easyJet,low_cost,pre_covid,NA,7,"Retards, correspondances et attente",0.1481,1193
-airline,easyJet,low_cost,pre_covid,NA,8,Bagages perdus ou endommagés,0.0318,1193
-airline,easyJet,low_cost,pre_covid,NA,9,Frais de bagages et d'embarquement,0.1232,1193
-airline,easyJet,low_cost,pre_covid,NA,10,"Annulations, remboursements et service client",0.095,1193
-group,NA,focal,post_covid,NA,1,Repas et boissons à bord,0.0244,244
-group,NA,focal,post_covid,NA,2,Vol fluide et équipage aimable,0.0527,244
-group,NA,focal,post_covid,NA,3,Confort et divertissement long-courrier,0.0216,244
-group,NA,focal,post_covid,NA,4,Attribution des sièges et prix,0.0828,244
-group,NA,focal,post_covid,NA,5,Assistance et attention aux passagers,0.0616,244
-group,NA,focal,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1188,244
-group,NA,focal,post_covid,NA,7,"Retards, correspondances et attente",0.1619,244
-group,NA,focal,post_covid,NA,8,Bagages perdus ou endommagés,0.0406,244
-group,NA,focal,post_covid,NA,9,Frais de bagages et d'embarquement,0.1245,244
-group,NA,focal,post_covid,NA,10,"Annulations, remboursements et service client",0.3111,244
-group,NA,focal,pre_covid,NA,1,Repas et boissons à bord,0.0318,934
-group,NA,focal,pre_covid,NA,2,Vol fluide et équipage aimable,0.1204,934
-group,NA,focal,pre_covid,NA,3,Confort et divertissement long-courrier,0.0483,934
-group,NA,focal,pre_covid,NA,4,Attribution des sièges et prix,0.1283,934
-group,NA,focal,pre_covid,NA,5,Assistance et attention aux passagers,0.0797,934
-group,NA,focal,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0854,934
-group,NA,focal,pre_covid,NA,7,"Retards, correspondances et attente",0.1054,934
-group,NA,focal,pre_covid,NA,8,Bagages perdus ou endommagés,0.036,934
-group,NA,focal,pre_covid,NA,9,Frais de bagages et d'embarquement,0.2183,934
-group,NA,focal,pre_covid,NA,10,"Annulations, remboursements et service client",0.1463,934
-group,NA,low_cost,post_covid,NA,1,Repas et boissons à bord,0.032,533
-group,NA,low_cost,post_covid,NA,2,Vol fluide et équipage aimable,0.1248,533
-group,NA,low_cost,post_covid,NA,3,Confort et divertissement long-courrier,0.0331,533
-group,NA,low_cost,post_covid,NA,4,Attribution des sièges et prix,0.0901,533
-group,NA,low_cost,post_covid,NA,5,Assistance et attention aux passagers,0.0943,533
-group,NA,low_cost,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1106,533
-group,NA,low_cost,post_covid,NA,7,"Retards, correspondances et attente",0.1277,533
-group,NA,low_cost,post_covid,NA,8,Bagages perdus ou endommagés,0.0547,533
-group,NA,low_cost,post_covid,NA,9,Frais de bagages et d'embarquement,0.1323,533
-group,NA,low_cost,post_covid,NA,10,"Annulations, remboursements et service client",0.2005,533
-group,NA,low_cost,pre_covid,NA,1,Repas et boissons à bord,0.0479,5716
-group,NA,low_cost,pre_covid,NA,2,Vol fluide et équipage aimable,0.1694,5716
-group,NA,low_cost,pre_covid,NA,3,Confort et divertissement long-courrier,0.065,5716
-group,NA,low_cost,pre_covid,NA,4,Attribution des sièges et prix,0.1137,5716
-group,NA,low_cost,pre_covid,NA,5,Assistance et attention aux passagers,0.1183,5716
-group,NA,low_cost,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0756,5716
-group,NA,low_cost,pre_covid,NA,7,"Retards, correspondances et attente",0.1397,5716
-group,NA,low_cost,pre_covid,NA,8,Bagages perdus ou endommagés,0.0398,5716
-group,NA,low_cost,pre_covid,NA,9,Frais de bagages et d'embarquement,0.1191,5716
-group,NA,low_cost,pre_covid,NA,10,"Annulations, remboursements et service client",0.1116,5716
-group,NA,network,post_covid,NA,1,Repas et boissons à bord,0.0912,1072
-group,NA,network,post_covid,NA,2,Vol fluide et équipage aimable,0.0728,1072
-group,NA,network,post_covid,NA,3,Confort et divertissement long-courrier,0.0643,1072
-group,NA,network,post_covid,NA,4,Attribution des sièges et prix,0.0689,1072
-group,NA,network,post_covid,NA,5,Assistance et attention aux passagers,0.0545,1072
-group,NA,network,post_covid,NA,6,"Personnel au sol, comptoir et documents",0.1333,1072
-group,NA,network,post_covid,NA,7,"Retards, correspondances et attente",0.132,1072
-group,NA,network,post_covid,NA,8,Bagages perdus ou endommagés,0.1,1072
-group,NA,network,post_covid,NA,9,Frais de bagages et d'embarquement,0.0515,1072
-group,NA,network,post_covid,NA,10,"Annulations, remboursements et service client",0.2315,1072
-group,NA,network,pre_covid,NA,1,Repas et boissons à bord,0.1229,5724
-group,NA,network,pre_covid,NA,2,Vol fluide et équipage aimable,0.1642,5724
-group,NA,network,pre_covid,NA,3,Confort et divertissement long-courrier,0.1836,5724
-group,NA,network,pre_covid,NA,4,Attribution des sièges et prix,0.0863,5724
-group,NA,network,pre_covid,NA,5,Assistance et attention aux passagers,0.0621,5724
-group,NA,network,pre_covid,NA,6,"Personnel au sol, comptoir et documents",0.0809,5724
-group,NA,network,pre_covid,NA,7,"Retards, correspondances et attente",0.1142,5724
-group,NA,network,pre_covid,NA,8,Bagages perdus ou endommagés,0.0449,5724
-group,NA,network,pre_covid,NA,9,Frais de bagages et d'embarquement,0.0437,5724
-group,NA,network,pre_covid,NA,10,"Annulations, remboursements et service client",0.0971,5724
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.0614,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.0277,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.0363,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.0745,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0475,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.1478,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.1469,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.1025,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.0846,1226
-satisfaction,NA,competitors,post_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.2709,1226
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.1856,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.1293,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.1521,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.1019,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.0717,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0785,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.1019,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.0382,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.0747,67
-satisfaction,NA,competitors,post_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.0662,67
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.0868,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.3267,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.102,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.0761,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.1463,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.0493,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.0725,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0263,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.0546,312
-satisfaction,NA,competitors,post_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0594,312
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.0772,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.0423,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.072,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.11,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0635,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.1208,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.1764,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.0634,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.1036,5869
-satisfaction,NA,competitors,pre_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.1707,5869
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.1282,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.1413,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.2013,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.1194,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.0884,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0555,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.1095,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.0287,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.0818,996
-satisfaction,NA,competitors,pre_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.046,996
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.0866,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.332,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.1748,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.083,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.1248,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.0287,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.0673,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0183,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.0527,4575
-satisfaction,NA,competitors,pre_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0318,4575
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.0235,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.0207,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.0161,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.0795,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0461,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.1261,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.1714,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.0425,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.1313,218
-satisfaction_group,NA,focal,post_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.3428,218
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.0293,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.1086,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.1021,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.1636,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.1708,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0622,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.1979,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.0142,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.0257,4
-satisfaction_group,NA,focal,post_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.1256,4
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.0328,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.3599,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.0613,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.1008,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.1953,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.0566,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.0607,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0266,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.0749,22
-satisfaction_group,NA,focal,post_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0311,22
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.027,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.0317,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.0299,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.1219,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0614,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.1098,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.1165,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.0433,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.2624,630
-satisfaction_group,NA,focal,pre_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.1961,630
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.0519,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.1568,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.103,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.1812,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.117,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0519,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.1349,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.031,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.1056,50
-satisfaction_group,NA,focal,pre_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.0666,50
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.0399,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.3331,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.0833,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.1337,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.1178,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.0316,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.0721,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0188,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.1312,254
-satisfaction_group,NA,focal,pre_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0385,254
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.0274,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.0293,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.0192,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.0854,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0602,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.143,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.1517,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.0668,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.1587,373
-satisfaction_group,NA,low_cost,post_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.2582,373
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.0846,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.195,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.0929,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.1247,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.1118,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0651,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.1104,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.0302,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.1348,14
-satisfaction_group,NA,low_cost,post_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.0506,14
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.0387,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.3621,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.0627,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.0987,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.1796,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.0322,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.0678,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0261,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.0647,146
-satisfaction_group,NA,low_cost,post_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0673,146
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.0455,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.0387,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.0368,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.1137,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0707,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.1149,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.1944,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.0571,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.151,2966
-satisfaction_group,NA,low_cost,pre_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.1773,2966
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.0675,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.1474,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.1052,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.1524,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.1284,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0621,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.1249,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.0312,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.1293,426
-satisfaction_group,NA,low_cost,pre_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.0516,426
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.0475,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.3401,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.0937,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.1065,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.1773,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.028,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.0725,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0191,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.0765,2324
-satisfaction_group,NA,low_cost,pre_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0387,2324
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.0762,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.027,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.0438,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.0697,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0419,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.1499,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.1448,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.1181,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.0522,853
-satisfaction_group,NA,network,post_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.2764,853
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.2122,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.112,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.1678,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.0958,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.0611,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0821,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.0997,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.0403,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.0588,53
-satisfaction_group,NA,network,post_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.0703,53
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.1292,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.2957,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.1366,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.0562,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.117,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.0644,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.0766,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0264,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.0457,166
-satisfaction_group,NA,network,post_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0523,166
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),1,Repas et boissons à bord,0.1096,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),2,Vol fluide et équipage aimable,0.046,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),3,Confort et divertissement long-courrier,0.1081,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),4,Attribution des sièges et prix,0.1062,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),5,Assistance et attention aux passagers,0.0561,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),6,"Personnel au sol, comptoir et documents",0.1268,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),7,"Retards, correspondances et attente",0.158,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),8,Bagages perdus ou endommagés,0.0699,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),9,Frais de bagages et d'embarquement,0.0553,2903
-satisfaction_group,NA,network,pre_covid,Insatisfaits (1 à 4),10,"Annulations, remboursements et service client",0.1641,2903
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),1,Repas et boissons à bord,0.1735,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),2,Vol fluide et équipage aimable,0.1367,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),3,Confort et divertissement long-courrier,0.2732,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),4,Attribution des sièges et prix,0.0947,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),5,Assistance et attention aux passagers,0.0584,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),6,"Personnel au sol, comptoir et documents",0.0506,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),7,"Retards, correspondances et attente",0.0979,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),8,Bagages perdus ou endommagés,0.0268,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),9,Frais de bagages et d'embarquement,0.0463,570
-satisfaction_group,NA,network,pre_covid,Neutres (5 et 6),10,"Annulations, remboursements et service client",0.0419,570
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),1,Repas et boissons à bord,0.1271,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),2,Vol fluide et équipage aimable,0.3236,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),3,Confort et divertissement long-courrier,0.2584,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),4,Attribution des sièges et prix,0.0587,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),5,Assistance et attention aux passagers,0.0707,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),6,"Personnel au sol, comptoir et documents",0.0294,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),7,"Retards, correspondances et attente",0.062,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),8,Bagages perdus ou endommagés,0.0173,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),9,Frais de bagages et d'embarquement,0.0282,2251
-satisfaction_group,NA,network,pre_covid,Satisfaits (7 à 10),10,"Annulations, remboursements et service client",0.0247,2251
+airline,Air France,network,post_covid,NA,1,Food and drinks on board,0.0975,114
+airline,Air France,network,post_covid,NA,2,Smooth flight and friendly crew,0.1173,114
+airline,Air France,network,post_covid,NA,3,Long-haul comfort and entertainment,0.075,114
+airline,Air France,network,post_covid,NA,4,Seat allocation and pricing,0.0484,114
+airline,Air France,network,post_covid,NA,5,Passenger assistance and care,0.0545,114
+airline,Air France,network,post_covid,NA,6,"Ground staff, desk and documents",0.1053,114
+airline,Air France,network,post_covid,NA,7,"Delays, connections and waiting",0.1167,114
+airline,Air France,network,post_covid,NA,8,Lost or damaged baggage,0.1532,114
+airline,Air France,network,post_covid,NA,9,Baggage and boarding fees,0.0698,114
+airline,Air France,network,post_covid,NA,10,"Cancellations, refunds and customer service",0.1623,114
+airline,Air France,network,pre_covid,NA,1,Food and drinks on board,0.1293,700
+airline,Air France,network,pre_covid,NA,2,Smooth flight and friendly crew,0.1717,700
+airline,Air France,network,pre_covid,NA,3,Long-haul comfort and entertainment,0.1898,700
+airline,Air France,network,pre_covid,NA,4,Seat allocation and pricing,0.076,700
+airline,Air France,network,pre_covid,NA,5,Passenger assistance and care,0.0578,700
+airline,Air France,network,pre_covid,NA,6,"Ground staff, desk and documents",0.0759,700
+airline,Air France,network,pre_covid,NA,7,"Delays, connections and waiting",0.1111,700
+airline,Air France,network,pre_covid,NA,8,Lost or damaged baggage,0.0598,700
+airline,Air France,network,pre_covid,NA,9,Baggage and boarding fees,0.0504,700
+airline,Air France,network,pre_covid,NA,10,"Cancellations, refunds and customer service",0.0782,700
+airline,Austrian Airlines,network,post_covid,NA,1,Food and drinks on board,0.0634,88
+airline,Austrian Airlines,network,post_covid,NA,2,Smooth flight and friendly crew,0.0657,88
+airline,Austrian Airlines,network,post_covid,NA,3,Long-haul comfort and entertainment,0.037,88
+airline,Austrian Airlines,network,post_covid,NA,4,Seat allocation and pricing,0.0829,88
+airline,Austrian Airlines,network,post_covid,NA,5,Passenger assistance and care,0.0438,88
+airline,Austrian Airlines,network,post_covid,NA,6,"Ground staff, desk and documents",0.1479,88
+airline,Austrian Airlines,network,post_covid,NA,7,"Delays, connections and waiting",0.1359,88
+airline,Austrian Airlines,network,post_covid,NA,8,Lost or damaged baggage,0.164,88
+airline,Austrian Airlines,network,post_covid,NA,9,Baggage and boarding fees,0.0674,88
+airline,Austrian Airlines,network,post_covid,NA,10,"Cancellations, refunds and customer service",0.192,88
+airline,Austrian Airlines,network,pre_covid,NA,1,Food and drinks on board,0.1528,397
+airline,Austrian Airlines,network,pre_covid,NA,2,Smooth flight and friendly crew,0.1953,397
+airline,Austrian Airlines,network,pre_covid,NA,3,Long-haul comfort and entertainment,0.1975,397
+airline,Austrian Airlines,network,pre_covid,NA,4,Seat allocation and pricing,0.0786,397
+airline,Austrian Airlines,network,pre_covid,NA,5,Passenger assistance and care,0.0452,397
+airline,Austrian Airlines,network,pre_covid,NA,6,"Ground staff, desk and documents",0.0669,397
+airline,Austrian Airlines,network,pre_covid,NA,7,"Delays, connections and waiting",0.1185,397
+airline,Austrian Airlines,network,pre_covid,NA,8,Lost or damaged baggage,0.0361,397
+airline,Austrian Airlines,network,pre_covid,NA,9,Baggage and boarding fees,0.044,397
+airline,Austrian Airlines,network,pre_covid,NA,10,"Cancellations, refunds and customer service",0.0652,397
+airline,British Airways,network,post_covid,NA,1,Food and drinks on board,0.0957,165
+airline,British Airways,network,post_covid,NA,2,Smooth flight and friendly crew,0.0996,165
+airline,British Airways,network,post_covid,NA,3,Long-haul comfort and entertainment,0.0928,165
+airline,British Airways,network,post_covid,NA,4,Seat allocation and pricing,0.0715,165
+airline,British Airways,network,post_covid,NA,5,Passenger assistance and care,0.0814,165
+airline,British Airways,network,post_covid,NA,6,"Ground staff, desk and documents",0.0941,165
+airline,British Airways,network,post_covid,NA,7,"Delays, connections and waiting",0.1321,165
+airline,British Airways,network,post_covid,NA,8,Lost or damaged baggage,0.0679,165
+airline,British Airways,network,post_covid,NA,9,Baggage and boarding fees,0.047,165
+airline,British Airways,network,post_covid,NA,10,"Cancellations, refunds and customer service",0.2179,165
+airline,British Airways,network,pre_covid,NA,1,Food and drinks on board,0.1421,1626
+airline,British Airways,network,pre_covid,NA,2,Smooth flight and friendly crew,0.1514,1626
+airline,British Airways,network,pre_covid,NA,3,Long-haul comfort and entertainment,0.1817,1626
+airline,British Airways,network,pre_covid,NA,4,Seat allocation and pricing,0.1203,1626
+airline,British Airways,network,pre_covid,NA,5,Passenger assistance and care,0.0785,1626
+airline,British Airways,network,pre_covid,NA,6,"Ground staff, desk and documents",0.0571,1626
+airline,British Airways,network,pre_covid,NA,7,"Delays, connections and waiting",0.0964,1626
+airline,British Airways,network,pre_covid,NA,8,Lost or damaged baggage,0.0354,1626
+airline,British Airways,network,pre_covid,NA,9,Baggage and boarding fees,0.0533,1626
+airline,British Airways,network,pre_covid,NA,10,"Cancellations, refunds and customer service",0.0836,1626
+airline,Jet2,low_cost,post_covid,NA,1,Food and drinks on board,0.0425,22
+airline,Jet2,low_cost,post_covid,NA,2,Smooth flight and friendly crew,0.1661,22
+airline,Jet2,low_cost,post_covid,NA,3,Long-haul comfort and entertainment,0.0307,22
+airline,Jet2,low_cost,post_covid,NA,4,Seat allocation and pricing,0.0676,22
+airline,Jet2,low_cost,post_covid,NA,5,Passenger assistance and care,0.1877,22
+airline,Jet2,low_cost,post_covid,NA,6,"Ground staff, desk and documents",0.0529,22
+airline,Jet2,low_cost,post_covid,NA,7,"Delays, connections and waiting",0.1623,22
+airline,Jet2,low_cost,post_covid,NA,8,Lost or damaged baggage,0.0553,22
+airline,Jet2,low_cost,post_covid,NA,9,Baggage and boarding fees,0.0253,22
+airline,Jet2,low_cost,post_covid,NA,10,"Cancellations, refunds and customer service",0.2096,22
+airline,Jet2,low_cost,pre_covid,NA,1,Food and drinks on board,0.0579,487
+airline,Jet2,low_cost,pre_covid,NA,2,Smooth flight and friendly crew,0.243,487
+airline,Jet2,low_cost,pre_covid,NA,3,Long-haul comfort and entertainment,0.0814,487
+airline,Jet2,low_cost,pre_covid,NA,4,Seat allocation and pricing,0.1162,487
+airline,Jet2,low_cost,pre_covid,NA,5,Passenger assistance and care,0.1981,487
+airline,Jet2,low_cost,pre_covid,NA,6,"Ground staff, desk and documents",0.0436,487
+airline,Jet2,low_cost,pre_covid,NA,7,"Delays, connections and waiting",0.1111,487
+airline,Jet2,low_cost,pre_covid,NA,8,Lost or damaged baggage,0.0252,487
+airline,Jet2,low_cost,pre_covid,NA,9,Baggage and boarding fees,0.0655,487
+airline,Jet2,low_cost,pre_covid,NA,10,"Cancellations, refunds and customer service",0.058,487
+airline,LOT Polish Airlines,network,post_covid,NA,1,Food and drinks on board,0.0728,93
+airline,LOT Polish Airlines,network,post_covid,NA,2,Smooth flight and friendly crew,0.1073,93
+airline,LOT Polish Airlines,network,post_covid,NA,3,Long-haul comfort and entertainment,0.0499,93
+airline,LOT Polish Airlines,network,post_covid,NA,4,Seat allocation and pricing,0.0623,93
+airline,LOT Polish Airlines,network,post_covid,NA,5,Passenger assistance and care,0.047,93
+airline,LOT Polish Airlines,network,post_covid,NA,6,"Ground staff, desk and documents",0.1423,93
+airline,LOT Polish Airlines,network,post_covid,NA,7,"Delays, connections and waiting",0.1493,93
+airline,LOT Polish Airlines,network,post_covid,NA,8,Lost or damaged baggage,0.0683,93
+airline,LOT Polish Airlines,network,post_covid,NA,9,Baggage and boarding fees,0.0423,93
+airline,LOT Polish Airlines,network,post_covid,NA,10,"Cancellations, refunds and customer service",0.2587,93
+airline,LOT Polish Airlines,network,pre_covid,NA,1,Food and drinks on board,0.1101,428
+airline,LOT Polish Airlines,network,pre_covid,NA,2,Smooth flight and friendly crew,0.1813,428
+airline,LOT Polish Airlines,network,pre_covid,NA,3,Long-haul comfort and entertainment,0.1286,428
+airline,LOT Polish Airlines,network,pre_covid,NA,4,Seat allocation and pricing,0.0815,428
+airline,LOT Polish Airlines,network,pre_covid,NA,5,Passenger assistance and care,0.0478,428
+airline,LOT Polish Airlines,network,pre_covid,NA,6,"Ground staff, desk and documents",0.0864,428
+airline,LOT Polish Airlines,network,pre_covid,NA,7,"Delays, connections and waiting",0.1515,428
+airline,LOT Polish Airlines,network,pre_covid,NA,8,Lost or damaged baggage,0.0508,428
+airline,LOT Polish Airlines,network,pre_covid,NA,9,Baggage and boarding fees,0.041,428
+airline,LOT Polish Airlines,network,pre_covid,NA,10,"Cancellations, refunds and customer service",0.121,428
+airline,Lufthansa,network,post_covid,NA,1,Food and drinks on board,0.1304,323
+airline,Lufthansa,network,post_covid,NA,2,Smooth flight and friendly crew,0.0513,323
+airline,Lufthansa,network,post_covid,NA,3,Long-haul comfort and entertainment,0.0689,323
+airline,Lufthansa,network,post_covid,NA,4,Seat allocation and pricing,0.0698,323
+airline,Lufthansa,network,post_covid,NA,5,Passenger assistance and care,0.0446,323
+airline,Lufthansa,network,post_covid,NA,6,"Ground staff, desk and documents",0.1213,323
+airline,Lufthansa,network,post_covid,NA,7,"Delays, connections and waiting",0.1406,323
+airline,Lufthansa,network,post_covid,NA,8,Lost or damaged baggage,0.1111,323
+airline,Lufthansa,network,post_covid,NA,9,Baggage and boarding fees,0.0516,323
+airline,Lufthansa,network,post_covid,NA,10,"Cancellations, refunds and customer service",0.2104,323
+airline,Lufthansa,network,pre_covid,NA,1,Food and drinks on board,0.1143,1162
+airline,Lufthansa,network,pre_covid,NA,2,Smooth flight and friendly crew,0.1916,1162
+airline,Lufthansa,network,pre_covid,NA,3,Long-haul comfort and entertainment,0.2254,1162
+airline,Lufthansa,network,pre_covid,NA,4,Seat allocation and pricing,0.0768,1162
+airline,Lufthansa,network,pre_covid,NA,5,Passenger assistance and care,0.0616,1162
+airline,Lufthansa,network,pre_covid,NA,6,"Ground staff, desk and documents",0.0656,1162
+airline,Lufthansa,network,pre_covid,NA,7,"Delays, connections and waiting",0.1096,1162
+airline,Lufthansa,network,pre_covid,NA,8,Lost or damaged baggage,0.0281,1162
+airline,Lufthansa,network,pre_covid,NA,9,Baggage and boarding fees,0.0374,1162
+airline,Lufthansa,network,pre_covid,NA,10,"Cancellations, refunds and customer service",0.0899,1162
+airline,Norwegian,low_cost,post_covid,NA,1,Food and drinks on board,0.0213,23
+airline,Norwegian,low_cost,post_covid,NA,2,Smooth flight and friendly crew,0.1559,23
+airline,Norwegian,low_cost,post_covid,NA,3,Long-haul comfort and entertainment,0.035,23
+airline,Norwegian,low_cost,post_covid,NA,4,Seat allocation and pricing,0.0752,23
+airline,Norwegian,low_cost,post_covid,NA,5,Passenger assistance and care,0.074,23
+airline,Norwegian,low_cost,post_covid,NA,6,"Ground staff, desk and documents",0.0612,23
+airline,Norwegian,low_cost,post_covid,NA,7,"Delays, connections and waiting",0.1395,23
+airline,Norwegian,low_cost,post_covid,NA,8,Lost or damaged baggage,0.0632,23
+airline,Norwegian,low_cost,post_covid,NA,9,Baggage and boarding fees,0.1118,23
+airline,Norwegian,low_cost,post_covid,NA,10,"Cancellations, refunds and customer service",0.2628,23
+airline,Norwegian,low_cost,pre_covid,NA,1,Food and drinks on board,0.0861,1086
+airline,Norwegian,low_cost,pre_covid,NA,2,Smooth flight and friendly crew,0.1979,1086
+airline,Norwegian,low_cost,pre_covid,NA,3,Long-haul comfort and entertainment,0.1139,1086
+airline,Norwegian,low_cost,pre_covid,NA,4,Seat allocation and pricing,0.101,1086
+airline,Norwegian,low_cost,pre_covid,NA,5,Passenger assistance and care,0.0791,1086
+airline,Norwegian,low_cost,pre_covid,NA,6,"Ground staff, desk and documents",0.0633,1086
+airline,Norwegian,low_cost,pre_covid,NA,7,"Delays, connections and waiting",0.1314,1086
+airline,Norwegian,low_cost,pre_covid,NA,8,Lost or damaged baggage,0.0337,1086
+airline,Norwegian,low_cost,pre_covid,NA,9,Baggage and boarding fees,0.0941,1086
+airline,Norwegian,low_cost,pre_covid,NA,10,"Cancellations, refunds and customer service",0.0994,1086
+airline,Ryanair,low_cost,post_covid,NA,1,Food and drinks on board,0.0354,193
+airline,Ryanair,low_cost,post_covid,NA,2,Smooth flight and friendly crew,0.0934,193
+airline,Ryanair,low_cost,post_covid,NA,3,Long-haul comfort and entertainment,0.0354,193
+airline,Ryanair,low_cost,post_covid,NA,4,Seat allocation and pricing,0.0948,193
+airline,Ryanair,low_cost,post_covid,NA,5,Passenger assistance and care,0.1041,193
+airline,Ryanair,low_cost,post_covid,NA,6,"Ground staff, desk and documents",0.1442,193
+airline,Ryanair,low_cost,post_covid,NA,7,"Delays, connections and waiting",0.1256,193
+airline,Ryanair,low_cost,post_covid,NA,8,Lost or damaged baggage,0.0467,193
+airline,Ryanair,low_cost,post_covid,NA,9,Baggage and boarding fees,0.1369,193
+airline,Ryanair,low_cost,post_covid,NA,10,"Cancellations, refunds and customer service",0.1835,193
+airline,Ryanair,low_cost,pre_covid,NA,1,Food and drinks on board,0.0349,1791
+airline,Ryanair,low_cost,pre_covid,NA,2,Smooth flight and friendly crew,0.1381,1791
+airline,Ryanair,low_cost,pre_covid,NA,3,Long-haul comfort and entertainment,0.0445,1791
+airline,Ryanair,low_cost,pre_covid,NA,4,Seat allocation and pricing,0.1443,1791
+airline,Ryanair,low_cost,pre_covid,NA,5,Passenger assistance and care,0.1408,1791
+airline,Ryanair,low_cost,pre_covid,NA,6,"Ground staff, desk and documents",0.0805,1791
+airline,Ryanair,low_cost,pre_covid,NA,7,"Delays, connections and waiting",0.1113,1791
+airline,Ryanair,low_cost,pre_covid,NA,8,Lost or damaged baggage,0.0307,1791
+airline,Ryanair,low_cost,pre_covid,NA,9,Baggage and boarding fees,0.169,1791
+airline,Ryanair,low_cost,pre_covid,NA,10,"Cancellations, refunds and customer service",0.106,1791
+airline,Turkish Airlines,network,post_covid,NA,1,Food and drinks on board,0.0565,289
+airline,Turkish Airlines,network,post_covid,NA,2,Smooth flight and friendly crew,0.055,289
+airline,Turkish Airlines,network,post_covid,NA,3,Long-haul comfort and entertainment,0.0516,289
+airline,Turkish Airlines,network,post_covid,NA,4,Seat allocation and pricing,0.0723,289
+airline,Turkish Airlines,network,post_covid,NA,5,Passenger assistance and care,0.0559,289
+airline,Turkish Airlines,network,post_covid,NA,6,"Ground staff, desk and documents",0.1729,289
+airline,Turkish Airlines,network,post_covid,NA,7,"Delays, connections and waiting",0.1216,289
+airline,Turkish Airlines,network,post_covid,NA,8,Lost or damaged baggage,0.0757,289
+airline,Turkish Airlines,network,post_covid,NA,9,Baggage and boarding fees,0.0449,289
+airline,Turkish Airlines,network,post_covid,NA,10,"Cancellations, refunds and customer service",0.2936,289
+airline,Turkish Airlines,network,pre_covid,NA,1,Food and drinks on board,0.1,1411
+airline,Turkish Airlines,network,pre_covid,NA,2,Smooth flight and friendly crew,0.1388,1411
+airline,Turkish Airlines,network,pre_covid,NA,3,Long-haul comfort and entertainment,0.1612,1411
+airline,Turkish Airlines,network,pre_covid,NA,4,Seat allocation and pricing,0.0639,1411
+airline,Turkish Airlines,network,pre_covid,NA,5,Passenger assistance and care,0.0547,1411
+airline,Turkish Airlines,network,pre_covid,NA,6,"Ground staff, desk and documents",0.1257,1411
+airline,Turkish Airlines,network,pre_covid,NA,7,"Delays, connections and waiting",0.1278,1411
+airline,Turkish Airlines,network,pre_covid,NA,8,Lost or damaged baggage,0.0631,1411
+airline,Turkish Airlines,network,pre_covid,NA,9,Baggage and boarding fees,0.0354,1411
+airline,Turkish Airlines,network,pre_covid,NA,10,"Cancellations, refunds and customer service",0.1296,1411
+airline,Volotea,low_cost,post_covid,NA,1,Food and drinks on board,0.0287,97
+airline,Volotea,low_cost,post_covid,NA,2,Smooth flight and friendly crew,0.2384,97
+airline,Volotea,low_cost,post_covid,NA,3,Long-haul comfort and entertainment,0.0454,97
+airline,Volotea,low_cost,post_covid,NA,4,Seat allocation and pricing,0.0947,97
+airline,Volotea,low_cost,post_covid,NA,5,Passenger assistance and care,0.097,97
+airline,Volotea,low_cost,post_covid,NA,6,"Ground staff, desk and documents",0.0566,97
+airline,Volotea,low_cost,post_covid,NA,7,"Delays, connections and waiting",0.0777,97
+airline,Volotea,low_cost,post_covid,NA,8,Lost or damaged baggage,0.041,97
+airline,Volotea,low_cost,post_covid,NA,9,Baggage and boarding fees,0.1375,97
+airline,Volotea,low_cost,post_covid,NA,10,"Cancellations, refunds and customer service",0.183,97
+airline,Volotea,low_cost,pre_covid,NA,1,Food and drinks on board,0.0285,152
+airline,Volotea,low_cost,pre_covid,NA,2,Smooth flight and friendly crew,0.1725,152
+airline,Volotea,low_cost,pre_covid,NA,3,Long-haul comfort and entertainment,0.0432,152
+airline,Volotea,low_cost,pre_covid,NA,4,Seat allocation and pricing,0.102,152
+airline,Volotea,low_cost,pre_covid,NA,5,Passenger assistance and care,0.0917,152
+airline,Volotea,low_cost,pre_covid,NA,6,"Ground staff, desk and documents",0.0649,152
+airline,Volotea,low_cost,pre_covid,NA,7,"Delays, connections and waiting",0.1255,152
+airline,Volotea,low_cost,pre_covid,NA,8,Lost or damaged baggage,0.037,152
+airline,Volotea,low_cost,pre_covid,NA,9,Baggage and boarding fees,0.1222,152
+airline,Volotea,low_cost,pre_covid,NA,10,"Cancellations, refunds and customer service",0.2126,152
+airline,Vueling,low_cost,post_covid,NA,1,Food and drinks on board,0.0356,61
+airline,Vueling,low_cost,post_covid,NA,2,Smooth flight and friendly crew,0.0625,61
+airline,Vueling,low_cost,post_covid,NA,3,Long-haul comfort and entertainment,0.0171,61
+airline,Vueling,low_cost,post_covid,NA,4,Seat allocation and pricing,0.0867,61
+airline,Vueling,low_cost,post_covid,NA,5,Passenger assistance and care,0.0542,61
+airline,Vueling,low_cost,post_covid,NA,6,"Ground staff, desk and documents",0.1477,61
+airline,Vueling,low_cost,post_covid,NA,7,"Delays, connections and waiting",0.1193,61
+airline,Vueling,low_cost,post_covid,NA,8,Lost or damaged baggage,0.0756,61
+airline,Vueling,low_cost,post_covid,NA,9,Baggage and boarding fees,0.097,61
+airline,Vueling,low_cost,post_covid,NA,10,"Cancellations, refunds and customer service",0.3043,61
+airline,Vueling,low_cost,pre_covid,NA,1,Food and drinks on board,0.0391,1007
+airline,Vueling,low_cost,pre_covid,NA,2,Smooth flight and friendly crew,0.1162,1007
+airline,Vueling,low_cost,pre_covid,NA,3,Long-haul comfort and entertainment,0.053900000000000003,1007
+airline,Vueling,low_cost,pre_covid,NA,4,Seat allocation and pricing,0.0949,1007
+airline,Vueling,low_cost,pre_covid,NA,5,Passenger assistance and care,0.0682,1007
+airline,Vueling,low_cost,pre_covid,NA,6,"Ground staff, desk and documents",0.101,1007
+airline,Vueling,low_cost,pre_covid,NA,7,"Delays, connections and waiting",0.2052,1007
+airline,Vueling,low_cost,pre_covid,NA,8,Lost or damaged baggage,0.0792,1007
+airline,Vueling,low_cost,pre_covid,NA,9,Baggage and boarding fees,0.0775,1007
+airline,Vueling,low_cost,pre_covid,NA,10,"Cancellations, refunds and customer service",0.1647,1007
+airline,Wizz Air,focal,post_covid,NA,1,Food and drinks on board,0.0244,244
+airline,Wizz Air,focal,post_covid,NA,2,Smooth flight and friendly crew,0.0527,244
+airline,Wizz Air,focal,post_covid,NA,3,Long-haul comfort and entertainment,0.0216,244
+airline,Wizz Air,focal,post_covid,NA,4,Seat allocation and pricing,0.0828,244
+airline,Wizz Air,focal,post_covid,NA,5,Passenger assistance and care,0.0616,244
+airline,Wizz Air,focal,post_covid,NA,6,"Ground staff, desk and documents",0.1188,244
+airline,Wizz Air,focal,post_covid,NA,7,"Delays, connections and waiting",0.1619,244
+airline,Wizz Air,focal,post_covid,NA,8,Lost or damaged baggage,0.0406,244
+airline,Wizz Air,focal,post_covid,NA,9,Baggage and boarding fees,0.1245,244
+airline,Wizz Air,focal,post_covid,NA,10,"Cancellations, refunds and customer service",0.3111,244
+airline,Wizz Air,focal,pre_covid,NA,1,Food and drinks on board,0.0318,934
+airline,Wizz Air,focal,pre_covid,NA,2,Smooth flight and friendly crew,0.1204,934
+airline,Wizz Air,focal,pre_covid,NA,3,Long-haul comfort and entertainment,0.0483,934
+airline,Wizz Air,focal,pre_covid,NA,4,Seat allocation and pricing,0.1283,934
+airline,Wizz Air,focal,pre_covid,NA,5,Passenger assistance and care,0.0797,934
+airline,Wizz Air,focal,pre_covid,NA,6,"Ground staff, desk and documents",0.0854,934
+airline,Wizz Air,focal,pre_covid,NA,7,"Delays, connections and waiting",0.1054,934
+airline,Wizz Air,focal,pre_covid,NA,8,Lost or damaged baggage,0.036,934
+airline,Wizz Air,focal,pre_covid,NA,9,Baggage and boarding fees,0.2183,934
+airline,Wizz Air,focal,pre_covid,NA,10,"Cancellations, refunds and customer service",0.1463,934
+airline,easyJet,low_cost,post_covid,NA,1,Food and drinks on board,0.0282,137
+airline,easyJet,low_cost,post_covid,NA,2,Smooth flight and friendly crew,0.1045,137
+airline,easyJet,low_cost,post_covid,NA,3,Long-haul comfort and entertainment,0.0283,137
+airline,easyJet,low_cost,post_covid,NA,4,Seat allocation and pricing,0.0877,137
+airline,easyJet,low_cost,post_covid,NA,5,Passenger assistance and care,0.0848,137
+airline,easyJet,low_cost,post_covid,NA,6,"Ground staff, desk and documents",0.1024,137
+airline,easyJet,low_cost,post_covid,NA,7,"Delays, connections and waiting",0.1622,137
+airline,easyJet,low_cost,post_covid,NA,8,Lost or damaged baggage,0.0648,137
+airline,easyJet,low_cost,post_covid,NA,9,Baggage and boarding fees,0.1586,137
+airline,easyJet,low_cost,post_covid,NA,10,"Cancellations, refunds and customer service",0.1786,137
+airline,easyJet,low_cost,pre_covid,NA,1,Food and drinks on board,0.0386,1193
+airline,easyJet,low_cost,pre_covid,NA,2,Smooth flight and friendly crew,0.2047,1193
+airline,easyJet,low_cost,pre_covid,NA,3,Long-haul comfort and entertainment,0.0569,1193
+airline,easyJet,low_cost,pre_covid,NA,4,Seat allocation and pricing,0.0956,1193
+airline,easyJet,low_cost,pre_covid,NA,5,Passenger assistance and care,0.1335,1193
+airline,easyJet,low_cost,pre_covid,NA,6,"Ground staff, desk and documents",0.0726,1193
+airline,easyJet,low_cost,pre_covid,NA,7,"Delays, connections and waiting",0.1481,1193
+airline,easyJet,low_cost,pre_covid,NA,8,Lost or damaged baggage,0.0318,1193
+airline,easyJet,low_cost,pre_covid,NA,9,Baggage and boarding fees,0.1232,1193
+airline,easyJet,low_cost,pre_covid,NA,10,"Cancellations, refunds and customer service",0.095,1193
+group,NA,focal,post_covid,NA,1,Food and drinks on board,0.0244,244
+group,NA,focal,post_covid,NA,2,Smooth flight and friendly crew,0.0527,244
+group,NA,focal,post_covid,NA,3,Long-haul comfort and entertainment,0.0216,244
+group,NA,focal,post_covid,NA,4,Seat allocation and pricing,0.0828,244
+group,NA,focal,post_covid,NA,5,Passenger assistance and care,0.0616,244
+group,NA,focal,post_covid,NA,6,"Ground staff, desk and documents",0.1188,244
+group,NA,focal,post_covid,NA,7,"Delays, connections and waiting",0.1619,244
+group,NA,focal,post_covid,NA,8,Lost or damaged baggage,0.0406,244
+group,NA,focal,post_covid,NA,9,Baggage and boarding fees,0.1245,244
+group,NA,focal,post_covid,NA,10,"Cancellations, refunds and customer service",0.3111,244
+group,NA,focal,pre_covid,NA,1,Food and drinks on board,0.0318,934
+group,NA,focal,pre_covid,NA,2,Smooth flight and friendly crew,0.1204,934
+group,NA,focal,pre_covid,NA,3,Long-haul comfort and entertainment,0.0483,934
+group,NA,focal,pre_covid,NA,4,Seat allocation and pricing,0.1283,934
+group,NA,focal,pre_covid,NA,5,Passenger assistance and care,0.0797,934
+group,NA,focal,pre_covid,NA,6,"Ground staff, desk and documents",0.0854,934
+group,NA,focal,pre_covid,NA,7,"Delays, connections and waiting",0.1054,934
+group,NA,focal,pre_covid,NA,8,Lost or damaged baggage,0.036,934
+group,NA,focal,pre_covid,NA,9,Baggage and boarding fees,0.2183,934
+group,NA,focal,pre_covid,NA,10,"Cancellations, refunds and customer service",0.1463,934
+group,NA,low_cost,post_covid,NA,1,Food and drinks on board,0.032,533
+group,NA,low_cost,post_covid,NA,2,Smooth flight and friendly crew,0.1248,533
+group,NA,low_cost,post_covid,NA,3,Long-haul comfort and entertainment,0.0331,533
+group,NA,low_cost,post_covid,NA,4,Seat allocation and pricing,0.0901,533
+group,NA,low_cost,post_covid,NA,5,Passenger assistance and care,0.0943,533
+group,NA,low_cost,post_covid,NA,6,"Ground staff, desk and documents",0.1106,533
+group,NA,low_cost,post_covid,NA,7,"Delays, connections and waiting",0.1277,533
+group,NA,low_cost,post_covid,NA,8,Lost or damaged baggage,0.0547,533
+group,NA,low_cost,post_covid,NA,9,Baggage and boarding fees,0.1323,533
+group,NA,low_cost,post_covid,NA,10,"Cancellations, refunds and customer service",0.2005,533
+group,NA,low_cost,pre_covid,NA,1,Food and drinks on board,0.0479,5716
+group,NA,low_cost,pre_covid,NA,2,Smooth flight and friendly crew,0.1694,5716
+group,NA,low_cost,pre_covid,NA,3,Long-haul comfort and entertainment,0.065,5716
+group,NA,low_cost,pre_covid,NA,4,Seat allocation and pricing,0.1137,5716
+group,NA,low_cost,pre_covid,NA,5,Passenger assistance and care,0.1183,5716
+group,NA,low_cost,pre_covid,NA,6,"Ground staff, desk and documents",0.0756,5716
+group,NA,low_cost,pre_covid,NA,7,"Delays, connections and waiting",0.1397,5716
+group,NA,low_cost,pre_covid,NA,8,Lost or damaged baggage,0.0398,5716
+group,NA,low_cost,pre_covid,NA,9,Baggage and boarding fees,0.1191,5716
+group,NA,low_cost,pre_covid,NA,10,"Cancellations, refunds and customer service",0.1116,5716
+group,NA,network,post_covid,NA,1,Food and drinks on board,0.0912,1072
+group,NA,network,post_covid,NA,2,Smooth flight and friendly crew,0.0728,1072
+group,NA,network,post_covid,NA,3,Long-haul comfort and entertainment,0.0643,1072
+group,NA,network,post_covid,NA,4,Seat allocation and pricing,0.0689,1072
+group,NA,network,post_covid,NA,5,Passenger assistance and care,0.0545,1072
+group,NA,network,post_covid,NA,6,"Ground staff, desk and documents",0.1333,1072
+group,NA,network,post_covid,NA,7,"Delays, connections and waiting",0.132,1072
+group,NA,network,post_covid,NA,8,Lost or damaged baggage,0.1,1072
+group,NA,network,post_covid,NA,9,Baggage and boarding fees,0.0515,1072
+group,NA,network,post_covid,NA,10,"Cancellations, refunds and customer service",0.2315,1072
+group,NA,network,pre_covid,NA,1,Food and drinks on board,0.1229,5724
+group,NA,network,pre_covid,NA,2,Smooth flight and friendly crew,0.1642,5724
+group,NA,network,pre_covid,NA,3,Long-haul comfort and entertainment,0.1836,5724
+group,NA,network,pre_covid,NA,4,Seat allocation and pricing,0.0863,5724
+group,NA,network,pre_covid,NA,5,Passenger assistance and care,0.0621,5724
+group,NA,network,pre_covid,NA,6,"Ground staff, desk and documents",0.0809,5724
+group,NA,network,pre_covid,NA,7,"Delays, connections and waiting",0.1142,5724
+group,NA,network,pre_covid,NA,8,Lost or damaged baggage,0.0449,5724
+group,NA,network,pre_covid,NA,9,Baggage and boarding fees,0.0437,5724
+group,NA,network,pre_covid,NA,10,"Cancellations, refunds and customer service",0.0971,5724
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.0614,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.0277,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.0363,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.0745,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0475,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.1478,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.1469,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.1025,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.0846,1226
+satisfaction,NA,competitors,post_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.2709,1226
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),1,Food and drinks on board,0.1856,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.1293,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.1521,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.1019,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),5,Passenger assistance and care,0.0717,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0785,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.1019,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.0382,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.0747,67
+satisfaction,NA,competitors,post_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.0662,67
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),1,Food and drinks on board,0.0868,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.3267,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.102,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.0761,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.1463,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.0493,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.0725,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0263,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.0546,312
+satisfaction,NA,competitors,post_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0594,312
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.0772,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.0423,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.072,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.11,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0635,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.1208,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.1764,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.0634,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.1036,5869
+satisfaction,NA,competitors,pre_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.1707,5869
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),1,Food and drinks on board,0.1282,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.1413,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.2013,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.1194,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),5,Passenger assistance and care,0.0884,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0555,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.1095,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.0287,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.0818,996
+satisfaction,NA,competitors,pre_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.046,996
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),1,Food and drinks on board,0.0866,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.332,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.1748,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.083,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.1248,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.0287,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.0673,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0183,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.0527,4575
+satisfaction,NA,competitors,pre_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0318,4575
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.0235,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.0207,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.0161,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.0795,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0461,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.1261,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.1714,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.0425,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.1313,218
+satisfaction_group,NA,focal,post_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.3428,218
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),1,Food and drinks on board,0.0293,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.1086,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.1021,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.1636,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),5,Passenger assistance and care,0.1708,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0622,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.1979,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.0142,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.0257,4
+satisfaction_group,NA,focal,post_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.1256,4
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),1,Food and drinks on board,0.0328,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.3599,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.0613,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.1008,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.1953,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.0566,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.0607,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0266,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.0749,22
+satisfaction_group,NA,focal,post_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0311,22
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.027,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.0317,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.0299,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.1219,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0614,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.1098,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.1165,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.0433,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.2624,630
+satisfaction_group,NA,focal,pre_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.1961,630
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),1,Food and drinks on board,0.0519,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.1568,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.103,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.1812,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),5,Passenger assistance and care,0.117,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0519,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.1349,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.031,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.1056,50
+satisfaction_group,NA,focal,pre_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.0666,50
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),1,Food and drinks on board,0.0399,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.3331,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.0833,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.1337,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.1178,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.0316,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.0721,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0188,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.1312,254
+satisfaction_group,NA,focal,pre_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0385,254
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.0274,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.0293,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.0192,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.0854,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0602,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.143,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.1517,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.0668,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.1587,373
+satisfaction_group,NA,low_cost,post_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.2582,373
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),1,Food and drinks on board,0.0846,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.195,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.0929,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.1247,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),5,Passenger assistance and care,0.1118,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0651,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.1104,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.0302,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.1348,14
+satisfaction_group,NA,low_cost,post_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.0506,14
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),1,Food and drinks on board,0.0387,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.3621,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.0627,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.0987,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.1796,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.0322,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.0678,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0261,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.0647,146
+satisfaction_group,NA,low_cost,post_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0673,146
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.0455,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.0387,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.0368,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.1137,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0707,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.1149,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.1944,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.0571,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.151,2966
+satisfaction_group,NA,low_cost,pre_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.1773,2966
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),1,Food and drinks on board,0.0675,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.1474,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.1052,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.1524,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),5,Passenger assistance and care,0.1284,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0621,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.1249,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.0312,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.1293,426
+satisfaction_group,NA,low_cost,pre_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.0516,426
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),1,Food and drinks on board,0.0475,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.3401,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.0937,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.1065,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.1773,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.028,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.0725,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0191,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.0765,2324
+satisfaction_group,NA,low_cost,pre_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0387,2324
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.0762,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.027,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.0438,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.0697,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0419,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.1499,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.1448,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.1181,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.0522,853
+satisfaction_group,NA,network,post_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.2764,853
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),1,Food and drinks on board,0.2122,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.112,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.1678,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.0958,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),5,Passenger assistance and care,0.0611,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0821,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.0997,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.0403,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.0588,53
+satisfaction_group,NA,network,post_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.0703,53
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),1,Food and drinks on board,0.1292,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.2957,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.1366,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.0562,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.117,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.0644,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.0766,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0264,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.0457,166
+satisfaction_group,NA,network,post_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0523,166
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),1,Food and drinks on board,0.1096,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),2,Smooth flight and friendly crew,0.046,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),3,Long-haul comfort and entertainment,0.1081,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),4,Seat allocation and pricing,0.1062,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),5,Passenger assistance and care,0.0561,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),6,"Ground staff, desk and documents",0.1268,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),7,"Delays, connections and waiting",0.158,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),8,Lost or damaged baggage,0.0699,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),9,Baggage and boarding fees,0.0553,2903
+satisfaction_group,NA,network,pre_covid,Dissatisfied (1 to 4),10,"Cancellations, refunds and customer service",0.1641,2903
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),1,Food and drinks on board,0.1735,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),2,Smooth flight and friendly crew,0.1367,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),3,Long-haul comfort and entertainment,0.2732,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),4,Seat allocation and pricing,0.0947,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),5,Passenger assistance and care,0.0584,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),6,"Ground staff, desk and documents",0.0506,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),7,"Delays, connections and waiting",0.0979,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),8,Lost or damaged baggage,0.0268,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),9,Baggage and boarding fees,0.0463,570
+satisfaction_group,NA,network,pre_covid,Neutral (5 and 6),10,"Cancellations, refunds and customer service",0.0419,570
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),1,Food and drinks on board,0.1271,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),2,Smooth flight and friendly crew,0.3236,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),3,Long-haul comfort and entertainment,0.2584,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),4,Seat allocation and pricing,0.0587,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),5,Passenger assistance and care,0.0707,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),6,"Ground staff, desk and documents",0.0294,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),7,"Delays, connections and waiting",0.062,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),8,Lost or damaged baggage,0.0173,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),9,Baggage and boarding fees,0.0282,2251
+satisfaction_group,NA,network,pre_covid,Satisfied (7 to 10),10,"Cancellations, refunds and customer service",0.0247,2251

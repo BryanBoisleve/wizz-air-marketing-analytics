@@ -1,76 +1,76 @@
 # Wizz Air, Rebuilding the Brand After Covid
 
-Projet de groupe du cours Marketing Analytics (contenu généré par les utilisateurs, positionnement, topic modelling, dashboard de marché). Cas pédagogique : Wizz Air n'est pas impliquée. Les avis proviennent d'un site réplique (`appliedmarketinganalytics.com/UGC`, avis collectés jusqu'en mars 2023). Le brief est résumé dans `docs/BRIEF.md`.
+Group project for the Marketing Analytics course (user-generated content, positioning, topic modelling, market dashboard). Educational case: Wizz Air is not involved. The reviews come from a replica site (`appliedmarketinganalytics.com/UGC`, reviews collected up to March 2023). The brief is summarised in `docs/BRIEF.md`.
 
-L'objectif est de répondre à trois attentes du CEO et du CMO : (1) une carte du marché qui situe Wizz Air face aux low-cost et aux compagnies réseau, (2) les moteurs de satisfaction du marché (ce qui fait bouger la note globale), (3) un dashboard utilisable sans code et rafraîchissable avec de nouveaux avis. Périmètre : 13 compagnies, cabine Economy, focus post-Covid (vols de juillet 2021 et après), pré-Covid en référence. Eurowings est absente du site réplique et remplacée par Volotea (docs/ASSUMPTIONS.md).
+The goal is to answer three expectations of the CEO and the CMO: (1) a market map that places Wizz Air against low-cost and network carriers, (2) the market's satisfaction drivers (what moves the overall rating), (3) a dashboard that can be used without code and refreshed with new reviews. Scope: 13 airlines, Economy cabin, post-Covid focus (flights from July 2021 onwards), pre-Covid as a reference. Eurowings is not on the replica site and is replaced by Volotea (docs/ASSUMPTIONS.md).
 
-## Structure des dossiers
+## Folder structure
 
 ```
-config/        airlines.csv : les 13 compagnies, leur identifiant de crawl et leur groupe
+config/        airlines.csv: the 13 airlines, their crawl identifier and their group
 R/             01_crawl.R, 02_clean.R, 03_positioning.R, 04_topics.R, 07_recommendation_inputs.R
-python/        05_ai_layer.py (couche IA), 06_build_deck.py (deck), deck_lib.py, check_deck_layout.py
-data/raw/      CSV bruts du crawl, un par compagnie (non versionnés, voir .gitignore)
-data/clean/    reviews.csv (avis nettoyés) et CODEBOOK.md
-outputs/       un dossier par étape : clean, positioning, topics, ai, recommendation, dashboard, deck
-app/           dashboard Shiny (app.R, README.md)
-notebook/      Wizz_Air_Analyse.Rmd et sa version rendue Wizz_Air_Analyse.html
-tests/         fausses données pour tester le dashboard
+python/        05_ai_layer.py (AI layer), 06_build_deck.py (deck), deck_lib.py, check_deck_layout.py
+data/raw/      raw crawl CSVs, one per airline (not versioned, see .gitignore)
+data/clean/    reviews.csv (cleaned reviews) and CODEBOOK.md
+outputs/       one folder per step: clean, positioning, topics, ai, recommendation, dashboard, deck
+app/           Shiny dashboard (app.R, README.md)
+notebook/      Wizz_Air_Analyse.Rmd and its rendered version Wizz_Air_Analyse.html
+tests/         fake data to test the dashboard
 docs/          BRIEF, DATA_CONTRACT, OUTPUT_CONTRACT, ASSUMPTIONS, AGENTS
 ```
 
-Contrats d'échange : `docs/DATA_CONTRACT.md` (colonnes du CSV propre) et `docs/OUTPUT_CONTRACT.md` (fichiers que le dashboard et le deck lisent dans `outputs/`). Toute décision ambiguë est datée dans `docs/ASSUMPTIONS.md`.
+Exchange contracts: `docs/DATA_CONTRACT.md` (columns of the clean CSV) and `docs/OUTPUT_CONTRACT.md` (files that the dashboard and the deck read in `outputs/`). Every ambiguous decision is dated in `docs/ASSUMPTIONS.md`.
 
-## Prérequis
+## Requirements
 
-- **R 4.6** (Homebrew : `brew install r`). Packages : tidyverse (dplyr, readr, stringr, tidyr, purrr, ggplot2, lubridate), rvest, jsonlite, knitr, rmarkdown, DT, plotly, shiny, bslib, quanteda, SnowballC, stm, topicmodels, randomForest, relaimpo, et les packages utilisés par `R/03_positioning.R` (voir son en-tête). Les versions utilisées pour les topics sont dans `outputs/topics/sessionInfo.txt`, celles du notebook en fin de `notebook/Wizz_Air_Analyse.html`.
-- **Pandoc** pour rendre le notebook : celui de RStudio convient. Avant de lancer R en ligne de commande, indiquer son dossier, par exemple `export RSTUDIO_PANDOC=/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64`.
-- **Environnement Python** pour la couche IA et le deck : `python3 -m venv .venv`, puis `.venv/bin/pip install transformers torch scikit-learn vaderSentiment pandas numpy matplotlib python-pptx`. Le modèle `cardiffnlp/twitter-roberta-base-sentiment-latest` est téléchargé de Hugging Face au premier lancement (accès réseau nécessaire une fois). Versions utilisées : Python 3.13, transformers 5.27, torch 2.15, scikit-learn 1.10, vaderSentiment 3.3.2, pandas 3.1.
-- Toutes les commandes se lancent **depuis la racine du projet** (chemins relatifs, `set.seed(42)` partout).
+- **R 4.6** (Homebrew: `brew install r`). Packages: tidyverse (dplyr, readr, stringr, tidyr, purrr, ggplot2, lubridate), rvest, jsonlite, knitr, rmarkdown, DT, plotly, shiny, bslib, quanteda, SnowballC, stm, topicmodels, randomForest, relaimpo, and the packages used by `R/03_positioning.R` (see its header). The versions used for the topics are in `outputs/topics/sessionInfo.txt`, those of the notebook at the end of `notebook/Wizz_Air_Analyse.html`.
+- **Pandoc** to render the notebook: the one bundled with RStudio works. Before running R on the command line, set its folder, for example `export RSTUDIO_PANDOC=/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64`.
+- **Python environment** for the AI layer and the deck: `python3 -m venv .venv`, then `.venv/bin/pip install transformers torch scikit-learn vaderSentiment pandas numpy matplotlib python-pptx`. The model `cardiffnlp/twitter-roberta-base-sentiment-latest` is downloaded from Hugging Face on first run (network access needed once). Versions used: Python 3.13, transformers 5.27, torch 2.15, scikit-learn 1.10, vaderSentiment 3.3.2, pandas 3.1.
+- All commands are run **from the project root** (relative paths, `set.seed(42)` everywhere).
 
-## Rejouer de bout en bout
+## Replaying end to end
 
-Les résultats sont déjà dans `data/clean/` et `outputs/` : il n'est pas nécessaire de tout rejouer pour lire les livrables. Ordre complet :
+The results are already in `data/clean/` and `outputs/`: there is no need to replay everything to read the deliverables. Full order:
 
-| Étape | Commande | Durée indicative | Sortie |
+| Step | Command | Approximate duration | Output |
 |---|---|---|---|
-| 1. Crawl | `Rscript R/01_crawl.R` | environ 15 minutes (pause de 2,5 s entre requêtes) | `data/raw/*.csv` |
-| 2. Nettoyage | `Rscript R/02_clean.R` | quelques secondes | `data/clean/reviews.csv`, `outputs/clean/` |
-| 3. Positionnement | `Rscript R/03_positioning.R` | quelques minutes au plus (non chronométré) | `outputs/positioning/` |
-| 4. Topics (STM) | `Rscript R/04_topics.R` | environ 16 minutes (dont 13 pour searchK) | `outputs/topics/` |
-| 5. Couche IA | `.venv/bin/python python/05_ai_layer.py` | environ 5 minutes (cache dans `outputs/ai/cache/`) | `outputs/ai/` |
-| 6. Chiffres d'appui de la recommandation | `Rscript R/07_recommendation_inputs.R` | quelques secondes | `outputs/recommendation/` |
-| 7. Deck | `.venv/bin/python python/06_build_deck.py` | quelques secondes | `outputs/deck/Wizz_Air_Marketing_Analytics.pptx` |
-| 8. Dashboard | `Rscript -e 'shiny::runApp("app")'` | | application locale |
-| 9. Notebook | voir ci-dessous | environ 15 secondes | `notebook/Wizz_Air_Analyse.html` |
+| 1. Crawl | `Rscript R/01_crawl.R` | about 15 minutes (2.5 s pause between requests) | `data/raw/*.csv` |
+| 2. Cleaning | `Rscript R/02_clean.R` | a few seconds | `data/clean/reviews.csv`, `outputs/clean/` |
+| 3. Positioning | `Rscript R/03_positioning.R` | a few minutes at most (not timed) | `outputs/positioning/` |
+| 4. Topics (STM) | `Rscript R/04_topics.R` | about 16 minutes (13 of them for searchK) | `outputs/topics/` |
+| 5. AI layer | `.venv/bin/python python/05_ai_layer.py` | about 5 minutes (cache in `outputs/ai/cache/`) | `outputs/ai/` |
+| 6. Recommendation inputs | `Rscript R/07_recommendation_inputs.R` | a few seconds | `outputs/recommendation/` |
+| 7. Deck | `.venv/bin/python python/06_build_deck.py` | a few seconds | `outputs/deck/Wizz_Air_Marketing_Analytics.pptx` |
+| 8. Dashboard | `Rscript -e 'shiny::runApp("app")'` | | local application |
+| 9. Notebook | see below | about 15 seconds | `notebook/Wizz_Air_Analyse.html` |
 
-Remarques : l'étape 1 ne re-crawle jamais une compagnie dont le CSV existe déjà dans `data/raw/` (supprimer le fichier pour forcer). L'étape 4 accepte `TOPICS_USE_CACHE=1` pour réutiliser le résultat de `searchK`. L'étape 5 reprend où elle s'est arrêtée grâce au cache. Les étapes 3 et 4 doivent être rejouées après toute modification de `data/clean/reviews.csv`, avant de recharger le dashboard.
+Notes: step 1 never re-crawls an airline whose CSV already exists in `data/raw/` (delete the file to force it). Step 4 accepts `TOPICS_USE_CACHE=1` to reuse the `searchK` result. Step 5 resumes where it stopped thanks to the cache. Steps 3 and 4 must be replayed after any change to `data/clean/reviews.csv`, before reloading the dashboard.
 
-**Rendre le notebook** (sans réseau, il lit les résultats déjà calculés et n'exécute pas le crawler ni les modèles) :
+**Rendering the notebook** (no network needed, it reads the results already computed and does not run the crawler or the models):
 
 ```sh
 export RSTUDIO_PANDOC=/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64
 Rscript -e 'rmarkdown::render("notebook/Wizz_Air_Analyse.Rmd")'
 ```
 
-Le notebook fonctionne aussi lancé depuis `notebook/`.
+The notebook also works when run from `notebook/`.
 
-## Livrables et où les trouver
+## Deliverables and where to find them
 
-| Livrable du brief | Fichier |
+| Deliverable of the brief | File |
 |---|---|
-| Notebook reproductible (code du crawler, nettoyage, analyses, packages et versions) | `notebook/Wizz_Air_Analyse.Rmd` et `notebook/Wizz_Air_Analyse.html` |
-| CSV crawlé et codebook | `data/clean/reviews.csv`, `data/clean/CODEBOOK.md` (bruts : `data/raw/`) |
-| Dashboard exécutable avec instructions | `app/app.R`, mode d'emploi dans `app/README.md` |
-| Présentation | `outputs/deck/Wizz_Air_Marketing_Analytics.pptx` |
-| Lectures factuelles des résultats | `outputs/positioning/READING.md`, `outputs/ai/READING.md`, méthodes dans `outputs/topics/METHOD.md` et `outputs/ai/METHOD.md` |
-| Aperçus du dashboard | `outputs/dashboard/*.jpg` |
+| Reproducible notebook (crawler code, cleaning, analyses, packages and versions) | `notebook/Wizz_Air_Analyse.Rmd` and `notebook/Wizz_Air_Analyse.html` |
+| Crawled CSV and codebook | `data/clean/reviews.csv`, `data/clean/CODEBOOK.md` (raw: `data/raw/`) |
+| Runnable dashboard with instructions | `app/app.R`, user guide in `app/README.md` |
+| Presentation | `outputs/deck/Wizz_Air_Marketing_Analytics.pptx` |
+| Factual readings of the results | `outputs/positioning/READING.md`, `outputs/ai/READING.md`, methods in `outputs/topics/METHOD.md` and `outputs/ai/METHOD.md` |
+| Dashboard previews | `outputs/dashboard/*.jpg` |
 
-## Ce qui reste à faire par l'équipe
+## What the team still has to do
 
-- Compléter le deck : **noms et sections de chaque membre** de l'équipe.
-- Enregistrer la **vidéo de 3 minutes maximum** (reportée par l'équipe).
-- Remplir les **évaluations des pairs**.
-- **Déployer le dashboard** (shinyapps.io, Posit Connect Cloud ou autre) si l'on veut un lien au lieu d'une exécution locale.
-- **Déposer le rendu sur Moodle avant le 22 décembre 2026 à 13h** (notebook et HTML, dashboard ou lien, CSV et codebook, deck).
-- Relire les limites (section « Limites » du notebook) avant la soutenance : les résultats sont des associations observées dans des avis auto-sélectionnés, pas des causes.
+- Complete the deck: **names and sections of each team member**.
+- Record the **video of 3 minutes maximum** (postponed by the team).
+- Fill in the **peer evaluations**.
+- **Deploy the dashboard** (shinyapps.io, Posit Connect Cloud or other) if a link is wanted instead of a local run.
+- **Submit on Moodle before 22 December 2026 at 1 pm** (notebook and HTML, dashboard or link, CSV and codebook, deck).
+- Re-read the limits (section "Limits" of the notebook) before the defence: the results are associations observed in self-selected reviews, not causes.

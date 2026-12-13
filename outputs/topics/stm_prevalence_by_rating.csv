@@ -1,11 +1,11 @@
 topic,label,share_rating_1,share_rating_10,rating_coef_p
-1,Repas et boissons à bord,0.05055,0.06364,2.611e-34
-2,Vol fluide et équipage aimable,0.01366,0.3971,0
-3,Confort et divertissement long-courrier,0.03517,0.1121,2.2419999999999996e-85
-4,Attribution des sièges et prix,0.09418,0.06278,4.507e-17
-5,Assistance et attention aux passagers,0.04431,0.1997,8.349999999999996e-198
-6,"Personnel au sol, comptoir et documents",0.1444,0.02249,8.555999999999997e-129
-7,"Retards, correspondances et attente",0.1841,0.0404,5.9569999999999986e-136
-8,Bagages perdus ou endommagés,0.08253,0.01686,1.565e-58
-9,Frais de bagages et d'embarquement,0.1085,0.04381,1.219e-43
-10,"Annulations, remboursements et service client",0.2425,0.04113,2.017999999999999e-195
+1,Food and drinks on board,0.05055,0.06364,2.611e-34
+2,Smooth flight and friendly crew,0.01366,0.3971,0
+3,Long-haul comfort and entertainment,0.03517,0.1121,2.2419999999999996e-85
+4,Seat allocation and pricing,0.09418,0.06278,4.507e-17
+5,Passenger assistance and care,0.04431,0.1997,8.349999999999996e-198
+6,"Ground staff, desk and documents",0.1444,0.02249,8.555999999999997e-129
+7,"Delays, connections and waiting",0.1841,0.0404,5.9569999999999986e-136
+8,Lost or damaged baggage,0.08253,0.01686,1.565e-58
+9,Baggage and boarding fees,0.1085,0.04381,1.219e-43
+10,"Cancellations, refunds and customer service",0.2425,0.04113,2.017999999999999e-195

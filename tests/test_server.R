@@ -1,4 +1,4 @@
-# Test des sorties du serveur sans navigateur. Usage (racine du projet) : WIZZ_DATA_ROOT=tests/fake Rscript tests/test_server.R
+# Test of the server outputs without a browser. Usage (project root) : WIZZ_DATA_ROOT=tests/fake Rscript tests/test_server.R
 suppressMessages({ library(shiny) })
 setwd("app"); app <- source("app.R")$value
 outs <- c("kpi_mean","kpi_mean_sub","kpi_unsat","kpi_gap","kpi_gap_sub","t1_vol","t1_share","t1_dist","t1_time","t1_table",
@@ -7,9 +7,9 @@ outs <- c("kpi_mean","kpi_mean_sub","kpi_unsat","kpi_gap","kpi_gap_sub","t1_vol"
 testServer(app, {
   for (per in c("post_covid", "all", "pre_covid")) {
     session$setInputs(period = per, t1_groups = c("focal","low_cost","network"), t1_airlines = NULL, t2_airlines = NULL, t2_method = "pca_relative",
-      t3_airlines = NULL, t3_topic = "1", t3_ex_airline = "Toutes", t4_comp = "Ryanair", sim_1 = -10, sim_3 = -5, sim_2 = 5)
+      t3_airlines = NULL, t3_topic = "1", t3_ex_airline = "All", t4_comp = "Ryanair", sim_1 = -10, sim_3 = -5, sim_2 = 5)
     for (o in outs) {
-      r <- tryCatch({ x <- output[[o]]; "ok" }, error = function(e) if (inherits(e, "shiny.silent.error")) paste("MESSAGE_UTILISATEUR:", conditionMessage(e)) else paste("ERREUR:", conditionMessage(e)))
+      r <- tryCatch({ x <- output[[o]]; "ok" }, error = function(e) if (inherits(e, "shiny.silent.error")) paste("USER_MESSAGE:", conditionMessage(e)) else paste("ERROR:", conditionMessage(e)))
       cat(sprintf("%-10s %-14s %s\n", per, o, substr(r, 1, 150)))
     }
   }

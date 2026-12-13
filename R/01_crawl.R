@@ -1,7 +1,7 @@
-# 01_crawl.R : crawl du site d'avis réplique (cours Marketing Analytics, ESSEC x CentraleSupélec)
-# Usage : Rscript R/01_crawl.R [max_pages_par_compagnie]   (sans argument : tout crawler)
-# - Un CSV brut par compagnie dans data/raw/ ; une compagnie déjà crawlée n'est PAS recrawlée.
-# - Pause entre requêtes. Les noms d'auteurs ne sont pas conservés (pseudonymes, inutiles).
+# 01_crawl.R : crawl of the replica review site (Marketing Analytics course, ESSEC x CentraleSupélec)
+# Usage: Rscript R/01_crawl.R [max_pages_per_airline]   (no argument: crawl everything)
+# - One raw CSV per airline in data/raw/; an airline already crawled is NOT crawled again.
+# - Pause between requests. Author names are not kept (pseudonyms, not useful).
 suppressPackageStartupMessages({library(rvest); library(dplyr); library(purrr); library(stringr); library(readr); library(tibble)})
 
 BASE <- "http://www.appliedmarketinganalytics.com"
@@ -17,7 +17,7 @@ get_page <- function(url, tries = 8) {
     if (!is.null(out)) return(out)
     Sys.sleep(PAUSE * i * 3)
   }
-  stop("Echec de lecture : ", url)
+  stop("Failed to read: ", url)
 }
 
 n_pages <- function(doc) {
@@ -67,10 +67,10 @@ parse_review <- function(a, airline) {
 
 crawl_airline <- function(name, slug) {
   out <- file.path("data/raw", paste0(slug, ".csv"))
-  if (file.exists(out)) { message("Deja crawle, on saute : ", name); return(invisible(NULL)) }
+  if (file.exists(out)) { message("Already crawled, skipping: ", name); return(invisible(NULL)) }
   first <- get_page(sprintf("%s/UGC/airline-reviews/%s/", BASE, slug))
   total <- n_pages(first); total <- min(total, max_pages)
-  message(sprintf("%s : %d page(s)", name, total))
+  message(sprintf("%s: %d page(s)", name, total))
   pages <- list(first)
   if (total > 1) for (p in 2:total) {
     Sys.sleep(PAUSE)
@@ -85,9 +85,9 @@ crawl_airline <- function(name, slug) {
   subs <- rename_with(subs, ~ paste0("sub_", .x))
   df <- bind_cols(select(df, -sub), subs) %>% distinct(review_site_id, .keep_all = TRUE)
   write_csv(df, out)
-  message(sprintf("  -> %d avis ecrits dans %s", nrow(df), out))
+  message(sprintf("  -> %d reviews written to %s", nrow(df), out))
   Sys.sleep(PAUSE)
 }
 
 walk2(airlines$airline, airlines$slug, crawl_airline)
-message("Crawl termine.")
+message("Crawl finished.")

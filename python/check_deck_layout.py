@@ -1,6 +1,6 @@
-"""Contrôle de débordement du texte du deck (estimation avec les métriques d'une police réelle).
-Usage : .venv/bin/python python/check_deck_layout.py [chemin.pptx]
-Signale toute zone de texte dont la hauteur estimée dépasse sa boîte, et toute zone qui sort de la diapositive.
+"""Text overflow check for the deck (estimate using real font metrics).
+Usage: .venv/bin/python python/check_deck_layout.py [path.pptx]
+Reports any text box whose estimated height exceeds its box, and any shape that leaves the slide.
 """
 import sys
 from pptx import Presentation
@@ -14,7 +14,7 @@ def font(size, bold=False):
             return ImageFont.truetype(f, int(size * 10))
         except Exception:
             continue
-    raise SystemExit("Aucune police trouvée")
+    raise SystemExit("No font found")
 
 def text_width_pt(text, size, bold):
     return font(size, bold).getlength(text) / 10.0
@@ -39,7 +39,7 @@ problems = 0
 for i, slide in enumerate(prs.slides, start=1):
     for sh in slide.shapes:
         if sh.left is not None and (sh.left + sh.width > SW + 10 or sh.top + sh.height > SH + 10):
-            print(f"slide {i}: forme hors diapositive ({sh.shape_type})"); problems += 1
+            print(f"slide {i}: shape outside the slide ({sh.shape_type})"); problems += 1
         if not sh.has_text_frame or not sh.text_frame.text.strip():
             continue
         width_pt = Emu(sh.width).pt - 6
@@ -56,6 +56,6 @@ for i, slide in enumerate(prs.slides, start=1):
             need_pt += n * size * 1.2 * ls + sa
         have_pt = Emu(sh.height).pt
         if need_pt > have_pt * 1.02:
-            print(f"slide {i}: débordement estimé {need_pt:.0f} pt pour {have_pt:.0f} pt : « {sh.text_frame.text[:70]}... »")
+            print(f"slide {i}: estimated overflow {need_pt:.0f} pt for {have_pt:.0f} pt: '{sh.text_frame.text[:70]}...'")
             problems += 1
-print("Problèmes :", problems)
+print("Problems:", problems)

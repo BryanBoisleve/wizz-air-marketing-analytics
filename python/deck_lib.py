@@ -1,6 +1,6 @@
-"""Bibliothèque de mise en page pour le deck (python-pptx), format 16:9.
-Charte : fond blanc, accent magenta (Wizz Air focal), bleu (low-cost), gris (réseau), texte anthracite.
-Règles : un message par slide, titre = conclusion, sources en pied de page, pas d'emoji.
+"""Layout library for the deck (python-pptx), 16:9 format.
+Style: white background, magenta accent (Wizz Air focal), blue (low-cost), grey (network), charcoal text.
+Rules: one message per slide, title = conclusion, sources in the footer, no emoji.
 """
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
@@ -15,7 +15,7 @@ MUTED = RGBColor(0x5B, 0x63, 0x70)
 LIGHT = RGBColor(0xF3, 0xF4, 0xF7)
 ACCENT = RGBColor(0xC6, 0x00, 0x7E)   # Wizz Air (focal)
 BLUE = RGBColor(0x2A, 0x6F, 0x97)     # low-cost
-GREY = RGBColor(0x8A, 0x8F, 0x98)     # réseau
+GREY = RGBColor(0x8A, 0x8F, 0x98)     # network
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 FONT = "Calibri"
 MARGIN = Inches(0.6)
@@ -54,7 +54,7 @@ def _text(slide, x, y, w, h, text, size=18, bold=False, color=INK, align=PP_ALIG
 
 def _footer(slide, n, source=None):
     if source:
-        _text(slide, MARGIN, Inches(7.0), Inches(10.8), Inches(0.35), "Source : " + source, 10, color=MUTED)
+        _text(slide, MARGIN, Inches(7.0), Inches(10.8), Inches(0.35), "Source: " + source, 10, color=MUTED)
     _text(slide, Inches(12.0), Inches(7.0), Inches(0.8), Inches(0.35), str(n), 10, color=MUTED, align=PP_ALIGN.RIGHT)
     bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(0.18), H)
     bar.fill.solid(); bar.fill.fore_color.rgb = ACCENT; bar.line.fill.background()
@@ -112,7 +112,7 @@ def _fit_image(slide, path, x, y, max_w, max_h):
 
 
 def image_slide(prs, n, title, image, takeaway=None, kicker=None, source=None, notes=None):
-    """Figure à gauche (ou pleine largeur sans takeaway), message clé à droite."""
+    """Figure on the left (full width without takeaway), key message on the right."""
     s = _blank(prs)
     _title(s, title, kicker)
     if takeaway:
@@ -157,7 +157,7 @@ def table_slide(prs, n, title, header, rows, kicker=None, source=None, col_width
 
 
 def stat_slide(prs, n, title, stats, kicker=None, source=None, notes=None):
-    """stats = [(valeur, libellé)] jusqu'à 4 grands chiffres."""
+    """stats = [(value, label)], up to 4 big numbers."""
     s = _blank(prs)
     _title(s, title, kicker)
     k = len(stats); w = 12.1 / k

@@ -1,54 +1,54 @@
 airline,group,cabin,period,n_reviews
-Wizz Air,focal,Autre,post_covid,5
-Wizz Air,focal,Autre,pre_covid,4
 Wizz Air,focal,Economy,post_covid,244
 Wizz Air,focal,Economy,pre_covid,934
+Wizz Air,focal,Other,post_covid,5
+Wizz Air,focal,Other,pre_covid,4
 Jet2,low_cost,Economy,post_covid,22
 Jet2,low_cost,Economy,pre_covid,487
 Jet2,low_cost,NA,pre_covid,1
-Norwegian,low_cost,Autre,pre_covid,121
 Norwegian,low_cost,Economy,post_covid,23
 Norwegian,low_cost,Economy,pre_covid,1086
-Ryanair,low_cost,Autre,post_covid,1
-Ryanair,low_cost,Autre,pre_covid,16
+Norwegian,low_cost,Other,pre_covid,121
 Ryanair,low_cost,Economy,post_covid,193
 Ryanair,low_cost,Economy,pre_covid,1791
-Volotea,low_cost,Autre,post_covid,3
-Volotea,low_cost,Autre,pre_covid,2
+Ryanair,low_cost,Other,post_covid,1
+Ryanair,low_cost,Other,pre_covid,16
 Volotea,low_cost,Economy,post_covid,97
 Volotea,low_cost,Economy,pre_covid,152
-Vueling,low_cost,Autre,post_covid,1
-Vueling,low_cost,Autre,pre_covid,20
+Volotea,low_cost,Other,post_covid,3
+Volotea,low_cost,Other,pre_covid,2
 Vueling,low_cost,Economy,post_covid,61
 Vueling,low_cost,Economy,pre_covid,1007
-easyJet,low_cost,Autre,post_covid,1
-easyJet,low_cost,Autre,pre_covid,10
+Vueling,low_cost,Other,post_covid,1
+Vueling,low_cost,Other,pre_covid,20
 easyJet,low_cost,Economy,post_covid,137
 easyJet,low_cost,Economy,pre_covid,1193
-Air France,network,Autre,post_covid,45
-Air France,network,Autre,pre_covid,370
+easyJet,low_cost,Other,post_covid,1
+easyJet,low_cost,Other,pre_covid,10
 Air France,network,Economy,post_covid,114
 Air France,network,Economy,pre_covid,700
+Air France,network,Other,post_covid,45
+Air France,network,Other,pre_covid,370
 Air France,network,NA,pre_covid,2
-Austrian Airlines,network,Autre,post_covid,24
-Austrian Airlines,network,Autre,pre_covid,163
 Austrian Airlines,network,Economy,post_covid,88
 Austrian Airlines,network,Economy,pre_covid,397
-British Airways,network,Autre,post_covid,162
-British Airways,network,Autre,pre_covid,1526
+Austrian Airlines,network,Other,post_covid,24
+Austrian Airlines,network,Other,pre_covid,163
 British Airways,network,Economy,post_covid,165
 British Airways,network,Economy,pre_covid,1626
+British Airways,network,Other,post_covid,162
+British Airways,network,Other,pre_covid,1526
 British Airways,network,NA,pre_covid,2
-LOT Polish Airlines,network,Autre,post_covid,14
-LOT Polish Airlines,network,Autre,pre_covid,94
 LOT Polish Airlines,network,Economy,post_covid,93
 LOT Polish Airlines,network,Economy,pre_covid,428
-Lufthansa,network,Autre,post_covid,117
-Lufthansa,network,Autre,pre_covid,574
+LOT Polish Airlines,network,Other,post_covid,14
+LOT Polish Airlines,network,Other,pre_covid,94
 Lufthansa,network,Economy,post_covid,323
 Lufthansa,network,Economy,pre_covid,1162
+Lufthansa,network,Other,post_covid,117
+Lufthansa,network,Other,pre_covid,574
 Lufthansa,network,NA,pre_covid,1
-Turkish Airlines,network,Autre,post_covid,71
-Turkish Airlines,network,Autre,pre_covid,486
 Turkish Airlines,network,Economy,post_covid,289
 Turkish Airlines,network,Economy,pre_covid,1411
+Turkish Airlines,network,Other,post_covid,71
+Turkish Airlines,network,Other,pre_covid,486
