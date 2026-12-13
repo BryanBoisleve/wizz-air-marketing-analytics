@@ -22,7 +22,7 @@ SAT_MIN <- 7   # satisfait : note >= 7
 INSAT_MAX <- 4 # insatisfait : note <= 4
 
 GROUP_LAB <- c(focal = "Wizz Air", low_cost = "Low-cost", network = "Compagnies réseau")
-GROUP_COL <- c(focal = "#C6007E", low_cost = "#1B9AAA", network = "#6C757D")
+GROUP_COL <- c(focal = "#C6007E", low_cost = "#2A6F97", network = "#8A8F98")   # même palette que le deck
 CAT_COL <- c(Insatisfait = "#C0392B", Neutre = "#C9CED6", Satisfait = "#1B7F79")
 PERIOD_LAB <- c(all = "Toutes périodes", post_covid = "Post-Covid (mi-2021 et après)", pre_covid = "Pré-Covid (référence)")
 SUB_LAB <- c(seat_comfort = "Confort du siège", cabin_staff_service = "Personnel de cabine",
@@ -31,7 +31,9 @@ SUB_LAB <- c(seat_comfort = "Confort du siège", cabin_staff_service = "Personne
              food_and_beverages = "Repas et boissons",
              inflight_entertainment = "Divertissement à bord", wifi_connectivity = "Wi-Fi et connectivité",
              wifi_and_connectivity = "Wi-Fi et connectivité")
-GROUP_COL_LAB <- setNames(c("#C6007E", "#1B9AAA", "#6C757D"), c("Wizz Air", "Low-cost", "Compagnies réseau"))
+GROUP_COL_LAB <- setNames(c("#C6007E", "#2A6F97", "#8A8F98"), c("Wizz Air", "Low-cost", "Compagnies réseau"))
+# Étiquette d'une compagnie dans un axe plotly : Wizz Air en gras et en magenta
+bold_wizz <- function(x) ifelse(x == "Wizz Air", "<b>Wizz Air</b>", x)
 
 sub_label <- function(x) {
   k <- sub("^sub_", "", x)
@@ -85,7 +87,7 @@ pct <- function(x) ifelse(is.na(x), "n/d", paste0(formatC(100 * x, format = "f",
 style_plot <- function(p) {
   p %>% layout(font = list(family = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif", size = 12, color = "#33383f"),
                paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
-               legend = list(orientation = "h", y = -0.2), margin = list(t = 30)) %>%
+               legend = list(orientation = "h", y = -0.32, x = 0, xanchor = "left"), margin = list(t = 30, b = 70)) %>%
     config(displaylogo = FALSE, modeBarButtonsToRemove = c("lasso2d", "select2d"))
 }
 
@@ -102,26 +104,40 @@ topic_shares <- function(doc, labels, by = "airline") {
 card_note <- function(...) div(class = "small text-muted", ...)
 
 # ---- Interface ---------------------------------------------------------------------------
-theme <- bs_theme(version = 5, bg = "#FFFFFF", fg = "#212529", primary = "#C6007E", secondary = "#6C757D",
+theme <- bs_theme(version = 5, bg = "#FFFFFF", fg = "#1F242D", primary = "#C6007E", secondary = "#5B6370",
                   base_font = font_collection("system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"),
-                  "navbar-bg" = "#FFFFFF") %>%
+                  "navbar-bg" = "#FFFFFF", "border-radius" = ".6rem", "card-border-color" = "#E7E9EE") %>%
   bs_add_rules("
-    .kpi .value-box-title { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
-    .kpi .value-box-value { font-size: 2rem; font-weight: 700; }
-    .header-bar { background: #F7F7F9; border-bottom: 1px solid #E5E7EB; padding: 12px 16px 4px 16px; }
-    .card-header { font-weight: 600; background: #FFFFFF; }
-    .callout { border-left: 4px solid #C6007E; background: #FDF2F8; padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; }
+    body { background: #F4F5F8; }
+    .navbar { border-bottom: 1px solid #E7E9EE; box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+    .navbar-brand { font-weight: 700; letter-spacing: -.01em; }
+    .navbar-brand::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #C6007E; margin-right: 8px; }
+    .navbar .nav-link { font-weight: 500; color: #5B6370; padding-bottom: .6rem; }
+    .navbar .nav-link.active { color: #C6007E; box-shadow: inset 0 -3px 0 #C6007E; }
+    .header-bar { background: #FFFFFF; border-bottom: 1px solid #E7E9EE; padding: 10px 16px; }
+    .header-bar .form-group, .header-bar .shiny-input-container { margin-bottom: 0; }
+    .header-bar label.control-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: #5B6370; margin-bottom: 2px; }
+    .kpi-row .bslib-value-box { border-radius: .7rem; }
+    .kpi-row .value-box-title { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; opacity: .9; }
+    .kpi-row .value-box-value { font-size: 1.7rem; font-weight: 700; line-height: 1.15; }
+    .kpi-row .value-box-showcase, .kpi-row p { margin-bottom: 0; }
+    .kpi-row .bslib-value-box .value-box-area { padding: .55rem .9rem; }
+    .kpi-row .bslib-value-box.bg-secondary { background: #FFFFFF !important; color: #1F242D !important; border: 1px solid #E7E9EE; border-left: 4px solid #8A8F98; }
+    .card { border-radius: .8rem; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+    .card-header { font-weight: 600; background: #FFFFFF; border-bottom: 1px solid #EEF0F4; font-size: .95rem; }
+    .bslib-sidebar-layout > .sidebar { background: #FBFBFD; }
+    .callout { border-left: 4px solid #C6007E; background: #FDF2F8; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+    .dataTables_wrapper { font-size: .85rem; }
+    table.dataTable thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: #5B6370; }
   ")
 
 header_ui <- div(class = "header-bar",
-  layout_columns(col_widths = c(3, 3, 3, 3), fill = FALSE,
-    selectInput("period", "Période analysée", choices = setNames(names(PERIOD_LAB), PERIOD_LAB), selected = "post_covid"),
-    div(style = "padding-top: 30px;", actionButton("reload", "Recharger les données", class = "btn-outline-primary btn-sm")),
-    div(), div()),
-  layout_columns(col_widths = c(4, 4, 4), fill = FALSE, class = "kpi",
-    value_box("Note moyenne Wizz Air (sur 10)", textOutput("kpi_mean"), textOutput("kpi_mean_sub"), theme = "primary", height = "135px"),
-    value_box("Part d'insatisfaits Wizz Air (note de 4 ou moins)", textOutput("kpi_unsat"), textOutput("kpi_unsat_sub"), theme = "secondary", height = "135px"),
-    value_box("Écart avec la moyenne des low-cost", textOutput("kpi_gap"), textOutput("kpi_gap_sub"), theme = "secondary", height = "135px")))
+  layout_columns(col_widths = c(3, 3, 3, 3), fill = FALSE, class = "kpi-row",
+    div(selectInput("period", "Période analysée", choices = setNames(names(PERIOD_LAB), PERIOD_LAB), selected = "post_covid", width = "100%"),
+        actionButton("reload", "Recharger les données", class = "btn-outline-primary btn-sm", style = "margin-top: 4px;")),
+    value_box("Note moyenne Wizz Air", textOutput("kpi_mean"), textOutput("kpi_mean_sub"), theme = "primary", height = "122px"),
+    value_box("Part d'insatisfaits", textOutput("kpi_unsat"), textOutput("kpi_unsat_sub"), theme = "secondary", height = "122px"),
+    value_box("Écart avec les low-cost", textOutput("kpi_gap"), textOutput("kpi_gap_sub"), theme = "secondary", height = "122px")))
 
 ui <- page_navbar(
   title = "Wizz Air : veille avis passagers", theme = theme, header = header_ui, lang = "fr", fillable = FALSE,
@@ -155,9 +171,10 @@ ui <- page_navbar(
         card_note("Les modèles ne sont pas recalculés ici : le dashboard lit les fichiers de outputs/topics/.")),
       layout_columns(col_widths = c(7, 5),
         card(card_header("Parts de topics par compagnie"), plotlyOutput("t3_shares", height = "420px")),
-        card(card_header("Importance des moteurs (effet d'un topic sur la note)"), plotlyOutput("t3_drivers", height = "420px"))),
+        card(card_header("Importance des moteurs : effet sur la note pour +10 pt de part"), plotlyOutput("t3_drivers", height = "420px"))),
       layout_columns(col_widths = c(6, 6),
         card(card_header("Matrice importance-performance, Wizz Air"), plotlyOutput("t3_ip", height = "420px"),
+             uiOutput("t3_ip_legend"),
              card_note("Axe horizontal : importance du topic pour la note. Axe vertical : part Wizz Air moins part des concurrents. Une couleur rouge signale un topic associé à une note plus basse : s'il est au-dessus de zéro, Wizz Air en parle davantage que ses concurrents.")),
         card(card_header("Termes principaux par topic"), DTOutput("t3_terms"))),
       card(card_header("Avis d'exemple"), DTOutput("t3_examples")))),
@@ -202,7 +219,7 @@ server <- function(input, output, session) {
   # Données filtrées par la période globale
   rev_p <- reactive({ r <- d()$reviews; need_data(r, MSG_REV); filter_period(r, input$period) })
   wizz_p <- reactive(rev_p() %>% filter(group == "focal"))
-  per_lab <- reactive(PERIOD_LAB[[input$period]])
+  per_lab <- reactive(c(all = "Toutes périodes", post_covid = "Post-Covid", pre_covid = "Pré-Covid")[[input$period]])
 
   # Mise à jour des listes de compagnies
   observe({
@@ -229,9 +246,9 @@ server <- function(input, output, session) {
          mean_lc = mean(lc$overall_rating))
   })
   output$kpi_mean <- renderText({ k <- kpis(); if (is.null(k)) "n/d" else fmt1(k$mean_w) })
-  output$kpi_mean_sub <- renderText({ k <- kpis(); if (is.null(k)) "Données absentes" else paste0(per_lab(), " : ", k$n_w, " avis") })
+  output$kpi_mean_sub <- renderText({ k <- kpis(); if (is.null(k)) "Données absentes" else paste0(per_lab(), " · ", k$n_w, " avis") })
   output$kpi_unsat <- renderText({ k <- kpis(); if (is.null(k)) "n/d" else pct(k$unsat_w) })
-  output$kpi_unsat_sub <- renderText({ k <- kpis(); if (is.null(k)) "Données absentes" else paste0(per_lab(), " : ", k$n_w, " avis") })
+  output$kpi_unsat_sub <- renderText({ k <- kpis(); if (is.null(k)) "Données absentes" else paste0(per_lab(), " · note de 4 ou moins (", k$n_w, " avis)") })
   output$kpi_gap <- renderText({ k <- kpis(); if (is.null(k)) "n/d" else { g <- k$mean_w - k$mean_lc; if (is.na(g)) "n/d" else paste0(ifelse(g > 0, "+", ""), fmt1(g), " pt") } })
   output$kpi_gap_sub <- renderText({ k <- kpis(); if (is.null(k)) "Données absentes" else paste0("Low-cost : ", fmt1(k$mean_lc), " sur 10 (", k$n_lc, " avis)") })
 
@@ -244,7 +261,7 @@ server <- function(input, output, session) {
   })
   output$t1_vol <- renderPlotly({
     x <- t1() %>% count(airline, group) %>% arrange(n) %>% mutate(airline = factor(airline, levels = airline),
-                                                                  groupe = unname(GROUP_LAB[group]))
+                                                                  groupe = factor(unname(GROUP_LAB[group]), levels = names(GROUP_COL_LAB)))
     plot_ly(x, x = ~n, y = ~airline, color = ~groupe, colors = GROUP_COL_LAB, type = "bar", orientation = "h",
             text = ~paste0(airline, " : ", n, " avis"), hoverinfo = "text", textposition = "none") %>%
       layout(xaxis = list(title = "Nombre d'avis"), yaxis = list(title = "")) %>% style_plot()
@@ -260,7 +277,7 @@ server <- function(input, output, session) {
   })
   output$t1_dist <- renderPlotly({
     x <- t1() %>% mutate(note = round(overall_rating)) %>% count(group, note) %>% group_by(group) %>% mutate(p = n / sum(n)) %>% ungroup() %>%
-      mutate(groupe = unname(GROUP_LAB[group]))
+      mutate(groupe = factor(unname(GROUP_LAB[group]), levels = names(GROUP_COL_LAB)))
     plot_ly(x, x = ~note, y = ~p, color = ~groupe, colors = GROUP_COL_LAB, type = "bar",
             text = ~paste0(groupe, ", note ", note, " : ", round(100 * p), " %"), hoverinfo = "text", textposition = "none") %>%
       layout(barmode = "group", xaxis = list(title = "Note globale", dtick = 1), yaxis = list(title = "Part des avis", tickformat = ".0%")) %>% style_plot()
@@ -270,9 +287,9 @@ server <- function(input, output, session) {
     validate(need(nrow(r) > 0, "Aucune date disponible pour ces avis."))
     m <- as.integer(format(r$review_date, "%m"))
     r$trim <- as.Date(sprintf("%s-%02d-01", format(r$review_date, "%Y"), (m - 1) %/% 3 * 3 + 1))
-    x <- r %>% count(trim, group)
-    plot_ly(x, x = ~trim, y = ~n, color = ~group, colors = GROUP_COL, type = "scatter", mode = "lines+markers",
-            text = ~paste0(GROUP_LAB[group], " : ", n, " avis"), hoverinfo = "text", textposition = "none") %>%
+    x <- r %>% count(trim, group) %>% mutate(groupe = factor(unname(GROUP_LAB[group]), levels = names(GROUP_COL_LAB)))
+    plot_ly(x, x = ~trim, y = ~n, color = ~groupe, colors = GROUP_COL_LAB, type = "scatter", mode = "lines+markers",
+            text = ~paste0(groupe, " : ", n, " avis"), hoverinfo = "text", textposition = "none") %>%
       layout(xaxis = list(title = ""), yaxis = list(title = "Avis par trimestre")) %>% style_plot()
   })
   output$t1_table <- renderDT({
@@ -316,11 +333,23 @@ server <- function(input, output, session) {
     else if (!is.null(m)) card_note("Carte lue dans outputs/positioning/pca_scores.csv.")
   })
   output$t2_map <- renderPlotly({
-    m <- map_data()$df
-    plot_ly(m, x = ~x, y = ~y, color = ~group, colors = GROUP_COL, type = "scatter", mode = "markers+text", text = ~airline,
-            textposition = "top center", marker = list(size = 12), hoverinfo = "text",
-            hovertext = ~paste0(airline, " (", GROUP_LAB[group], ")")) %>%
-      layout(xaxis = list(title = "Axe 1", zeroline = TRUE), yaxis = list(title = "Axe 2", zeroline = TRUE)) %>% style_plot()
+    m <- map_data()$df %>% mutate(groupe = factor(unname(GROUP_LAB[group]), levels = names(GROUP_COL_LAB)), is_w = group == "focal") %>% arrange(x)
+    # étiquettes alternées au-dessus et en dessous des points pour limiter les chevauchements
+    # placement glouton : au-dessus par défaut, en dessous puis à droite si un voisin proche occupe déjà la place
+    xr <- diff(range(m$x)); yr <- diff(range(m$y)); if (!is.finite(xr) || xr == 0) xr <- 1; if (!is.finite(yr) || yr == 0) yr <- 1
+    m$pos <- "top center"
+    for (i in seq_len(nrow(m))) {
+      near <- which(seq_len(nrow(m)) < i & abs(m$x - m$x[i]) < .22 * xr & abs(m$y - m$y[i]) < .16 * yr)
+      if (m$is_w[i]) next
+      if (any(m$pos[near] == "top center")) m$pos[i] <- "bottom center"
+      if (any(m$pos[near] == "top center") && any(m$pos[near] == "bottom center")) m$pos[i] <- "middle right"
+    }
+    m$lab <- ifelse(m$is_w, "<b>Wizz Air</b>", m$airline); m$sz <- ifelse(m$is_w, 20, 12)
+    plot_ly(m, x = ~x, y = ~y, color = ~groupe, colors = GROUP_COL_LAB, type = "scatter", mode = "markers+text", text = ~lab,
+            textposition = ~pos, textfont = list(size = 12), marker = list(size = ~sz, line = list(color = "white", width = 1.5)),
+            hoverinfo = "text", hovertext = ~paste0(airline, " (", groupe, ")")) %>%
+      layout(xaxis = list(title = "Axe 1", zeroline = TRUE, zerolinecolor = "#C9CED6", gridcolor = "#EEF0F4"),
+             yaxis = list(title = "Axe 2", zeroline = TRUE, zerolinecolor = "#C9CED6", gridcolor = "#EEF0F4")) %>% style_plot()
   })
   output$t2_heat <- renderPlotly({
     sm <- d()$submeans
@@ -346,9 +375,10 @@ server <- function(input, output, session) {
     plot_ly(x = colnames(z), y = rownames(z), z = z, type = "heatmap", colors = "YlGnBu", zmin = 1, zmax = 5,
             hovertemplate = "%{x}<br>%{y} : %{z:.2f}<extra></extra>", colorbar = list(title = "Note")) %>%
       layout(annotations = lapply(seq_len(nrow(ann)), function(k) list(x = colnames(z)[ann$j[k]], y = rownames(z)[ann$i[k]],
-               text = sprintf("%.1f", z[ann$i[k], ann$j[k]]), showarrow = FALSE, font = list(size = 10,
+               text = sprintf("%.1f", z[ann$i[k], ann$j[k]]), showarrow = FALSE, font = list(size = 11,
                color = ifelse(z[ann$i[k], ann$j[k]] > 3.8, "white", "#222")))),
-             xaxis = list(title = "", tickangle = -40), yaxis = list(title = "", autorange = "reversed")) %>% style_plot()
+             xaxis = list(title = "", tickangle = -40, tickmode = "array", tickvals = colnames(z), ticktext = bold_wizz(colnames(z))),
+             yaxis = list(title = "", autorange = "reversed", automargin = TRUE)) %>% style_plot()
   })
 
   # ---- Onglet 3 : topics et moteurs
@@ -362,12 +392,22 @@ server <- function(input, output, session) {
     doc <- filter_period(dd$doc_topics, input$period)
     if (length(input$t3_airlines)) doc <- doc %>% filter(airline %in% input$t3_airlines)
     validate(need(nrow(doc) > 0, "Aucun avis avec topics pour ces filtres."))
-    s <- topic_shares(doc, dd$labels)
-    z <- s %>% select(airline, label, share) %>% pivot_wider(names_from = label, values_from = share)
-    mat <- as.matrix(z[-1]); rownames(mat) <- z$airline
+    s <- topic_shares(doc, dd$labels) %>% arrange(topic)
+    # compagnies en colonnes (Wizz Air d'abord, puis low-cost, puis réseau), topics en lignes
+    gmap <- doc %>% distinct(airline, group)
+    ord <- gmap$airline[order(match(gmap$group, c("focal", "low_cost", "network")), gmap$airline)]
+    z <- s %>% select(airline, label, share) %>% pivot_wider(names_from = airline, values_from = share)
+    mat <- as.matrix(z[-1]); rownames(mat) <- z$label
+    mat <- mat[, intersect(ord, colnames(mat)), drop = FALSE]
+    ann <- expand.grid(i = seq_len(nrow(mat)), j = seq_len(ncol(mat)))
+    mx <- max(mat, na.rm = TRUE)
     plot_ly(x = colnames(mat), y = rownames(mat), z = mat, type = "heatmap", colors = "Purples",
             hovertemplate = "%{y}<br>%{x} : %{z:.1%}<extra></extra>", colorbar = list(title = "Part", tickformat = ".0%")) %>%
-      layout(xaxis = list(title = "", tickangle = -35), yaxis = list(title = "")) %>% style_plot()
+      layout(annotations = lapply(seq_len(nrow(ann)), function(k) { v <- mat[ann$i[k], ann$j[k]]
+               list(x = colnames(mat)[ann$j[k]], y = rownames(mat)[ann$i[k]], text = sprintf("%.0f", 100 * v), showarrow = FALSE,
+                    font = list(size = 10, color = ifelse(v > .6 * mx, "white", "#33383f"))) }),
+             xaxis = list(title = "", tickangle = -40, tickmode = "array", tickvals = colnames(mat), ticktext = bold_wizz(colnames(mat))),
+             yaxis = list(title = "", autorange = "reversed", automargin = TRUE)) %>% style_plot()
   })
   output$t3_drivers <- renderPlotly({
     dr <- topics_ok()$drivers %>% arrange(coef) %>% mutate(label = factor(label, levels = label))
@@ -375,7 +415,8 @@ server <- function(input, output, session) {
             marker = list(color = ifelse(dr$coef < 0, "#C0392B", "#1B7F79")),
             error_x = list(type = "data", array = ~(1.96 * se), color = "#555"),
             text = ~paste0(label, "<br>effet : ", round(coef, 2), " pt de note pour +10 pt de part<br>p = ", signif(p_value, 2)), hoverinfo = "text", textposition = "none") %>%
-      layout(xaxis = list(title = "Effet sur la note globale (barres : intervalle à 95 %)"), yaxis = list(title = "")) %>% style_plot()
+      layout(xaxis = list(title = "", zerolinecolor = "#8A8F98"),
+             yaxis = list(title = "", automargin = TRUE, tickfont = list(size = 11))) %>% style_plot()
   })
   output$t3_ip <- renderPlotly({
     dd <- topics_ok(); validate(need(!is.null(dd$ip), paste0("Données indisponibles : ", MSG_TOP, ".")))
@@ -383,7 +424,7 @@ server <- function(input, output, session) {
     x$sens <- ifelse(x$coef < 0, "Associé à une note plus basse", "Associé à une note plus haute")
     mx <- median(x$importance, na.rm = TRUE)
     plot_ly(x, x = ~importance, y = ~gap, color = ~sens, colors = c("Associé à une note plus basse" = "#C0392B", "Associé à une note plus haute" = "#1B7F79"),
-            type = "scatter", mode = "markers+text", text = ~label, textposition = "top center",
+            type = "scatter", mode = "markers+text", text = ~paste0("T", topic), textposition = "top center", textfont = list(size = 12),
             marker = list(size = ~pmax(10, 120 * wizz_share), sizemode = "diameter", opacity = .75), hoverinfo = "text",
             hovertext = ~paste0(label, "<br>Part Wizz Air : ", pct(wizz_share), "<br>Part concurrents : ", pct(competitor_share),
                                 "<br>Importance : ", round(importance, 2))) %>%
@@ -391,11 +432,18 @@ server <- function(input, output, session) {
                            list(type = "line", x0 = 0, x1 = 1, xref = "paper", y0 = 0, y1 = 0, line = list(dash = "dot", color = "#999"))),
              xaxis = list(title = "Importance (0 à 1)"), yaxis = list(title = "Part Wizz Air moins part concurrents", tickformat = ".0%")) %>% style_plot()
   })
+  output$t3_ip_legend <- renderUI({
+    l <- d()$labels; if (is.null(l)) return(NULL)
+    l <- l[order(l$topic), ]
+    div(class = "small", style = "display:grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 6px 4px 8px 4px; color:#33383f;",
+        lapply(seq_len(nrow(l)), function(i) div(tags$b(paste0("T", l$topic[i])), " ", l$label[i])))
+  })
   output$t3_terms <- renderDT({
     l <- topics_ok()$labels
     l <- l[intersect(c("topic", "label", "top_terms"), names(l))]
     names(l) <- c(topic = "Topic", label = "Libellé", top_terms = "Termes principaux")[names(l)]
-    datatable(l, rownames = FALSE, options = list(pageLength = 10, dom = "tp"))
+    datatable(l, rownames = FALSE, options = list(pageLength = 10, dom = "tp", scrollX = TRUE,
+              columnDefs = list(list(width = "170px", targets = 1), list(width = "260px", targets = 2))))
   })
   output$t3_examples <- renderDT({
     dd <- topics_ok(); validate(need(!is.null(dd$examples), paste0("Données indisponibles : ", MSG_TOP, ".")))
@@ -413,7 +461,7 @@ server <- function(input, output, session) {
     validate(need(any(r$side == "Wizz Air") && any(r$side != "Wizz Air"), "Pas d'avis pour l'une des deux compagnies sur cette période."))
     r
   })
-  SIDE_COL <- function(comp) setNames(c("#C6007E", "#1B9AAA"), c("Wizz Air", comp))
+  SIDE_COL <- function(comp) setNames(c("#C6007E", "#2A6F97"), c("Wizz Air", comp))
   output$t4_head <- renderUI({
     r <- pair(); s <- r %>% group_by(side) %>% summarise(n = n(), m = mean(overall_rating), u = mean(cat == "Insatisfait"), s = mean(cat == "Satisfait"))
     boxes <- lapply(seq_len(nrow(s)), function(i)
