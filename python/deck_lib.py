@@ -372,6 +372,15 @@ def statement_slide(prs, title, statement, items, sub=None, source=None, tag=Non
     return s
 
 
+def _card_number_first(s, x, y, w, c, label_h, viz_y):
+    """Number on top, rule under it, text right under the rule, bar close below the text."""
+    _text(s, x, y, w, 0.75, [{"runs": [(c["num"], {"size": c.get("size", 34), "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
+    _rect(s, x, y + 0.85, w, 0.03, fill=INK, name="rule")
+    _text(s, x, y + 1.05, w, label_h, [{"runs": [(c["label"], {"size": 14, "color": INK})], "line_spacing": 1.05}], name="stat label")
+    if "viz" in c:
+        _viz(s, x, viz_y, w, c["viz"])
+
+
 def _card(s, x, y, w, h, c, inline):
     _rect(s, x, y, w, 0.03, fill=INK, name="rule")
     nsize = c.get("size", 36)
@@ -384,7 +393,7 @@ def _card(s, x, y, w, h, c, inline):
         _viz(s, x, y + 2.65, w, c["viz"])
 
 
-def stat_slide(prs, title, cards, sub=None, source=None, tag=None, notes=None, left=None):
+def stat_slide(prs, title, cards, sub=None, source=None, tag=None, notes=None, left=None, number_first=False):
     """4 cards (number, text, optional bar): 2 x 2 next to an optional left graphic (waffle), or 4 columns."""
     s = content_slide(prs, title, sub, source, tag, notes)
     top, avail = s._top, BOTTOM - s._top
@@ -401,10 +410,19 @@ def stat_slide(prs, title, cards, sub=None, source=None, tag=None, notes=None, l
             _card(s, x0 + (i % 2) * (cw + gap), top + 0.15 + (i // 2) * (ch + 0.1), cw, ch, c, inline=True)
     else:
         k = len(cards); gap = 0.4; cw = (CW - gap * (k - 1)) / k
-        ch = 3.55
-        y0 = top + max(0, (avail - ch) / 2 * 0.9)
-        for i, c in enumerate(cards):
-            _card(s, MX + i * (cw + gap), y0, cw, ch, c, inline=False)
+        if number_first:
+            maxl = max(text_lines(c["label"], "reg", 14, cw) for c in cards)
+            label_h = maxl * lh(14, 1.1) + 0.05
+            viz_rel = 1.05 + label_h + 0.3                  # bars sit right under the longest text
+            block = viz_rel + 0.2 + 0.1 + 0.4               # bar + caption
+            y0 = top + max(0, (avail - block) / 2 * 0.9)
+            for i, c in enumerate(cards):
+                _card_number_first(s, MX + i * (cw + gap), y0, cw, c, label_h, y0 + viz_rel)
+        else:
+            ch = 3.55
+            y0 = top + max(0, (avail - ch) / 2 * 0.9)
+            for i, c in enumerate(cards):
+                _card(s, MX + i * (cw + gap), y0, cw, ch, c, inline=False)
     return s
 
 

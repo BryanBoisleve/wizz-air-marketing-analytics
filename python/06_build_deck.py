@@ -206,6 +206,7 @@ stat_slide(prs, "13 airlines, [[" + nb(len(eco)) + " usable]] Economy reviews",
             {"num": "2009-2023", "size": 34, "label": "period covered; " + nb(len(post)) + " Economy reviews since July 2021",
              "viz": ("span", (2021.5 - 2009) / (2023.2 - 2009), 1.0, "2009 to 2023; post-Covid window in magenta")}],
            sub="Crawled from the course replica site", tag="Data", source="Crawl of the replica site; scripts R/01_crawl.R and R/02_clean.R",
+           number_first=True,
            notes="Eurowings is absent from the replica site: replaced by Volotea (low-cost), as the brief allows. Volotea has 97 post-Covid reviews.")
 
 # 7 volumes table
