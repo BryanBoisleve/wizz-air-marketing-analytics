@@ -153,8 +153,74 @@ def stairs(s, x, y_bottom, base_w, rows=7, row_h=0.15, gap=0.035):
             _rect(s, x + w + 0.07 + k * (row_h + 0.07), yy, row_h, row_h, fill=mix(min(t + 0.25, 1)), name=f"stairs px {i}{k}")
 
 
+
+_ICONS = {"star": MSO_SHAPE.STAR_5_POINT, "down": MSO_SHAPE.DOWN_ARROW, "no": MSO_SHAPE.NO_SYMBOL,
+          "chat": MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT, "right": MSO_SHAPE.RIGHT_ARROW, "bolt": MSO_SHAPE.LIGHTNING_BOLT,
+          "time": MSO_SHAPE.FLOWCHART_COLLATE, "heart": MSO_SHAPE.HEART, "up": MSO_SHAPE.UP_ARROW}
+
+
+def _shape(s, kind, x, y, w, h, fill, name=None):
+    sh = s.shapes.add_shape(kind, Inches(x), Inches(y), Inches(w), Inches(h))
+    sh.fill.solid(); sh.fill.fore_color.rgb = rgb(fill)
+    sh.line.fill.background()
+    sh.shadow.inherit = False
+    st = sh._element.find(qn("p:style"))
+    if st is not None:
+        sh._element.remove(st)
+    if name:
+        sh.name = name
+    return sh
+
+
+def icon(s, kind, x, y, d=0.5):
+    """Round pink badge with an accent glyph (native shapes, editable in PowerPoint)."""
+    _shape(s, MSO_SHAPE.OVAL, x, y, d, d, PINK, "icon badge")
+    g = d * 0.52
+    _shape(s, _ICONS[kind], x + (d - g) / 2, y + (d - g) / 2, g, g, ACCENT, "icon glyph")
+
+
+_PLANE = [".......@.......", "......@@@......", "......@@@......", "......@@@......", ".....#@@@#.....", "....##@@@##....",
+          "...###@@@###...", "..####@@@####..", ".#####@@@#####.", "######@@@######", ".....#@@@#.....", "......@@@......",
+          "....#.@@@.#....", "...####@####..."]
+
+
+def pixel_plane(s, x, y, cell=0.25, gap=0.035):
+    for r, row in enumerate(_PLANE):
+        for c, ch in enumerate(row):
+            if ch != ".":
+                _rect(s, x + c * (cell + gap), y + r * (cell + gap), cell, cell, fill=ACCENT if ch == "#" else INK, name="pixel plane")
+
+
+def _viz(s, x, y, w, spec):
+    kind = spec[0]
+    if kind == "compare":                       # ("compare", [(label, value_text, fraction, colour), ...])
+        for i, (lab, txt, frac, col) in enumerate(spec[1]):
+            yy = y + i * 0.27
+            mono(s, x, yy - 0.01, 1.0, lab, 10, color=MUTED, h=0.22)
+            bw = (w - 1.05 - 0.75) * max(min(frac, 1), 0.01)
+            _rect(s, x + 1.05, yy + 0.02, bw, 0.15, fill=col, name="compare bar")
+            mono(s, x + 1.05 + bw + 0.08, yy - 0.01, 0.8, txt, 10, color=INK, h=0.22)
+    elif kind == "squares":                     # ("squares", [(count, colour)...], caption)
+        i = 0
+        for cnt, col in spec[1]:
+            for _ in range(cnt):
+                _rect(s, x + i * 0.2, y, 0.15, 0.15, fill=col, name="square"); i += 1
+        mono(s, x, y + 0.26, w, spec[2], 10, color=MUTED, h=0.4)
+    elif kind == "bar":                         # ("bar", fraction, caption)
+        _rect(s, x, y, w, 0.15, fill=RULE, name="track")
+        _rect(s, x, y, w * spec[1], 0.15, fill=ACCENT, name="fill")
+        mono(s, x, y + 0.26, w, spec[2], 10, color=MUTED, h=0.4)
+    elif kind == "timeline":                    # ("timeline", y0, y1, mark_from, caption)
+        _rect(s, x, y + 0.06, w, 0.03, fill=INK, name="timeline")
+        f = (spec[3] - spec[1]) / (spec[2] - spec[1])
+        _rect(s, x + w * f, y, w * (1 - f), 0.15, fill=ACCENT, name="post-covid span")
+        mono(s, x, y + 0.2, 0.8, str(spec[1]), 10, color=MUTED, h=0.22)
+        mono(s, x + w - 0.8, y + 0.2, 0.8, str(spec[2]), 10, color=MUTED, align=PP_ALIGN.RIGHT, h=0.22)
+        mono(s, x, y + 0.46, w, spec[4], 10, color=MUTED, h=0.4)
+
+
 # ---------------------------------------------------------------- slide types
-def title_slide(prs, kicker, title_lines, subtitle, authors, meta, waffle_counts, waffle_caption, legend):
+def title_slide(prs, kicker, title_lines, subtitle, authors, meta):
     s = _new(prs)
     mono(s, 0.7, 0.55, 8.0, kicker, 10)
     paras = []
@@ -165,11 +231,7 @@ def title_slide(prs, kicker, title_lines, subtitle, authors, meta, waffle_counts
     _text(s, 0.7, 4.45, 7.6, 0.7, [{"runs": [(a, {"size": 13, "bold": True, "color": INK})], "space_after": 3} for a in authors], name="authors")
     mono(s, 0.7, 5.3, 7.4, meta, 10)
     stairs(s, 0.0, 7.3, 6.4)
-    waffle(s, 8.75, 1.2, 3.85, waffle_counts, [ACCENT, GREY, INK])
-    mono(s, 8.75, 5.2, 3.9, waffle_caption, 10, color=INK, h=0.5)
-    for i, (lab, col) in enumerate(legend):
-        _rect(s, 8.75, 5.82 + i * 0.27, 0.13, 0.13, fill=col)
-        mono(s, 9.0, 5.78 + i * 0.27, 3.6, lab, 10)
+    pixel_plane(s, 8.55, 1.3)
     _META.append((s, "title"))
     return s
 
@@ -250,13 +312,15 @@ def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=Non
     iw = 8.55 if takeaway else CW
     _place(s, image if framed else cream_image(image), MX, top, iw, BOTTOM - top, framed)
     if takeaway:
-        px, pw, ph = MX + iw + 0.3, CW - iw - 0.3, BOTTOM - top
-        _rect(s, px, top, pw, ph, line=INK, line_w=1.5, name="takeaway panel")
+        px, pw, full = MX + iw + 0.3, CW - iw - 0.3, BOTTOM - top
         inner = pw - 0.4
         size = 14
         need = lh(10, 1.3) + 0.12 + sum(text_lines(t, "reg", size, inner) * lh(size, 1.2) + 0.1 for t in takeaway)
-        if need > ph - 0.4:
-            WARNINGS.append(f"takeaway panel too tall ({need:.2f} in for {ph - 0.4:.2f}): {title[:50]}")
+        if need > full - 0.4:
+            WARNINGS.append(f"takeaway panel too tall ({need:.2f} in for {full - 0.4:.2f}): {title[:50]}")
+        ph = min(full, max(need + 0.55, 2.4))
+        top = top + (full - ph) / 2
+        _rect(s, px, top, pw, ph, line=INK, line_w=1.5, name="takeaway panel")
         paras = [{"runs": [("THE TAKEAWAY", {"size": 10, "font": MONO, "color": ACCENT})], "space_after": 8}]
         for i, t in enumerate(takeaway):
             paras.append({"runs": [(t, {"size": size, "bold": i == 0, "color": INK})], "space_after": 7})
@@ -264,10 +328,11 @@ def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=Non
     return s
 
 
-def _rows(s, items, x, y, w, max_h, size=16):
-    """Rows separated by rules, each with a small accent square; bold lead-in before the first colon."""
+def _rows(s, items, x, y, w, max_h, size=16, icons=None, center=True):
+    """Rows separated by rules, each with a small accent square (or an icon badge); bold lead-in before the first colon."""
+    off = 0.85 if icons else 0.55
     def height(sz):
-        return [text_lines(t, "reg", sz, w - 0.55, 0.97) * lh(sz, 1.22) + 0.34 for t in items]
+        return [max(text_lines(t, "reg", sz, w - off, 0.97) * lh(sz, 1.22) + 0.34, 0.9 if icons else 0) for t in items]
     while True:
         hs = height(size)
         if sum(hs) <= max_h or size <= 14:
@@ -275,22 +340,27 @@ def _rows(s, items, x, y, w, max_h, size=16):
         size -= 1
     if sum(hs) > max_h:
         WARNINGS.append(f"rows too tall ({sum(hs):.2f} in for {max_h:.2f}): {items[0][:40]}")
-    yy = y
-    for t, h in zip(items, hs):
+    yy = y + (max(0, (max_h - sum(hs)) / 2 * 0.85) if center else 0)
+    for k, (t, h) in enumerate(zip(items, hs)):
         _rect(s, x, yy, w, 0.014, fill=INK, name="rule")
-        _rect(s, x, yy + 0.2, 0.15, 0.15, fill=ACCENT, name="marker")
+        if icons:
+            icon(s, icons[k], x, yy + (h - 0.46) / 2, 0.46)
+        else:
+            _rect(s, x, yy + 0.2, 0.15, 0.15, fill=ACCENT, name="marker")
         m = re.match(r"^([^:]{3,62}):\s(.*)$", t, re.S)
         runs = ([(m.group(1) + ":", {"size": size, "bold": True, "color": INK}), (" " + m.group(2), {"size": size, "color": INK})]
                 if m else [(t, {"size": size, "color": INK})])
-        _text(s, x + 0.5, yy + 0.16, w - 0.55, h - 0.2, [{"runs": runs, "line_spacing": 1.0}], name="row")
+        tl = text_lines(t, "reg", size, w - off, 0.97) * lh(size, 1.22)
+        _text(s, x + off, yy + (h - tl) / 2 if icons else yy + 0.16, w - off - 0.05, tl + 0.05 if icons else h - 0.2,
+              [{"runs": runs, "line_spacing": 1.0}], name="row")
         yy += h
     _rect(s, x, yy, w, 0.014, fill=INK, name="rule")
     return yy
 
 
-def bullets_slide(prs, title, items, sub=None, source=None, tag=None, notes=None, size=16):
+def bullets_slide(prs, title, items, sub=None, source=None, tag=None, notes=None, size=16, icons=None):
     s = content_slide(prs, title, sub, source, tag, notes)
-    _rows(s, items, MX, s._top, CW, BOTTOM - s._top - 0.05, size)
+    _rows(s, items, MX, s._top, CW, BOTTOM - s._top - 0.05, size, icons)
     return s
 
 
@@ -302,22 +372,49 @@ def statement_slide(prs, title, statement, items, sub=None, source=None, tag=Non
     L = text_lines(statement, "bold", size, CW)
     _text(s, MX, s._top, CW, L * lh(size, 1.12), [{"runs": _marked(statement, size, True), "line_spacing": 1.0}], name="statement")
     y0 = s._top + L * lh(size, 1.12) + 0.3
-    _rows(s, items, MX, y0, CW, BOTTOM - y0 - 0.05, 15)
+    _rows(s, items, MX, y0, CW, BOTTOM - y0 - 0.05, 15, center=False)
     return s
 
 
-def stat_slide(prs, title, stats, sub=None, source=None, tag=None, notes=None):
+def _card(s, x, y, w, h, c, inline):
+    _rect(s, x, y, w, 0.03, fill=INK, name="rule")
+    icon(s, c["icon"], x, y + 0.2, 0.52 if inline else 0.64)
+    nsize = c.get("size", 36)
+    if inline:
+        _text(s, x + 0.7, y + 0.2, w - 0.7, 0.52, [{"runs": [(c["num"], {"size": nsize, "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
+        ly = y + 0.9
+    else:
+        _text(s, x, y + 1.05, w, 0.65, [{"runs": [(c["num"], {"size": nsize, "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
+        ly = y + 1.9
+    if text_lines(c["label"], "reg", 14, w) > (3 if inline else 4):
+        WARNINGS.append(f"card label too long: {c['label'][:40]}")
+    _text(s, x, ly, w, 1.1, [{"runs": [(c["label"], {"size": 14, "color": INK})], "line_spacing": 1.05}], name="stat label")
+    if "viz" in c:
+        _viz(s, x, y + (h - 0.62 if inline else 3.25), w, c["viz"])
+
+
+def stat_slide(prs, title, cards, sub=None, source=None, tag=None, notes=None, left=None):
+    """4 cards: 2 x 2 next to an optional left graphic (waffle), or 4 columns. Each card: icon, number, label, mini visual."""
     s = content_slide(prs, title, sub, source, tag, notes)
-    k = len(stats); gap = 0.35; cw = (CW - gap * (k - 1)) / k
-    nsize = 46 if max(len(v) for v, _ in stats) <= 7 else 36
-    for i, (val, lab) in enumerate(stats):
-        x = MX + i * (cw + gap)
-        _rect(s, x, 2.75, cw, 0.03, fill=INK, name="rule")
-        size = nsize
-        _text(s, x, 3.0, cw, 0.95, [{"runs": [(val, {"size": size, "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
-        if text_lines(lab, "reg", 14, cw) > 5:
-            WARNINGS.append(f"stat label too long: {lab[:40]}")
-        _text(s, x, 4.15, cw, 2.2, [{"runs": [(lab, {"size": 14, "color": INK})], "line_spacing": 1.05}], name="stat label")
+    top, avail = s._top, BOTTOM - s._top
+    if left:
+        size = 3.45
+        wx = MX
+        waffle(s, wx, top + 0.1, size, left["counts"], left["colors"])
+        mono(s, wx, top + 0.1 + size + 0.12, size + 0.2, left["caption"], 10, color=INK, h=0.45)
+        for i, (lab, col) in enumerate(left["legend"]):
+            _rect(s, wx, top + size + 0.8 + i * 0.26, 0.13, 0.13, fill=col)
+            mono(s, wx + 0.25, top + size + 0.76 + i * 0.26, size, lab, 10)
+        x0 = MX + size + 0.55; gw = CW - (x0 - MX)
+        gap = 0.4; cw = (gw - gap) / 2; ch = (avail - 0.25) / 2
+        for i, c in enumerate(cards):
+            _card(s, x0 + (i % 2) * (cw + gap), top + (i // 2) * (ch + 0.25), cw, ch, c, inline=True)
+    else:
+        k = len(cards); gap = 0.35; cw = (CW - gap * (k - 1)) / k
+        ch = min(4.5, avail - 0.1)
+        y0 = top + max(0, (avail - ch) / 2 * 0.9)
+        for i, c in enumerate(cards):
+            _card(s, MX + i * (cw + gap), y0, cw, ch, c, inline=False)
     return s
 
 
@@ -340,7 +437,8 @@ def table_slide(prs, title, header, rows, col_widths=None, sub=None, source=None
     avail = BOTTOM - s._top
     rh = min(0.62, (avail - 0.12) / n)
     fs = min(18, size + 2) if (n <= 7 and rh >= 0.55) else (size if rh >= 0.42 else (12 if rh >= 0.3 else 11))
-    gf = s.shapes.add_table(n, len(header), Inches(MX), Inches(s._top), Inches(CW), Inches(rh * n))
+    ty = s._top + max(0, (avail - rh * n) / 2 * 0.8)
+    gf = s.shapes.add_table(n, len(header), Inches(MX), Inches(ty), Inches(CW), Inches(rh * n))
     gf.name = "table"
     tbl = gf.table
     tblPr = gf._element.graphic.graphicData.tbl.tblPr

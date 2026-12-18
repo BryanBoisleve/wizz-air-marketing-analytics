@@ -153,18 +153,25 @@ title_slide(prs, "MARKETING ANALYTICS  ·  MSC DSBA  ·  ESSEC x CENTRALESUPÉLE
             ["Wizz Air:", "rebuilding the", "[[brand after Covid]]"],
             "Analysis of " + nb(len(eco)) + " passenger reviews: positioning, satisfaction drivers and a monitoring dashboard",
             ["Bryan Boislève  ·  Mizaan-Abbas Katchera  ·  Alfred Lévèque de Vilmorin", "Paul-Elie Péraudeau  ·  Julien Rous"],
-            "GROUP PROJECT  ·  DECEMBER 2026  ·  SECTIONS: TO BE ADDED",
-            [n_dis, n_neu, n_sat], "100 Wizz Air reviews since mid-2021, by rating",
-            [(f"{n_dis} dissatisfied (rating 4 or less)", ACCENT), (f"{n_neu} neutral (5 or 6)", GREY), (f"{n_sat} satisfied (7 or more)", INK)])
+            "GROUP PROJECT  ·  DECEMBER 2026  ·  SECTIONS: TO BE ADDED")
 
 # 2 headline numbers
+lc_cancel = aspect("cancellations and delays", "low_cost").share_mentions
+def cmp(wv, lv, wt, lt):
+    return ("compare", [("Wizz Air", wt, wv, ACCENT), ("Low-cost", lt, lv, BLUE)])
 stat_slide(prs, "Wizz Air sits at the [[bottom of the market]]",
-           [(fr(wz.mean_rating, 1) + " / 10", f"mean post-Covid rating (Economy, n = {int(wz.n)}), against {fr(g_lc.mean_rating,1)} for competing low-cost airlines"),
-            (pc(wz.share_dissatisfied), f"dissatisfied (rating of 4 or less), against {pc(g_lc.share_dissatisfied)} for low-cost airlines"),
-            (pc(a_cancel.share_mentions), "of reviews mention cancellations or delays; their mean rating is " + fr(a_cancel.mean_rating_when_mentioned, 1)),
-            (pc(recd.loc['Wizz Air', 'share_recommended']), f"recommend the airline, against {pc(recd.loc['low_cost','share_recommended'])} for low-cost airlines")],
+           [{"icon": "star", "num": fr(wz.mean_rating, 1) + " / 10", "size": 32, "label": f"mean post-Covid rating (Economy, n = {int(wz.n)})",
+             "viz": cmp(wz.mean_rating / 10, g_lc.mean_rating / 10, fr(wz.mean_rating, 1), fr(g_lc.mean_rating, 1))},
+            {"icon": "down", "num": pc(wz.share_dissatisfied), "size": 32, "label": "of reviews are dissatisfied (rating of 4 or less)",
+             "viz": cmp(wz.share_dissatisfied, g_lc.share_dissatisfied, pc(wz.share_dissatisfied), pc(g_lc.share_dissatisfied))},
+            {"icon": "no", "num": pc(a_cancel.share_mentions), "size": 32, "label": "of reviews mention cancellations or delays; their mean rating is " + fr(a_cancel.mean_rating_when_mentioned, 1),
+             "viz": cmp(a_cancel.share_mentions, lc_cancel, pc(a_cancel.share_mentions), pc(lc_cancel))},
+            {"icon": "chat", "num": pc(recd.loc['Wizz Air', 'share_recommended']), "size": 32, "label": "of passengers recommend the airline",
+             "viz": cmp(recd.loc['Wizz Air', 'share_recommended'], recd.loc['low_cost', 'share_recommended'], pc(recd.loc['Wizz Air', 'share_recommended']), pc(recd.loc['low_cost', 'share_recommended']))}],
            sub="After Covid, reviews point to specific and mostly internal causes", tag="Executive summary", source=SRC,
-           notes="Message: Wizz Air is poorly perceived, but the whole market has dropped. Reviews give precise operational causes: cancellations, refunds, customer service, delays, baggage fees.")
+           left={"counts": [n_dis, n_neu, n_sat], "colors": [ACCENT, GREY, INK], "caption": "100 Wizz Air reviews since mid-2021, by rating",
+                 "legend": [(f"{n_dis} dissatisfied (rating 4 or less)", ACCENT), (f"{n_neu} neutral (5 or 6)", GREY), (f"{n_sat} satisfied (7 or more)", INK)]},
+           notes="Message: Wizz Air is poorly perceived, but the whole market has dropped. Reviews give precise operational causes: cancellations, refunds, customer service, delays, baggage fees. Each card compares Wizz Air with the competing low-cost airlines.")
 
 # 3 summary text
 bullets_slide(prs, "What we [[recommend]] to the CEO and the CMO", [
@@ -182,7 +189,7 @@ bullets_slide(prs, "The [[mission]]: a strong brand again in a changed market", 
     "The damage: the 2022 restart brought staff shortages, congested airports, delays, cancellations and criticised refunds",
     "The perception: passengers often see Wizz Air as \"the cheapest\", sometimes as an airline to avoid; Ryanair and easyJet target the same travellers",
     "The request: the CEO and the CMO expect a market map, the satisfaction drivers of competitors and a monitoring dashboard"],
-    tag="Project outline", source="Official case brief (teaching case: Wizz Air is not involved)")
+    tag="Project outline", source="Official case brief (teaching case: Wizz Air is not involved)", icons=["bolt", "down", "chat", "right"])
 
 # 5 plan
 table_slide(prs, "Our plan in [[five steps]]",
@@ -196,10 +203,14 @@ table_slide(prs, "Our plan in [[five steps]]",
 
 # 6 data numbers
 stat_slide(prs, "13 airlines, [[" + nb(len(eco)) + " usable]] Economy reviews",
-           [("13", "airlines: Wizz Air, 6 competing low-cost airlines, 6 network carriers"),
-            (nb(len(rev)), "clean reviews after cleaning; " + nb(len(eco)) + " in Economy class"),
-            (nb(int(wz.n)), "Wizz Air post-Covid reviews (" + nb((eco.airline == "Wizz Air").sum()) + " in total)"),
-            ("2009-2023", "period covered; " + nb(len(post)) + " Economy reviews since July 2021")],
+           [{"icon": "right", "num": "13", "size": 30, "label": "airlines: Wizz Air, 6 competing low-cost airlines, 6 network carriers",
+             "viz": ("squares", [(1, ACCENT), (6, BLUE), (6, GREY)], "1 Wizz Air, 6 low-cost, 6 network")},
+            {"icon": "chat", "num": nb(len(rev)), "size": 30, "label": "clean reviews after cleaning; " + nb(len(eco)) + " in Economy class",
+             "viz": ("bar", len(eco) / len(rev), f"Economy: {pc(len(eco) / len(rev))} of clean reviews")},
+            {"icon": "star", "num": nb(int(wz.n)), "size": 30, "label": "Wizz Air post-Covid reviews (" + nb((eco.airline == "Wizz Air").sum()) + " in total)",
+             "viz": ("bar", wz.n / (eco.airline == "Wizz Air").sum(), f"Post-Covid: {pc(wz.n / (eco.airline == 'Wizz Air').sum())} of Wizz Air reviews")},
+            {"icon": "time", "num": "2009-2023", "size": 30, "label": "period covered; " + nb(len(post)) + " Economy reviews since July 2021",
+             "viz": ("timeline", 2009, 2023, 2021.5, "Post-Covid window in magenta")}],
            sub="Crawled from the course replica site", tag="Data", source="Crawl of the replica site; scripts R/01_crawl.R and R/02_clean.R",
            notes="Eurowings is absent from the replica site: replaced by Volotea (low-cost), as the brief allows. Volotea has 97 post-Covid reviews.")
 
