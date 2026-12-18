@@ -86,6 +86,9 @@ def _rect(s, x, y, w, h, fill=None, line=None, line_w=1.0, name=None):
     else:
         sh.line.fill.background()
     sh.shadow.inherit = False
+    style = sh._element.find(qn("p:style"))
+    if style is not None:
+        sh._element.remove(style)
     if name:
         sh.name = name
     return sh
@@ -225,9 +228,10 @@ def _place(s, path, x, y, w, h, framed):
     r = min(w / iw, h / ih)
     pw, ph = iw * r, ih * r
     px, py = x + (w - pw) / 2, y + (h - ph) / 2
-    s.shapes.add_picture(path, Inches(px), Inches(py), Inches(pw), Inches(ph))
+    pic = s.shapes.add_picture(path, Inches(px), Inches(py), Inches(pw), Inches(ph))
     if framed:
-        _rect(s, px, py, pw, ph, line=INK, line_w=1.5, name="frame")
+        pic.line.color.rgb = rgb(INK)
+        pic.line.width = Pt(1.5)
 
 
 def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=None, notes=None, framed=False):
