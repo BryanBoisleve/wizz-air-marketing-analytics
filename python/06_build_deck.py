@@ -367,7 +367,7 @@ image_slide(prs, "The dashboard tracks [[3 figures]] a month", dash_imgs[0], fra
             takeaway=["Mean rating, share of dissatisfied, gap with low-cost airlines: the CMO's 3 figures.",
                       "Six tabs: market, positioning, topics and drivers, head-to-head, simulation, notes.",
                       "Refreshable: rerun the crawl and cleaning, then reload the data."],
-            sub="And simulates improvements", tag="Recommendations", source="app/ (Shiny); launch: shiny::runApp('app')")
+            sub="And simulates improvements", tag="Recommendations", source="Live: bryan-boisleve.shinyapps.io/wizz-air-review-monitor  |  local: shiny::runApp('app')")
 
 # ---------------- appendix
 section_slide(prs, "ANNEX", "[[Appendix]]", "Methodological details and additional results")
