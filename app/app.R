@@ -16,6 +16,8 @@ ROOT <- {
   # runApp() sets the working directory to app/, so a relative path is read from the project root (parent folder)
   if (nzchar(r) && grepl("^(/|~|[A-Za-z]:)", r)) normalizePath(r, mustWork = FALSE)
   else if (nzchar(r)) normalizePath(file.path(getwd(), "..", r), mustWork = FALSE)
+  # standalone bundle (deploy/): the data sits next to app.R
+  else if (file.exists(file.path(getwd(), "data", "clean", "reviews.csv"))) normalizePath(getwd(), mustWork = FALSE)
   else normalizePath(file.path(getwd(), ".."), mustWork = FALSE)
 }
 SAT_MIN <- 7   # satisfied: rating >= 7
