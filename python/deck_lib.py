@@ -192,46 +192,35 @@ def pixel_plane(s, x, y, cell=0.25, gap=0.035):
 
 
 def _viz(s, x, y, w, spec):
+    """Mini visual under a number: always a bar of the same height, with its caption on the same line."""
     kind = spec[0]
-    if kind == "compare":                       # ("compare", [(label, value_text, fraction, colour), ...])
-        for i, (lab, txt, frac, col) in enumerate(spec[1]):
-            yy = y + i * 0.27
-            mono(s, x, yy - 0.01, 1.0, lab, 10, color=MUTED, h=0.22)
-            bw = (w - 1.05 - 0.75) * max(min(frac, 1), 0.01)
-            _rect(s, x + 1.05, yy + 0.02, bw, 0.15, fill=col, name="compare bar")
-            mono(s, x + 1.05 + bw + 0.08, yy - 0.01, 0.8, txt, 10, color=INK, h=0.22)
-    elif kind == "squares":                     # ("squares", [(count, colour)...], caption)
+    H = 0.2
+    if kind == "segments":                      # ("segments", [(count, colour)...], caption): one block per unit
+        n = sum(c for c, _ in spec[1]); gap = 0.04
+        bw = (w - gap * (n - 1)) / n
         i = 0
         for cnt, col in spec[1]:
             for _ in range(cnt):
-                _rect(s, x + i * 0.2, y, 0.15, 0.15, fill=col, name="square"); i += 1
-        mono(s, x, y + 0.26, w, spec[2], 10, color=MUTED, h=0.4)
+                _rect(s, x + i * (bw + gap), y, bw, H, fill=col, name="segment"); i += 1
     elif kind == "bar":                         # ("bar", fraction, caption)
-        _rect(s, x, y, w, 0.15, fill=RULE, name="track")
-        _rect(s, x, y, w * spec[1], 0.15, fill=ACCENT, name="fill")
-        mono(s, x, y + 0.26, w, spec[2], 10, color=MUTED, h=0.4)
-    elif kind == "timeline":                    # ("timeline", y0, y1, mark_from, caption)
-        _rect(s, x, y + 0.06, w, 0.03, fill=INK, name="timeline")
-        f = (spec[3] - spec[1]) / (spec[2] - spec[1])
-        _rect(s, x + w * f, y, w * (1 - f), 0.15, fill=ACCENT, name="post-covid span")
-        mono(s, x, y + 0.2, 0.8, str(spec[1]), 10, color=MUTED, h=0.22)
-        mono(s, x + w - 0.8, y + 0.2, 0.8, str(spec[2]), 10, color=MUTED, align=PP_ALIGN.RIGHT, h=0.22)
-        mono(s, x, y + 0.46, w, spec[4], 10, color=MUTED, h=0.4)
+        _rect(s, x, y, w, H, fill=RULE, name="track")
+        _rect(s, x, y, w * spec[1], H, fill=ACCENT, name="fill")
+    elif kind == "span":                        # ("span", from_fraction, to_fraction, caption)
+        _rect(s, x, y, w, H, fill=RULE, name="track")
+        _rect(s, x + w * spec[1], y, w * (spec[2] - spec[1]), H, fill=ACCENT, name="fill")
+    mono(s, x, y + H + 0.1, w, spec[-1], 10, color=MUTED, h=0.45)
 
 
 # ---------------------------------------------------------------- slide types
 def title_slide(prs, kicker, title_lines, subtitle, authors, meta):
     s = _new(prs)
-    mono(s, 0.7, 0.55, 8.0, kicker, 10)
-    paras = []
-    for i, ln in enumerate(title_lines):
-        paras.append({"runs": _marked(ln, 42, False, font=BLACK), "line_spacing": 0.92})
-    _text(s, 0.7, 1.15, 7.7, 2.2, paras, name="title")
-    _text(s, 0.7, 3.6, 7.2, 0.8, [{"runs": [(subtitle, {"size": 16, "color": INK})]}], name="subtitle")
-    _text(s, 0.7, 4.45, 7.6, 0.7, [{"runs": [(a, {"size": 13, "bold": True, "color": INK})], "space_after": 3} for a in authors], name="authors")
-    mono(s, 0.7, 5.3, 7.4, meta, 10)
-    stairs(s, 0.0, 7.3, 6.4)
-    pixel_plane(s, 8.55, 1.3)
+    mono(s, 0.7, 0.55, 10.0, kicker, 10)
+    paras = [{"runs": _marked(ln, 54, False, font=BLACK), "line_spacing": 0.92} for ln in title_lines]
+    _text(s, 0.7, 1.05, 11.5, 2.7, paras, name="title")
+    _text(s, 0.7, 3.95, 8.6, 0.8, [{"runs": [(subtitle, {"size": 18, "color": INK})]}], name="subtitle")
+    _text(s, 0.7, 4.85, 9.5, 0.7, [{"runs": [(a, {"size": 14, "bold": True, "color": INK})], "space_after": 3} for a in authors], name="authors")
+    mono(s, 0.7, 5.6, 9.0, meta, 10)
+    stairs(s, 0.0, 7.3, 6.4, rows=5)
     _META.append((s, "title"))
     return s
 
@@ -319,7 +308,7 @@ def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=Non
         if need > full - 0.4:
             WARNINGS.append(f"takeaway panel too tall ({need:.2f} in for {full - 0.4:.2f}): {title[:50]}")
         ph = min(full, max(need + 0.55, 2.4))
-        top = top + (full - ph) / 2
+        top = max(top, top + (full - ph) / 2 - 0.2)
         _rect(s, px, top, pw, ph, line=INK, line_w=1.5, name="takeaway panel")
         paras = [{"runs": [("THE TAKEAWAY", {"size": 10, "font": MONO, "color": ACCENT})], "space_after": 8}]
         for i, t in enumerate(takeaway):
@@ -364,54 +353,55 @@ def bullets_slide(prs, title, items, sub=None, source=None, tag=None, notes=None
     return s
 
 
-def statement_slide(prs, title, statement, items, sub=None, source=None, tag=None, notes=None):
+def statement_slide(prs, title, statement, items, sub=None, source=None, tag=None, notes=None, label="STATEMENT"):
     s = content_slide(prs, title, sub, source, tag, notes)
-    size = 26
-    while text_lines(statement, "bold", size, CW) > 3 and size > 20:
-        size -= 1
-    L = text_lines(statement, "bold", size, CW)
-    _text(s, MX, s._top, CW, L * lh(size, 1.12), [{"runs": _marked(statement, size, True), "line_spacing": 1.0}], name="statement")
-    y0 = s._top + L * lh(size, 1.12) + 0.3
+    size = 22
+    inner = CW - 0.7
+    L = text_lines(statement, "reg", size, inner)
+    ph = L * lh(size, 1.3) + 0.95
+    y = s._top + 0.05
+    _rect(s, MX, y, CW, ph, line=INK, line_w=1.5, name="statement panel")
+    mono(s, MX + 0.35, y + 0.22, 6.0, label, 10, color=ACCENT)
+    runs = []
+    for i, part in enumerate(re.split(r"\[\[|\]\]", statement)):
+        if part:
+            runs.append((part, {"size": size, "bold": bool(i % 2), "color": ACCENT if i % 2 else INK}))
+    _text(s, MX + 0.35, y + 0.55, inner, L * lh(size, 1.3), [{"runs": runs, "line_spacing": 1.0}], name="statement")
+    y0 = y + ph + 0.3
     _rows(s, items, MX, y0, CW, BOTTOM - y0 - 0.05, 15, center=False)
     return s
 
 
 def _card(s, x, y, w, h, c, inline):
     _rect(s, x, y, w, 0.03, fill=INK, name="rule")
-    icon(s, c["icon"], x, y + 0.2, 0.52 if inline else 0.64)
     nsize = c.get("size", 36)
-    if inline:
-        _text(s, x + 0.7, y + 0.2, w - 0.7, 0.52, [{"runs": [(c["num"], {"size": nsize, "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
-        ly = y + 0.9
-    else:
-        _text(s, x, y + 1.05, w, 0.65, [{"runs": [(c["num"], {"size": nsize, "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
-        ly = y + 1.9
-    if text_lines(c["label"], "reg", 14, w) > (3 if inline else 4):
+    _text(s, x, y + 0.2, w, 0.75, [{"runs": [(c["num"], {"size": nsize, "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
+    lsize = 15 if inline else 14
+    if text_lines(c["label"], "reg", lsize, w) > 4:
         WARNINGS.append(f"card label too long: {c['label'][:40]}")
-    _text(s, x, ly, w, 1.1, [{"runs": [(c["label"], {"size": 14, "color": INK})], "line_spacing": 1.05}], name="stat label")
+    _text(s, x, y + 1.1, w, 1.4, [{"runs": [(c["label"], {"size": lsize, "color": INK})], "line_spacing": 1.05}], name="stat label")
     if "viz" in c:
-        _viz(s, x, y + (h - 0.62 if inline else 3.25), w, c["viz"])
+        _viz(s, x, y + 2.65, w, c["viz"])
 
 
 def stat_slide(prs, title, cards, sub=None, source=None, tag=None, notes=None, left=None):
-    """4 cards: 2 x 2 next to an optional left graphic (waffle), or 4 columns. Each card: icon, number, label, mini visual."""
+    """4 cards (number, text, optional bar): 2 x 2 next to an optional left graphic (waffle), or 4 columns."""
     s = content_slide(prs, title, sub, source, tag, notes)
     top, avail = s._top, BOTTOM - s._top
     if left:
-        size = 3.45
-        wx = MX
-        waffle(s, wx, top + 0.1, size, left["counts"], left["colors"])
-        mono(s, wx, top + 0.1 + size + 0.12, size + 0.2, left["caption"], 10, color=INK, h=0.45)
+        size = 3.6
+        waffle(s, MX, top + 0.15, size, left["counts"], left["colors"])
+        mono(s, MX, top + 0.15 + size + 0.14, size + 0.4, left["caption"], 10, color=INK, h=0.45)
         for i, (lab, col) in enumerate(left["legend"]):
-            _rect(s, wx, top + size + 0.8 + i * 0.26, 0.13, 0.13, fill=col)
-            mono(s, wx + 0.25, top + size + 0.76 + i * 0.26, size, lab, 10)
-        x0 = MX + size + 0.55; gw = CW - (x0 - MX)
-        gap = 0.4; cw = (gw - gap) / 2; ch = (avail - 0.25) / 2
+            _rect(s, MX, top + size + 0.85 + i * 0.26, 0.13, 0.13, fill=col)
+            mono(s, MX + 0.25, top + size + 0.81 + i * 0.26, size, lab, 10)
+        x0 = MX + size + 0.7; gw = CW - (x0 - MX)
+        gap = 0.45; cw = (gw - gap) / 2; ch = (avail - 0.2) / 2
         for i, c in enumerate(cards):
-            _card(s, x0 + (i % 2) * (cw + gap), top + (i // 2) * (ch + 0.25), cw, ch, c, inline=True)
+            _card(s, x0 + (i % 2) * (cw + gap), top + 0.15 + (i // 2) * (ch + 0.1), cw, ch, c, inline=True)
     else:
-        k = len(cards); gap = 0.35; cw = (CW - gap * (k - 1)) / k
-        ch = min(4.5, avail - 0.1)
+        k = len(cards); gap = 0.4; cw = (CW - gap * (k - 1)) / k
+        ch = 3.55
         y0 = top + max(0, (avail - ch) / 2 * 0.9)
         for i, c in enumerate(cards):
             _card(s, MX + i * (cw + gap), y0, cw, ch, c, inline=False)

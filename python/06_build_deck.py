@@ -156,22 +156,15 @@ title_slide(prs, "MARKETING ANALYTICS  ·  MSC DSBA  ·  ESSEC x CENTRALESUPÉLE
             "GROUP PROJECT  ·  DECEMBER 2026  ·  SECTIONS: TO BE ADDED")
 
 # 2 headline numbers
-lc_cancel = aspect("cancellations and delays", "low_cost").share_mentions
-def cmp(wv, lv, wt, lt):
-    return ("compare", [("Wizz Air", wt, wv, ACCENT), ("Low-cost", lt, lv, BLUE)])
 stat_slide(prs, "Wizz Air sits at the [[bottom of the market]]",
-           [{"icon": "star", "num": fr(wz.mean_rating, 1) + " / 10", "size": 32, "label": f"mean post-Covid rating (Economy, n = {int(wz.n)})",
-             "viz": cmp(wz.mean_rating / 10, g_lc.mean_rating / 10, fr(wz.mean_rating, 1), fr(g_lc.mean_rating, 1))},
-            {"icon": "down", "num": pc(wz.share_dissatisfied), "size": 32, "label": "of reviews are dissatisfied (rating of 4 or less)",
-             "viz": cmp(wz.share_dissatisfied, g_lc.share_dissatisfied, pc(wz.share_dissatisfied), pc(g_lc.share_dissatisfied))},
-            {"icon": "no", "num": pc(a_cancel.share_mentions), "size": 32, "label": "of reviews mention cancellations or delays; their mean rating is " + fr(a_cancel.mean_rating_when_mentioned, 1),
-             "viz": cmp(a_cancel.share_mentions, lc_cancel, pc(a_cancel.share_mentions), pc(lc_cancel))},
-            {"icon": "chat", "num": pc(recd.loc['Wizz Air', 'share_recommended']), "size": 32, "label": "of passengers recommend the airline",
-             "viz": cmp(recd.loc['Wizz Air', 'share_recommended'], recd.loc['low_cost', 'share_recommended'], pc(recd.loc['Wizz Air', 'share_recommended']), pc(recd.loc['low_cost', 'share_recommended']))}],
+           [{"num": fr(wz.mean_rating, 1) + " / 10", "size": 40, "label": f"mean post-Covid rating (Economy, n = {int(wz.n)}), against {fr(g_lc.mean_rating,1)} for competing low-cost airlines"},
+            {"num": pc(wz.share_dissatisfied), "size": 40, "label": f"dissatisfied (rating of 4 or less), against {pc(g_lc.share_dissatisfied)} for low-cost airlines"},
+            {"num": pc(a_cancel.share_mentions), "size": 40, "label": "of reviews mention cancellations or delays; their mean rating is " + fr(a_cancel.mean_rating_when_mentioned, 1)},
+            {"num": pc(recd.loc['Wizz Air', 'share_recommended']), "size": 40, "label": f"recommend the airline, against {pc(recd.loc['low_cost','share_recommended'])} for low-cost airlines"}],
            sub="After Covid, reviews point to specific and mostly internal causes", tag="Executive summary", source=SRC,
            left={"counts": [n_dis, n_neu, n_sat], "colors": [ACCENT, GREY, INK], "caption": "100 Wizz Air reviews since mid-2021, by rating",
                  "legend": [(f"{n_dis} dissatisfied (rating 4 or less)", ACCENT), (f"{n_neu} neutral (5 or 6)", GREY), (f"{n_sat} satisfied (7 or more)", INK)]},
-           notes="Message: Wizz Air is poorly perceived, but the whole market has dropped. Reviews give precise operational causes: cancellations, refunds, customer service, delays, baggage fees. Each card compares Wizz Air with the competing low-cost airlines.")
+           notes="Message: Wizz Air is poorly perceived, but the whole market has dropped. Reviews give precise operational causes: cancellations, refunds, customer service, delays, baggage fees.")
 
 # 3 summary text
 bullets_slide(prs, "What we [[recommend]] to the CEO and the CMO", [
@@ -202,15 +195,16 @@ table_slide(prs, "Our plan in [[five steps]]",
             sub="From crawl to recommendation", tag="Project outline", col_widths=[2.2, 4.4, 5.5], size=15, source="Team plan")
 
 # 6 data numbers
+n_w_all = int((eco.airline == "Wizz Air").sum())
 stat_slide(prs, "13 airlines, [[" + nb(len(eco)) + " usable]] Economy reviews",
-           [{"icon": "right", "num": "13", "size": 30, "label": "airlines: Wizz Air, 6 competing low-cost airlines, 6 network carriers",
-             "viz": ("squares", [(1, ACCENT), (6, BLUE), (6, GREY)], "1 Wizz Air, 6 low-cost, 6 network")},
-            {"icon": "chat", "num": nb(len(rev)), "size": 30, "label": "clean reviews after cleaning; " + nb(len(eco)) + " in Economy class",
+           [{"num": "13", "size": 34, "label": "airlines: Wizz Air, 6 competing low-cost airlines, 6 network carriers",
+             "viz": ("segments", [(1, ACCENT), (6, BLUE), (6, GREY)], "1 Wizz Air, 6 low-cost, 6 network")},
+            {"num": nb(len(rev)), "size": 34, "label": "clean reviews after cleaning; " + nb(len(eco)) + " in Economy class",
              "viz": ("bar", len(eco) / len(rev), f"Economy: {pc(len(eco) / len(rev))} of clean reviews")},
-            {"icon": "star", "num": nb(int(wz.n)), "size": 30, "label": "Wizz Air post-Covid reviews (" + nb((eco.airline == "Wizz Air").sum()) + " in total)",
-             "viz": ("bar", wz.n / (eco.airline == "Wizz Air").sum(), f"Post-Covid: {pc(wz.n / (eco.airline == 'Wizz Air').sum())} of Wizz Air reviews")},
-            {"icon": "time", "num": "2009-2023", "size": 30, "label": "period covered; " + nb(len(post)) + " Economy reviews since July 2021",
-             "viz": ("timeline", 2009, 2023, 2021.5, "Post-Covid window in magenta")}],
+            {"num": nb(int(wz.n)), "size": 34, "label": "Wizz Air post-Covid reviews (" + nb(n_w_all) + " in total)",
+             "viz": ("bar", wz.n / n_w_all, f"Post-Covid: {pc(wz.n / n_w_all)} of Wizz Air reviews")},
+            {"num": "2009-2023", "size": 34, "label": "period covered; " + nb(len(post)) + " Economy reviews since July 2021",
+             "viz": ("span", (2021.5 - 2009) / (2023.2 - 2009), 1.0, "2009 to 2023; post-Covid window in magenta")}],
            sub="Crawled from the course replica site", tag="Data", source="Crawl of the replica site; scripts R/01_crawl.R and R/02_clean.R",
            notes="Eurowings is absent from the replica site: replaced by Volotea (low-cost), as the brief allows. Volotea has 97 post-Covid reviews.")
 
@@ -344,7 +338,7 @@ statement_slide(prs, "Recommended positioning: the low-cost that [[keeps its wor
      "Frame of reference: European low-cost airlines (Ryanair, easyJet, Vueling), not network carriers",
      "Point of difference: reliability of its word (cancellations, refunds, assistance), still to be built",
      "Parity and proof: low prices and network; measurable commitments (refund time, rebooking) do not exist yet in the reviews"],
-    tag="Recommendations", source="Synthesis of the analyses; traveller types: outputs/recommendation/",
+    tag="Recommendations", label="POSITIONING STATEMENT", source="Synthesis of the analyses; traveller types: outputs/recommendation/",
     notes="This is a proposal to validate: reviews contain no obvious strength to communicate. The promise is credible only after the fixes.")
 
 # 21 priorities
