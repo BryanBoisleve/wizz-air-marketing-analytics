@@ -1,0 +1,11 @@
+name: wizz-air-review-monitor
+title:
+username: bryan-boisleve
+account: bryan-boisleve
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18660770
+appGuid:
+bundleId: 12965688
+url: https://bryan-boisleve.shinyapps.io/wizz-air-review-monitor/
+version: 1

@@ -42,6 +42,8 @@ The results are already in `data/clean/` and `outputs/`: there is no need to rep
 | 6. Recommendation inputs | `Rscript R/07_recommendation_inputs.R` | a few seconds | `outputs/recommendation/` |
 | 7. Deck | `.venv/bin/python python/06_build_deck.py` | a few seconds | `outputs/deck/Wizz_Air_Marketing_Analytics.pptx` |
 | 8. Dashboard | `Rscript -e 'shiny::runApp("app")'` | | local application |
+
+Live dashboard: https://bryan-boisleve.shinyapps.io/wizz-air-review-monitor/ (deployed from `deploy/`; redeploy with `rsconnect::deployApp("deploy")`).
 | 9. Notebook | see below | about 15 seconds | `notebook/Wizz_Air_Analyse.html` |
 
 Notes: step 1 never re-crawls an airline whose CSV already exists in `data/raw/` (delete the file to force it). Step 4 accepts `TOPICS_USE_CACHE=1` to reuse the `searchK` result. Step 5 resumes where it stopped thanks to the cache. Steps 3 and 4 must be replayed after any change to `data/clean/reviews.csv`, before reloading the dashboard.
