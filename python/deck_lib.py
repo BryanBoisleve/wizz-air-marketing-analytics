@@ -319,7 +319,7 @@ def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=Non
 
 def _rows(s, items, x, y, w, max_h, size=16, icons=None, center=True):
     """Rows separated by rules, each with a small accent square (or an icon badge); bold lead-in before the first colon."""
-    off = 0.85 if icons else 0.55
+    off = 0.85 if icons else 0.35
     def height(sz):
         return [max(text_lines(t, "reg", sz, w - off, 0.97) * lh(sz, 1.22) + 0.34, 0.9 if icons else 0) for t in items]
     while True:
@@ -335,12 +335,12 @@ def _rows(s, items, x, y, w, max_h, size=16, icons=None, center=True):
         if icons:
             icon(s, icons[k], x, yy + (h - 0.46) / 2, 0.46)
         else:
-            _rect(s, x, yy + 0.2, 0.15, 0.15, fill=ACCENT, name="marker")
+            _rect(s, x, yy + h / 2 - 0.075, 0.15, 0.15, fill=ACCENT, name="marker")
         m = re.match(r"^([^:]{3,62}):\s(.*)$", t, re.S)
         runs = ([(m.group(1) + ":", {"size": size, "bold": True, "color": INK}), (" " + m.group(2), {"size": size, "color": INK})]
                 if m else [(t, {"size": size, "color": INK})])
         tl = text_lines(t, "reg", size, w - off, 0.97) * lh(size, 1.22)
-        _text(s, x + off, yy + (h - tl) / 2 if icons else yy + 0.16, w - off - 0.05, tl + 0.05 if icons else h - 0.2,
+        _text(s, x + off, yy + (h - tl) / 2, w - off - 0.05, tl + 0.05,
               [{"runs": runs, "line_spacing": 1.0}], name="row")
         yy += h
     _rect(s, x, yy, w, 0.014, fill=INK, name="rule")
