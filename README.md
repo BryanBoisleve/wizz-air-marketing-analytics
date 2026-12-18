@@ -65,12 +65,3 @@ The notebook also works when run from `notebook/`.
 | Presentation | `outputs/deck/Wizz_Air_Marketing_Analytics.pptx` |
 | Factual readings of the results | `outputs/positioning/READING.md`, `outputs/ai/READING.md`, methods in `outputs/topics/METHOD.md` and `outputs/ai/METHOD.md` |
 | Dashboard previews | `outputs/dashboard/*.jpg` |
-
-## What the team still has to do
-
-- Complete the deck: **names and sections of each team member**.
-- Record the **video of 3 minutes maximum** (postponed by the team).
-- Fill in the **peer evaluations**.
-- **Deploy the dashboard** (shinyapps.io, Posit Connect Cloud or other) if a link is wanted instead of a local run.
-- **Submit on Moodle before 22 December 2026 at 1 pm** (notebook and HTML, dashboard or link, CSV and codebook, deck).
-- Re-read the limits (section "Limits" of the notebook) before the defence: the results are associations observed in self-selected reviews, not causes.
