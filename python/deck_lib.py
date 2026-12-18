@@ -335,7 +335,7 @@ def _rows(s, items, x, y, w, max_h, size=16, icons=None, center=True):
         if icons:
             icon(s, icons[k], x, yy + (h - 0.46) / 2, 0.46)
         else:
-            _rect(s, x, yy + h / 2 - 0.075, 0.15, 0.15, fill=ACCENT, name="marker")
+            _rect(s, x, yy + (h - text_lines(t, "reg", size, w - off, 0.97) * lh(size, 1.22)) / 2 + size * 1.17 / 72 / 2 - 0.075, 0.15, 0.15, fill=ACCENT, name="marker")
         m = re.match(r"^([^:]{3,62}):\s(.*)$", t, re.S)
         runs = ([(m.group(1) + ":", {"size": size, "bold": True, "color": INK}), (" " + m.group(2), {"size": size, "color": INK})]
                 if m else [(t, {"size": size, "color": INK})])
