@@ -153,7 +153,7 @@ title_slide(prs, "MARKETING ANALYTICS  ·  MSC DSBA  ·  ESSEC x CENTRALESUPÉLE
             ["Wizz Air:", "rebuilding the", "[[brand after Covid]]"],
             "Analysis of " + nb(len(eco)) + " passenger reviews: positioning, satisfaction drivers and a monitoring dashboard",
             ["Bryan Boislève  ·  Mizaan-Abbas Katchera  ·  Alfred Lévèque de Vilmorin", "Paul-Elie Péraudeau  ·  Julien Rous"],
-            "GROUP PROJECT  ·  DECEMBER 2026  ·  SECTIONS: TO BE ADDED")
+            "GROUP PROJECT  ·  DECEMBER 2026  ·  GROUP P")
 
 # 2 headline numbers
 stat_slide(prs, "Wizz Air sits at the [[bottom of the market]]",
