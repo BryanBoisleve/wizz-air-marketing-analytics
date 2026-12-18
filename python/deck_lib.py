@@ -206,6 +206,8 @@ def content_slide(prs, title, sub=None, source=None, tag=None, notes=None):
         if text_lines(source, "mono", 10, 10.2, 1.0) > 2:
             WARNINGS.append(f"source too long: {source[:50]}")
         _text(s, MX, 6.68, 10.2, 0.46, [{"runs": [(source, {"size": 10, "font": MONO, "color": MUTED})]}], "bottom", name="source")
+    title_bottom = 0.5 + L * lh(size, 1.05) * 0.95
+    s._top = (title_bottom + 0.14 + 0.3 + 0.22) if sub else (title_bottom + 0.35)
     if notes:
         s.notes_slide.notes_text_frame.text = notes
     _META.append((s, "content"))
@@ -214,12 +216,20 @@ def content_slide(prs, title, sub=None, source=None, tag=None, notes=None):
 
 def cream_image(path, outdir="outputs/deck/cream"):
     os.makedirs(outdir, exist_ok=True)
-    out = os.path.join(outdir, hashlib.md5(path.encode()).hexdigest()[:8] + "_" + os.path.splitext(os.path.basename(path))[0] + ".png")
+    out = os.path.join(outdir, hashlib.md5((path + "v2crop").encode()).hexdigest()[:8] + "_" + os.path.splitext(os.path.basename(path))[0] + ".png")
     if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(path):
         return out
     im = Image.open(path).convert("RGBA")
     bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
-    ImageChops.multiply(bg.convert("RGB"), Image.new("RGB", im.size, (255, 248, 232))).save(out)
+    rgb_im = bg.convert("RGB")
+    # bounding box of everything that is not white, plus a small padding
+    diff = ImageChops.difference(rgb_im, Image.new("RGB", rgb_im.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 14 else 0)
+    box = diff.getbbox()
+    if box:
+        pad = int(0.012 * max(rgb_im.size))
+        box = (max(box[0] - pad, 0), max(box[1] - pad, 0), min(box[2] + pad, rgb_im.size[0]), min(box[3] + pad, rgb_im.size[1]))
+        rgb_im = rgb_im.crop(box)
+    ImageChops.multiply(rgb_im, Image.new("RGB", rgb_im.size, (255, 248, 232))).save(out)
     return out
 
 
@@ -236,11 +246,12 @@ def _place(s, path, x, y, w, h, framed):
 
 def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=None, notes=None, framed=False):
     s = content_slide(prs, title, sub, source, tag, notes)
-    iw = 8.35 if takeaway else CW
-    _place(s, image if framed else cream_image(image), MX, TOP, iw, BOTTOM - TOP, framed)
+    top = s._top
+    iw = 8.55 if takeaway else CW
+    _place(s, image if framed else cream_image(image), MX, top, iw, BOTTOM - top, framed)
     if takeaway:
-        px, pw, ph = MX + iw + 0.3, CW - iw - 0.3, BOTTOM - TOP
-        _rect(s, px, TOP, pw, ph, line=INK, line_w=1.5, name="takeaway panel")
+        px, pw, ph = MX + iw + 0.3, CW - iw - 0.3, BOTTOM - top
+        _rect(s, px, top, pw, ph, line=INK, line_w=1.5, name="takeaway panel")
         inner = pw - 0.4
         size = 14
         need = lh(10, 1.3) + 0.12 + sum(text_lines(t, "reg", size, inner) * lh(size, 1.2) + 0.1 for t in takeaway)
@@ -249,7 +260,7 @@ def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=Non
         paras = [{"runs": [("THE TAKEAWAY", {"size": 10, "font": MONO, "color": ACCENT})], "space_after": 8}]
         for i, t in enumerate(takeaway):
             paras.append({"runs": [(t, {"size": size, "bold": i == 0, "color": INK})], "space_after": 7})
-        _text(s, px + 0.2, TOP + 0.2, inner, ph - 0.4, paras, name="takeaway")
+        _text(s, px + 0.2, top + 0.2, inner, ph - 0.4, paras, name="takeaway")
     return s
 
 
@@ -279,7 +290,7 @@ def _rows(s, items, x, y, w, max_h, size=16):
 
 def bullets_slide(prs, title, items, sub=None, source=None, tag=None, notes=None, size=16):
     s = content_slide(prs, title, sub, source, tag, notes)
-    _rows(s, items, MX, TOP, CW, BOTTOM - TOP - 0.05, size)
+    _rows(s, items, MX, s._top, CW, BOTTOM - s._top - 0.05, size)
     return s
 
 
@@ -289,8 +300,8 @@ def statement_slide(prs, title, statement, items, sub=None, source=None, tag=Non
     while text_lines(statement, "bold", size, CW) > 3 and size > 20:
         size -= 1
     L = text_lines(statement, "bold", size, CW)
-    _text(s, MX, TOP, CW, L * lh(size, 1.12), [{"runs": _marked(statement, size, True), "line_spacing": 1.0}], name="statement")
-    y0 = TOP + L * lh(size, 1.12) + 0.3
+    _text(s, MX, s._top, CW, L * lh(size, 1.12), [{"runs": _marked(statement, size, True), "line_spacing": 1.0}], name="statement")
+    y0 = s._top + L * lh(size, 1.12) + 0.3
     _rows(s, items, MX, y0, CW, BOTTOM - y0 - 0.05, 15)
     return s
 
@@ -326,10 +337,10 @@ def _cell_border(cell, side, color, width_pt):
 def table_slide(prs, title, header, rows, col_widths=None, sub=None, source=None, tag=None, notes=None, size=14):
     s = content_slide(prs, title, sub, source, tag, notes)
     n = len(rows) + 1
-    avail = BOTTOM - TOP
+    avail = BOTTOM - s._top
     rh = min(0.62, (avail - 0.12) / n)
     fs = min(18, size + 2) if (n <= 7 and rh >= 0.55) else (size if rh >= 0.42 else (12 if rh >= 0.3 else 11))
-    gf = s.shapes.add_table(n, len(header), Inches(MX), Inches(TOP), Inches(CW), Inches(rh * n))
+    gf = s.shapes.add_table(n, len(header), Inches(MX), Inches(s._top), Inches(CW), Inches(rh * n))
     gf.name = "table"
     tbl = gf.table
     tblPr = gf._element.graphic.graphicData.tbl.tblPr
