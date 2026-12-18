@@ -1,188 +1,379 @@
-"""Layout library for the deck (python-pptx), 16:9 format.
-Style: white background, magenta accent (Wizz Air focal), blue (low-cost), grey (network), charcoal text.
-Rules: one message per slide, title = conclusion, sources in the footer, no emoji.
+"""Layout library for the deck (python-pptx), 16:9.
+Design language: cream paper background, heavy black titles with one phrase in the accent colour ([[...]] markers),
+small monospace captions, outlined panels, a grid of small squares as the graphic motif, and a segmented progress bar.
+Accent = Wizz Air magenta, the same colour used for Wizz Air in every figure.
 """
+import hashlib, os, re
 from pptx import Presentation
-from pptx.util import Inches, Pt, Emu
+from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
-from PIL import Image
+from pptx.oxml.ns import qn
+from lxml import etree
+from PIL import Image, ImageChops, ImageFont
 
-W, H = Inches(13.333), Inches(7.5)
-INK = RGBColor(0x1F, 0x24, 0x2D)
-MUTED = RGBColor(0x5B, 0x63, 0x70)
-LIGHT = RGBColor(0xF3, 0xF4, 0xF7)
-ACCENT = RGBColor(0xC6, 0x00, 0x7E)   # Wizz Air (focal)
-BLUE = RGBColor(0x2A, 0x6F, 0x97)     # low-cost
-GREY = RGBColor(0x8A, 0x8F, 0x98)     # network
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-FONT = "Calibri"
-MARGIN = Inches(0.6)
+SW, SH = 13.333, 7.5
+MX = 0.6
+CW = SW - 2 * MX
+CREAM, INK, ACCENT, MUTED = "FFF8E8", "141414", "C6007E", "5E584B"
+RULE, PINK, BLUE, GREY = "DDD6C2", "F5CFE5", "2A6F97", "8A8F98"
+HEAD, BLACK, MONO = "Arial", "Arial Black", "Courier New"
+TOP, BOTTOM = 1.95, 6.6           # content area of a content slide (inches)
+
+_SUPP = "/System/Library/Fonts/Supplemental/"
+_FP = {"reg": _SUPP + "Arial.ttf", "bold": _SUPP + "Arial Bold.ttf", "black": _SUPP + "Arial Black.ttf", "mono": _SUPP + "Courier New.ttf"}
+_cache = {}
+_META = []          # (slide, kind) for the footer pass
+WARNINGS = []
+
+
+def rgb(h):
+    return RGBColor.from_string(h)
+
+
+def _font(kind, size):
+    key = (kind, size)
+    if key not in _cache:
+        _cache[key] = ImageFont.truetype(_FP[kind], int(size * 10))
+    return _cache[key]
+
+
+def plain(text):
+    return text.replace("[[", "").replace("]]", "")
+
+
+def text_lines(text, kind, size, width_in, safety=0.93):
+    wpt, f, n = width_in * 72 * safety, _font(kind, size), 0
+    for para in plain(text).split("\n"):
+        cur, k = "", 1
+        for w in para.split(" "):
+            t = (cur + " " + w).strip()
+            if f.getlength(t) / 10 <= wpt:
+                cur = t
+            else:
+                k += 1; cur = w
+        n += k
+    return n
+
+
+def lh(size, spacing=1.2):
+    return size * spacing / 72
 
 
 def new_deck():
+    _META.clear(); WARNINGS.clear()
     prs = Presentation()
-    prs.slide_width, prs.slide_height = W, H
+    prs.slide_width, prs.slide_height = Inches(SW), Inches(SH)
     return prs
 
 
-def _blank(prs):
-    return prs.slides.add_slide(prs.slide_layouts[6])
+def _new(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    s.background.fill.solid()
+    s.background.fill.fore_color.rgb = rgb(CREAM)
+    return s
 
 
-def _text(slide, x, y, w, h, text, size=18, bold=False, color=INK, align=PP_ALIGN.LEFT,
-          anchor=MSO_ANCHOR.TOP, line_spacing=1.1):
-    tb = slide.shapes.add_textbox(x, y, w, h)
+def _rect(s, x, y, w, h, fill=None, line=None, line_w=1.0, name=None):
+    sh = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    if fill:
+        sh.fill.solid(); sh.fill.fore_color.rgb = rgb(fill)
+    else:
+        sh.fill.background()
+    if line:
+        sh.line.color.rgb = rgb(line); sh.line.width = Pt(line_w)
+    else:
+        sh.line.fill.background()
+    sh.shadow.inherit = False
+    if name:
+        sh.name = name
+    return sh
+
+
+def _marked(text, size, bold, color=INK, font=HEAD, accent=ACCENT):
+    """Split [[accent]] markers into runs."""
+    out = []
+    for i, part in enumerate(re.split(r"\[\[|\]\]", text)):
+        if part:
+            out.append((part, {"size": size, "bold": bold, "color": accent if i % 2 else color, "font": font}))
+    return out
+
+
+def _text(s, x, y, w, h, paras, anchor="top", name=None):
+    tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = tb.text_frame
     tf.word_wrap = True
-    tf.vertical_anchor = anchor
-    tf.margin_left = tf.margin_right = Inches(0.02)
-    lines = text if isinstance(text, list) else [text]
-    for i, line in enumerate(lines):
-        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.alignment = align
-        p.line_spacing = line_spacing
-        r = p.add_run()
-        r.text = line
-        r.font.size = Pt(size)
-        r.font.bold = bold
-        r.font.color.rgb = color
-        r.font.name = FONT
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = {"top": MSO_ANCHOR.TOP, "middle": MSO_ANCHOR.MIDDLE, "bottom": MSO_ANCHOR.BOTTOM}[anchor]
+    for i, p in enumerate(paras):
+        para = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        para.alignment = p.get("align", PP_ALIGN.LEFT)
+        if "space_after" in p:
+            para.space_after = Pt(p["space_after"])
+        if "line_spacing" in p:
+            para.line_spacing = p["line_spacing"]
+        for t, o in p["runs"]:
+            r = para.add_run(); r.text = t
+            f = r.font; f.name = o.get("font", HEAD); f.size = Pt(o.get("size", 14))
+            f.bold = o.get("bold", False); f.color.rgb = rgb(o.get("color", INK))
+    if name:
+        tb.name = name
     return tb
 
 
-def _footer(slide, n, source=None):
-    if source:
-        _text(slide, MARGIN, Inches(7.0), Inches(10.8), Inches(0.35), "Source: " + source, 10, color=MUTED)
-    _text(slide, Inches(12.0), Inches(7.0), Inches(0.8), Inches(0.35), str(n), 10, color=MUTED, align=PP_ALIGN.RIGHT)
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(0.18), H)
-    bar.fill.solid(); bar.fill.fore_color.rgb = ACCENT; bar.line.fill.background()
+def mono(s, x, y, w, text, size=10, color=MUTED, align=PP_ALIGN.LEFT, anchor="top", h=0.3, name=None):
+    return _text(s, x, y, w, h, [{"runs": [(text, {"size": size, "font": MONO, "color": color})], "align": align}], anchor, name)
 
 
-def _title(slide, title, kicker=None):
-    if kicker:
-        _text(slide, MARGIN, Inches(0.35), Inches(12), Inches(0.35), kicker.upper(), 12, True, ACCENT)
-    _text(slide, MARGIN, Inches(0.65), Inches(12.1), Inches(1.1), title, 28, True, INK, anchor=MSO_ANCHOR.TOP)
+# ---------------------------------------------------------------- graphic motifs
+def waffle(s, x, y, size, counts, colors, gap_ratio=0.18):
+    """10 x 10 grid of squares, filled row by row with counts[i] squares of colors[i]."""
+    cell = size / (10 + 9 * gap_ratio); gap = cell * gap_ratio
+    seq = [c for cnt, c in zip(counts, colors) for _ in range(cnt)]
+    seq += [colors[-1]] * (100 - len(seq))
+    for i, c in enumerate(seq[:100]):
+        _rect(s, x + (i % 10) * (cell + gap), y + (i // 10) * (cell + gap), cell, cell, fill=c, name=f"waffle {i}")
 
 
-def title_slide(prs, title, subtitle, meta):
-    s = _blank(prs)
-    band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(0.5), H)
-    band.fill.solid(); band.fill.fore_color.rgb = ACCENT; band.line.fill.background()
-    _text(s, Inches(1.1), Inches(2.2), Inches(11), Inches(1.8), title, 42, True, INK)
-    _text(s, Inches(1.1), Inches(4.0), Inches(11), Inches(1.0), subtitle, 22, False, MUTED)
-    _text(s, Inches(1.1), Inches(5.8), Inches(11), Inches(1.0), meta, 14, False, MUTED)
+def stairs(s, x, y_bottom, base_w, rows=7, row_h=0.15, gap=0.035):
+    """Staircase of bars, darkest and longest at the bottom, ending in a few loose squares."""
+    def mix(t):
+        a, b = [int(ACCENT[i:i + 2], 16) for i in (0, 2, 4)], [int(PINK[i:i + 2], 16) for i in (0, 2, 4)]
+        return "".join(f"{round(a[k] + (b[k] - a[k]) * t):02X}" for k in range(3))
+    for i in range(rows):
+        t = i / max(rows - 1, 1)
+        w = base_w * (1 - 0.11 * i)
+        yy = y_bottom - (i + 1) * (row_h + gap)
+        _rect(s, x, yy, w, row_h, fill=mix(t), name=f"stairs {i}")
+        for k in range(1 + (i % 3)):
+            _rect(s, x + w + 0.07 + k * (row_h + 0.07), yy, row_h, row_h, fill=mix(min(t + 0.25, 1)), name=f"stairs px {i}{k}")
+
+
+# ---------------------------------------------------------------- slide types
+def title_slide(prs, kicker, title_lines, subtitle, authors, meta, waffle_counts, waffle_caption, legend):
+    s = _new(prs)
+    mono(s, 0.7, 0.55, 8.0, kicker, 10)
+    paras = []
+    for i, ln in enumerate(title_lines):
+        paras.append({"runs": _marked(ln, 42, False, font=BLACK), "line_spacing": 0.92})
+    _text(s, 0.7, 1.15, 7.7, 2.2, paras, name="title")
+    _text(s, 0.7, 3.6, 7.2, 0.8, [{"runs": [(subtitle, {"size": 16, "color": INK})]}], name="subtitle")
+    _text(s, 0.7, 4.45, 7.6, 0.7, [{"runs": [(a, {"size": 13, "bold": True, "color": INK})], "space_after": 3} for a in authors], name="authors")
+    mono(s, 0.7, 5.3, 7.4, meta, 10)
+    stairs(s, 0.0, 7.3, 6.4)
+    waffle(s, 8.75, 1.2, 3.85, waffle_counts, [ACCENT, GREY, INK])
+    mono(s, 8.75, 5.2, 3.9, waffle_caption, 10, color=INK, h=0.5)
+    for i, (lab, col) in enumerate(legend):
+        _rect(s, 8.75, 5.82 + i * 0.27, 0.13, 0.13, fill=col)
+        mono(s, 9.0, 5.78 + i * 0.27, 3.6, lab, 10)
+    _META.append((s, "title"))
     return s
 
 
-def section_slide(prs, n, title, subtitle=""):
-    s = _blank(prs)
-    _text(s, Inches(1.1), Inches(2.6), Inches(11), Inches(1.4), title, 38, True, INK)
+def section_slide(prs, label, title, subtitle=""):
+    s = _new(prs)
+    mono(s, 0.7, 0.55, 6.0, label, 10)
+    _text(s, 0.7, 2.0, 11.0, 1.6, [{"runs": _marked(title, 54, False, font=BLACK), "line_spacing": 0.92}], name="title")
     if subtitle:
-        _text(s, Inches(1.1), Inches(4.0), Inches(11), Inches(1.0), subtitle, 20, False, MUTED)
-    _footer(s, n)
+        _text(s, 0.7, 3.6, 9.0, 0.8, [{"runs": [(subtitle, {"size": 18, "color": MUTED})]}])
+    stairs(s, 0.0, 7.1, 7.5)
+    _META.append((s, "section"))
     return s
 
 
-def bullets_slide(prs, n, title, bullets, kicker=None, source=None, size=20, notes=None):
-    s = _blank(prs)
-    _title(s, title, kicker)
-    tb = s.shapes.add_textbox(MARGIN, Inches(1.95), Inches(12.0), Inches(4.8))
-    tf = tb.text_frame; tf.word_wrap = True
-    for i, b in enumerate(bullets):
-        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        sub = b.startswith("  ")
-        p.level = 1 if sub else 0
-        p.space_after = Pt(9)
-        r = p.add_run(); r.text = ("- " if sub else "") + b.strip()
-        r.font.size = Pt(size - 3 if sub else size); r.font.name = FONT
-        r.font.color.rgb = MUTED if sub else INK
-    _footer(s, n, source)
-    if notes: s.notes_slide.notes_text_frame.text = notes
+def content_slide(prs, title, sub=None, source=None, tag=None, notes=None):
+    s = _new(prs)
+    size = 30
+    L = text_lines(title, "bold", size, CW, 0.985)
+    if L == 1 and _font("bold", size).getlength(plain(title)) / 10 > 0.9 * CW * 72:
+        size = 28
+    if L > 2:
+        size = 26; L = text_lines(title, "bold", size, CW, 0.985)
+    if L > 2:
+        WARNINGS.append(f"title too long ({L} lines): {plain(title)[:60]}")
+    _text(s, MX, 0.5, CW, L * lh(size, 1.05), [{"runs": _marked(title, size, True), "line_spacing": 0.95}], name="title")
+    if tag:
+        mono(s, MX, 0.2, CW, tag.upper(), 10, align=PP_ALIGN.LEFT, h=0.25, name="tag")
+    if sub:
+        if text_lines(sub, "reg", 14, CW) > 1:
+            WARNINGS.append(f"subtitle wraps: {sub[:60]}")
+        _text(s, MX, 0.5 + L * lh(size, 1.05) * 0.95 + 0.14, CW, 0.3, [{"runs": [(sub, {"size": 14, "color": MUTED})]}], name="subtitle")
+    if source:
+        if text_lines(source, "mono", 10, 10.2, 1.0) > 2:
+            WARNINGS.append(f"source too long: {source[:50]}")
+        _text(s, MX, 6.68, 10.2, 0.46, [{"runs": [(source, {"size": 10, "font": MONO, "color": MUTED})]}], "bottom", name="source")
+    if notes:
+        s.notes_slide.notes_text_frame.text = notes
+    _META.append((s, "content"))
     return s
 
 
-def _fit_image(slide, path, x, y, max_w, max_h):
-    with Image.open(path) as im:
-        iw, ih = im.size
-    ratio = min(max_w / iw, max_h / ih)
-    w, h = int(iw * ratio), int(ih * ratio)
-    slide.shapes.add_picture(path, x + int((max_w - w) / 2), y + int((max_h - h) / 2), w, h)
+def cream_image(path, outdir="outputs/deck/cream"):
+    os.makedirs(outdir, exist_ok=True)
+    out = os.path.join(outdir, hashlib.md5(path.encode()).hexdigest()[:8] + "_" + os.path.splitext(os.path.basename(path))[0] + ".png")
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(path):
+        return out
+    im = Image.open(path).convert("RGBA")
+    bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
+    ImageChops.multiply(bg.convert("RGB"), Image.new("RGB", im.size, (255, 248, 232))).save(out)
+    return out
 
 
-def image_slide(prs, n, title, image, takeaway=None, kicker=None, source=None, notes=None):
-    """Figure on the left (full width without takeaway), key message on the right."""
-    s = _blank(prs)
-    _title(s, title, kicker)
+def _place(s, path, x, y, w, h, framed):
+    iw, ih = Image.open(path).size
+    r = min(w / iw, h / ih)
+    pw, ph = iw * r, ih * r
+    px, py = x + (w - pw) / 2, y + (h - ph) / 2
+    s.shapes.add_picture(path, Inches(px), Inches(py), Inches(pw), Inches(ph))
+    if framed:
+        _rect(s, px, py, pw, ph, line=INK, line_w=1.5, name="frame")
+
+
+def image_slide(prs, title, image, takeaway=None, sub=None, source=None, tag=None, notes=None, framed=False):
+    s = content_slide(prs, title, sub, source, tag, notes)
+    iw = 8.35 if takeaway else CW
+    _place(s, image if framed else cream_image(image), MX, TOP, iw, BOTTOM - TOP, framed)
     if takeaway:
-        _fit_image(s, image, MARGIN, Inches(1.85), Inches(8.1), Inches(5.0))
-        box = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(9.0), Inches(1.95), Inches(3.75), Inches(4.7))
-        box.fill.solid(); box.fill.fore_color.rgb = LIGHT; box.line.fill.background()
-        lines = takeaway if isinstance(takeaway, list) else [takeaway]
-        _text(s, Inches(9.2), Inches(2.1), Inches(3.4), Inches(4.4), lines, 16, False, INK, line_spacing=1.15)
-    else:
-        _fit_image(s, image, MARGIN, Inches(1.85), Inches(12.1), Inches(5.0))
-    _footer(s, n, source)
-    if notes: s.notes_slide.notes_text_frame.text = notes
+        px, pw, ph = MX + iw + 0.3, CW - iw - 0.3, BOTTOM - TOP
+        _rect(s, px, TOP, pw, ph, line=INK, line_w=1.5, name="takeaway panel")
+        inner = pw - 0.4
+        size = 14
+        need = lh(10, 1.3) + 0.12 + sum(text_lines(t, "reg", size, inner) * lh(size, 1.2) + 0.1 for t in takeaway)
+        if need > ph - 0.4:
+            WARNINGS.append(f"takeaway panel too tall ({need:.2f} in for {ph - 0.4:.2f}): {title[:50]}")
+        paras = [{"runs": [("THE TAKEAWAY", {"size": 10, "font": MONO, "color": ACCENT})], "space_after": 8}]
+        for i, t in enumerate(takeaway):
+            paras.append({"runs": [(t, {"size": size, "bold": i == 0, "color": INK})], "space_after": 7})
+        _text(s, px + 0.2, TOP + 0.2, inner, ph - 0.4, paras, name="takeaway")
     return s
 
 
-def table_slide(prs, n, title, header, rows, kicker=None, source=None, col_widths=None, size=14, notes=None):
-    s = _blank(prs)
-    _title(s, title, kicker)
-    nrows, ncols = len(rows) + 1, len(header)
-    rh = min(0.45, 4.85 / nrows)             # hauteur de ligne : tient dans la diapositive
-    if nrows > 9: size = min(size, 12)
-    gt = s.shapes.add_table(nrows, ncols, MARGIN, Inches(1.95), Inches(12.1), Inches(rh * nrows)).table
-    for ri in range(nrows): gt.rows[ri].height = Inches(rh)
-    for j, h in enumerate(header):
-        c = gt.cell(0, j); c.text = str(h)
-        c.fill.solid(); c.fill.fore_color.rgb = INK
-        for p in c.text_frame.paragraphs:
-            for r in p.runs: r.font.size = Pt(size); r.font.bold = True; r.font.color.rgb = WHITE; r.font.name = FONT
-    for i, row in enumerate(rows, start=1):
-        for j, v in enumerate(row):
-            c = gt.cell(i, j); c.text = str(v)
-            c.fill.solid(); c.fill.fore_color.rgb = LIGHT if i % 2 == 0 else WHITE
-            for p in c.text_frame.paragraphs:
-                for r in p.runs:
-                    r.font.size = Pt(size); r.font.name = FONT; r.font.color.rgb = INK
-                    r.font.bold = (str(row[0]).startswith("Wizz"))
-    if col_widths:
-        for j, w in enumerate(col_widths): gt.columns[j].width = Inches(w)
-    _footer(s, n, source)
-    if notes: s.notes_slide.notes_text_frame.text = notes
+def _rows(s, items, x, y, w, max_h, size=16):
+    """Rows separated by rules, each with a small accent square; bold lead-in before the first colon."""
+    def height(sz):
+        return [text_lines(t, "reg", sz, w - 0.55, 0.97) * lh(sz, 1.22) + 0.34 for t in items]
+    while True:
+        hs = height(size)
+        if sum(hs) <= max_h or size <= 14:
+            break
+        size -= 1
+    if sum(hs) > max_h:
+        WARNINGS.append(f"rows too tall ({sum(hs):.2f} in for {max_h:.2f}): {items[0][:40]}")
+    yy = y
+    for t, h in zip(items, hs):
+        _rect(s, x, yy, w, 0.014, fill=INK, name="rule")
+        _rect(s, x, yy + 0.2, 0.15, 0.15, fill=ACCENT, name="marker")
+        m = re.match(r"^([^:]{3,62}):\s(.*)$", t, re.S)
+        runs = ([(m.group(1) + ":", {"size": size, "bold": True, "color": INK}), (" " + m.group(2), {"size": size, "color": INK})]
+                if m else [(t, {"size": size, "color": INK})])
+        _text(s, x + 0.5, yy + 0.16, w - 0.55, h - 0.2, [{"runs": runs, "line_spacing": 1.0}], name="row")
+        yy += h
+    _rect(s, x, yy, w, 0.014, fill=INK, name="rule")
+    return yy
+
+
+def bullets_slide(prs, title, items, sub=None, source=None, tag=None, notes=None, size=16):
+    s = content_slide(prs, title, sub, source, tag, notes)
+    _rows(s, items, MX, TOP, CW, BOTTOM - TOP - 0.05, size)
     return s
 
 
-def stat_slide(prs, n, title, stats, kicker=None, source=None, notes=None):
-    """stats = [(value, label)], up to 4 big numbers."""
-    s = _blank(prs)
-    _title(s, title, kicker)
-    k = len(stats); w = 12.1 / k
+def statement_slide(prs, title, statement, items, sub=None, source=None, tag=None, notes=None):
+    s = content_slide(prs, title, sub, source, tag, notes)
+    size = 26
+    while text_lines(statement, "bold", size, CW) > 3 and size > 20:
+        size -= 1
+    L = text_lines(statement, "bold", size, CW)
+    _text(s, MX, TOP, CW, L * lh(size, 1.12), [{"runs": _marked(statement, size, True), "line_spacing": 1.0}], name="statement")
+    y0 = TOP + L * lh(size, 1.12) + 0.3
+    _rows(s, items, MX, y0, CW, BOTTOM - y0 - 0.05, 15)
+    return s
+
+
+def stat_slide(prs, title, stats, sub=None, source=None, tag=None, notes=None):
+    s = content_slide(prs, title, sub, source, tag, notes)
+    k = len(stats); gap = 0.35; cw = (CW - gap * (k - 1)) / k
+    nsize = 46 if max(len(v) for v, _ in stats) <= 7 else 36
     for i, (val, lab) in enumerate(stats):
-        x = MARGIN + Inches(w * i)
-        _text(s, x, Inches(2.6), Inches(w - 0.2), Inches(1.4), val, 54 if len(val) <= 7 else 36, True, ACCENT)
-        _text(s, x, Inches(4.1), Inches(w - 0.3), Inches(1.8), lab, 17, False, INK)
-    _footer(s, n, source)
-    if notes: s.notes_slide.notes_text_frame.text = notes
+        x = MX + i * (cw + gap)
+        _rect(s, x, 2.75, cw, 0.03, fill=INK, name="rule")
+        size = nsize
+        _text(s, x, 3.0, cw, 0.95, [{"runs": [(val, {"size": size, "font": BLACK, "color": ACCENT})]}], "middle", name="stat")
+        if text_lines(lab, "reg", 14, cw) > 5:
+            WARNINGS.append(f"stat label too long: {lab[:40]}")
+        _text(s, x, 4.15, cw, 2.2, [{"runs": [(lab, {"size": 14, "color": INK})], "line_spacing": 1.05}], name="stat label")
     return s
 
 
-def statement_slide(prs, n, title, statement, bullets=None, kicker=None, source=None, notes=None):
-    s = _blank(prs)
-    _title(s, title, kicker)
-    box = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, MARGIN, Inches(1.95), Inches(12.1), Inches(1.6))
-    box.fill.solid(); box.fill.fore_color.rgb = LIGHT; box.line.fill.background()
-    _text(s, Inches(0.85), Inches(2.05), Inches(11.6), Inches(1.4), statement, 22, True, INK, anchor=MSO_ANCHOR.MIDDLE)
-    if bullets:
-        tb = s.shapes.add_textbox(MARGIN, Inches(3.8), Inches(12.0), Inches(3.0))
-        tf = tb.text_frame; tf.word_wrap = True
-        for i, b in enumerate(bullets):
-            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-            p.space_after = Pt(8)
-            r = p.add_run(); r.text = b; r.font.size = Pt(18); r.font.name = FONT; r.font.color.rgb = INK
-    _footer(s, n, source)
-    if notes: s.notes_slide.notes_text_frame.text = notes
+def _cell_border(cell, side, color, width_pt):
+    tcPr = cell._tc.get_or_add_tcPr()
+    for old in tcPr.findall(qn(f"a:{side}")):
+        tcPr.remove(old)
+    ln = etree.SubElement(tcPr, qn(f"a:{side}"), w=str(int(width_pt * 12700)), cap="flat", cmpd="sng", algn="ctr")
+    if color:
+        sf = etree.SubElement(ln, qn("a:solidFill")); etree.SubElement(sf, qn("a:srgbClr"), val=color)
+        etree.SubElement(ln, qn("a:prstDash"), val="solid")
+    else:
+        etree.SubElement(ln, qn("a:noFill"))
+    tcPr.remove(ln); tcPr.insert({"lnL": 0, "lnR": 1, "lnT": 2, "lnB": 3}[side], ln)
+
+
+def table_slide(prs, title, header, rows, col_widths=None, sub=None, source=None, tag=None, notes=None, size=14):
+    s = content_slide(prs, title, sub, source, tag, notes)
+    n = len(rows) + 1
+    avail = BOTTOM - TOP
+    rh = min(0.62, (avail - 0.12) / n)
+    fs = min(18, size + 2) if (n <= 7 and rh >= 0.55) else (size if rh >= 0.42 else (12 if rh >= 0.3 else 11))
+    gf = s.shapes.add_table(n, len(header), Inches(MX), Inches(TOP), Inches(CW), Inches(rh * n))
+    gf.name = "table"
+    tbl = gf.table
+    tblPr = gf._element.graphic.graphicData.tbl.tblPr
+    tblPr.set("firstRow", "0"); tblPr.set("bandRow", "0")
+    sid = tblPr.find(qn("a:tableStyleId"))
+    if sid is None:
+        sid = etree.SubElement(tblPr, qn("a:tableStyleId"))
+    sid.text = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"       # No Style, No Grid
+    if col_widths:
+        tot = sum(col_widths)
+        for j, cwid in enumerate(col_widths):
+            tbl.columns[j].width = Inches(CW * cwid / tot)
+    for i in range(n):
+        tbl.rows[i].height = Inches(rh)
+        for j in range(len(header)):
+            cell = tbl.cell(i, j)
+            cell.margin_left = Inches(0.05 if j == 0 else 0.1); cell.margin_right = Inches(0.05)
+            cell.margin_top = cell.margin_bottom = Inches(0.03)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            val = header[j] if i == 0 else rows[i - 1][j]
+            is_w = i > 0 and str(rows[i - 1][0]).startswith("Wizz")
+            tf = cell.text_frame; tf.word_wrap = True
+            p = tf.paragraphs[0]; r = p.add_run(); r.text = str(val)
+            f = r.font
+            if i == 0:
+                f.name, f.size, f.bold, f.color.rgb = MONO, Pt(10), False, rgb(MUTED)
+                r.text = str(val).upper()
+            else:
+                f.name, f.size, f.bold = HEAD, Pt(fs), is_w or j == 0
+                f.color.rgb = rgb(ACCENT if is_w else INK)
+            for side in ("lnL", "lnR", "lnT"):
+                _cell_border(cell, side, None, 0)
+            _cell_border(cell, "lnB", INK if i == 0 else RULE, 1.5 if i == 0 else 0.75)
+            if is_w:
+                cell.fill.solid(); cell.fill.fore_color.rgb = rgb(PINK)
+            else:
+                cell.fill.background()
     return s
+
+
+def finalize(prs):
+    """Footer pass once the slide count is known: segmented progress bar and page number."""
+    total = len(_META)
+    gap = 0.03; seg = (CW - gap * (total - 1)) / total
+    for i, (s, kind) in enumerate(_META):
+        if kind == "title":
+            continue
+        for k in range(total):
+            col = INK if k < i else (ACCENT if k == i else RULE)
+            _rect(s, MX + k * (seg + gap), 7.22, seg, 0.06, fill=col, name="progress")
+        mono(s, SW - MX - 1.6, 6.9, 1.6, f"{i + 1:02d} / {total}", 10, align=PP_ALIGN.RIGHT, anchor="bottom", h=0.25, name="page number")

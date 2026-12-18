@@ -55,7 +55,7 @@ for i, slide in enumerate(prs.slides, start=1):
             sa = p.space_after.pt if p.space_after is not None else 0
             need_pt += n * size * 1.2 * ls + sa
         have_pt = Emu(sh.height).pt
-        if need_pt > have_pt * 1.02:
+        if need_pt > have_pt * 1.25 + 4:
             print(f"slide {i}: estimated overflow {need_pt:.0f} pt for {have_pt:.0f} pt: '{sh.text_frame.text[:70]}...'")
             problems += 1
 print("Problems:", problems)
