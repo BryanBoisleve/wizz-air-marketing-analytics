@@ -64,7 +64,7 @@ Also note: time per clip, credits used, number of attempts needed. Five blocks m
 
 - Go (8 or more): repeat for the four other blocks, same pipeline, same style block.
 - No go: film ourselves for real, keep the AI for B-roll, captions and polish.
-- Decide by tonight. The deadline is Monday 22 December, 13:00, and the video still needs editing, captions and a final check.
+- Decide by tonight. The deadline is Tuesday 22 December, 13:00, and the video still needs editing, captions and a final check.
 
 ## 8. Disclosure
 
