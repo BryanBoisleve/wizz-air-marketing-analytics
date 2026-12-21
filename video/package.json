@@ -10,6 +10,11 @@
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",
+    "@remotion/motion-blur": "4.0.550",
+    "@remotion/noise": "4.0.550",
+    "@remotion/paths": "4.0.550",
+    "@remotion/shapes": "4.0.550",
+    "@remotion/transitions": "4.0.550",
     "@types/react": "^19.3.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

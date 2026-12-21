@@ -245,12 +245,14 @@ const SceneKpis: React.FC = () => {
 };
 
 // ---------- Scene 5: caveat, then end card ----------
+// The closing card (names, group, dashboard address, AI note) is switched off on request.
+const SHOW_END_CARD = false;
 const CALM_TOP = 400;
 const CALM_SMALL = SIZE.secondary / SIZE.main;
 
 const CalmLine: React.FC = () => {
   const p = useEnter(T.s5, 'soft');
-  const liftE = useEnter(END, 'snappy');
+  const liftE = SHOW_END_CARD ? useEnter(END, 'snappy') : 0;
   return (
     <div
       style={{
@@ -357,9 +359,11 @@ export const Block5: React.FC = () => {
       <Window from={T.s5 - 8} to={total}>
         <CalmLine />
       </Window>
-      <Window from={END} to={total}>
-        <EndCard />
-      </Window>
+      {SHOW_END_CARD ? (
+        <Window from={END} to={total}>
+          <EndCard />
+        </Window>
+      ) : null}
     </AbsoluteFill>
   );
 };
