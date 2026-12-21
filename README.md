@@ -8,14 +8,16 @@ The goal is to answer three expectations of the CEO and the CMO: (1) a market ma
 
 ```
 config/        airlines.csv: the 13 airlines, their crawl identifier and their group
-R/             01_crawl.R, 02_clean.R, 03_positioning.R, 04_topics.R, 07_recommendation_inputs.R
+R/             01_crawl.R, 02_clean.R, 03_positioning.R, 04_topics.R, 07_recommendation_inputs.R, 08_make_deploy_bundle.R
 python/        05_ai_layer.py (AI layer), 06_build_deck.py (deck), deck_lib.py, check_deck_layout.py
 data/raw/      raw crawl CSVs, one per airline (not versioned, see .gitignore)
 data/clean/    reviews.csv (cleaned reviews) and CODEBOOK.md
 outputs/       one folder per step: clean, positioning, topics, ai, recommendation, dashboard, deck
 app/           Shiny dashboard (app.R, README.md)
+deploy/        bundle published on shinyapps.io (built by R/08_make_deploy_bundle.R, do not edit by hand)
+video/         case video (Remotion): scenes, voice-over audio, timing.json
 notebook/      Wizz_Air_Analyse.Rmd and its rendered version Wizz_Air_Analyse.html
-tests/         fake data to test the dashboard
+tests/         fake data and tests of the dashboard (test_server.R: every output, three periods)
 docs/          BRIEF, DATA_CONTRACT, OUTPUT_CONTRACT, ASSUMPTIONS, AGENTS
 ```
 
@@ -43,8 +45,9 @@ The results are already in `data/clean/` and `outputs/`: there is no need to rep
 | 7. Deck | `.venv/bin/python python/06_build_deck.py` | a few seconds | `outputs/deck/Wizz_Air_Marketing_Analytics.pptx` |
 | 8. Dashboard | `Rscript -e 'shiny::runApp("app")'` | | local application |
 
-Live dashboard: https://bryan-boisleve.shinyapps.io/wizz-air-review-monitor/ (deployed from `deploy/`; redeploy with `rsconnect::deployApp("deploy")`).
 | 9. Notebook | see below | about 15 seconds | `notebook/Wizz_Air_Analyse.html` |
+
+**Live dashboard:** https://bryan-boisleve.shinyapps.io/wizz-air-review-monitor/. It is published from `deploy/`: rebuild the bundle with `Rscript R/08_make_deploy_bundle.R`, then redeploy with `rsconnect::deployApp("deploy")`.
 
 Notes: step 1 never re-crawls an airline whose CSV already exists in `data/raw/` (delete the file to force it). Step 4 accepts `TOPICS_USE_CACHE=1` to reuse the `searchK` result. Step 5 resumes where it stopped thanks to the cache. Steps 3 and 4 must be replayed after any change to `data/clean/reviews.csv`, before reloading the dashboard.
 

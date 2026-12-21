@@ -1,7 +1,7 @@
 # Wizz Air case video: script (max 3 minutes)
 
 Requirement (Prof. Kübler, session 6): a video of 3 minutes maximum that summarises the case in this order: Problem, Analytics, Findings, Implications.
-Language: English, like the deck. Target length: 2 min 50 s at a calm pace (about 140 words per minute). Spoken text: 341 words.
+Language: English, like the deck. Target length: under 3 min. Final V2 video: about 2 min 35 (cloned voices). Spoken text: 378 words.
 Speakers are suggested in the order of the title slide; swap freely, each block is independent.
 
 All figures come from the deck (post-Covid = flights from July 2021, Economy class).
@@ -41,7 +41,7 @@ All figures come from the deck (post-Covid = flights from July 2021, Economy cla
 
 > The picture is clear.
 > Since mid-2021, Wizz Air averages 1.9 out of 10, against 3.5 for competing low-cost airlines.
-> Eighty-nine percent of its reviews are dissatisfied, and it ranks eleventh out of thirteen.
+> Eighty-nine percent of its reviews are dissatisfied, and it ranks eleventh out of thirteen on satisfied reviews.
 > The whole market lost points after Covid, but Wizz Air was already near the bottom.
 
 (about 55 words)
@@ -52,7 +52,7 @@ All figures come from the deck (post-Covid = flights from July 2021, Economy cla
 
 > The topic model shows why.
 > Cancellations, refunds and customer service make up thirty-one percent of Wizz Air review content: nine points more than at competitors, and double the share before Covid.
-> Strikes and weather appear in only about one percent of reviews, so the causes are mostly internal.
+> Strikes and weather each appear in only about one percent of reviews, so the causes are mostly internal.
 > We turned this into a live dashboard with six tabs and a what-if simulation, so the team can track it every month.
 
 (about 70 words)
@@ -80,14 +80,14 @@ All figures come from the deck (post-Covid = flights from July 2021, Economy cla
 
 | Block | Words | At 140 wpm |
 |---|---|---|
-| 1 Problem | 60 | 26 s |
-| 2 Analytics | 84 | 36 s |
-| 3 Findings 1 | 48 | 21 s |
-| 4 Findings 2 | 70 | 30 s |
-| 5 Implications | 79 | 34 s |
-| Spoken total | **341** | **2 min 27** |
-| Pauses between speakers and end card | | about 20 s |
-| **Total** | | **about 2 min 50** |
+| 1 Problem | 60 | 24 s (measured) |
+| 2 Analytics | 94 | 36 s (measured) |
+| 3 Findings 1 | 51 | 20 s (measured) |
+| 4 Findings 2 | 71 | 25 s (measured) |
+| 5 Implications | 102 | 39 s (measured) |
+| Spoken total | **378** | **about 2 min 24** |
+| Pauses between blocks (4 x 1.4 s) and lead-in | | about 8 s |
+| **Total** | | **about 2 min 32 to 2 min 35** |
 
 If the final cut is over 3:00, drop the sentence "The whole market lost points..." and the sentence on strikes and weather first.
 
@@ -113,4 +113,6 @@ Add the caption "AI-generated footage" on screen (small, bottom corner) or in th
 
 ## Revision of 21 December (V2 feedback)
 
-Blocks 2 and 5 were rewritten to sound spoken rather than read (connecting phrases instead of lists). New voice-over length: about 2 min 42 with the pauses between blocks.
+Blocks 2 and 5 were rewritten to sound spoken rather than read (connecting phrases instead of lists). New voice-over length: about 2 min 32 with the pauses between blocks (cloned voices of the five members).
+
+Revision of 21 December (audit): block 3 now says the rank is "on satisfied reviews" (11th of 13 on the share of satisfied reviews, 12th on the mean), and block 4 says strikes and weather "each" appear in about one percent of reviews.

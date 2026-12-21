@@ -1,4 +1,4 @@
-// Spoken text, sentence by sentence (docs/VIDEO_SCRIPT.md). Used for subtitles.
+// Spoken text, sentence by sentence (docs/VIDEO_SCRIPT.md). Used by the V1 scenes only (V2 has no subtitles).
 // Sentence timing is proportional to character count inside the block.
 export const SCRIPT: Record<number, string[]> = {
   1: [
@@ -20,13 +20,13 @@ export const SCRIPT: Record<number, string[]> = {
   3: [
     'The picture is clear.',
     'Since mid-2021, Wizz Air averages 1.9 out of 10, against 3.5 for competing low-cost airlines.',
-    'Eighty-nine percent of its reviews are dissatisfied, and it ranks eleventh out of thirteen.',
+    'Eighty-nine percent of its reviews are dissatisfied, and it ranks eleventh out of thirteen on satisfied reviews.',
     'The whole market lost points after Covid, but Wizz Air was already near the bottom.',
   ],
   4: [
     'The topic model shows why.',
     'Cancellations, refunds and customer service make up thirty-one percent of Wizz Air review content: nine points more than at competitors, and double the share before Covid.',
-    'Strikes and weather appear in only about one percent of reviews, so the causes are mostly internal.',
+    'Strikes and weather each appear in only about one percent of reviews, so the causes are mostly internal.',
     'We turned this into a live dashboard with six tabs and a what-if simulation, so the team can track it every month.',
   ],
   5: [

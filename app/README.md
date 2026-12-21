@@ -34,3 +34,8 @@ To test a missing file, delete for example `tests/fake/outputs/topics/topic_driv
 - Tabs: Market overview, Positioning, Topics and drivers, Head-to-head, Simulation, Notes for users.
 - Definitions: satisfied = rating of 7 or more; dissatisfied = rating of 4 or less (constants `SAT_MIN` and `INSAT_MAX` at the top of `app.R`).
 - Simulation: predicted rating = current average rating + sum (coefficient x share change), based on `outputs/topics/topic_drivers.csv`. This is an association, not causation.
+
+## Publishing and tests
+
+- The online version (https://bryan-boisleve.shinyapps.io/wizz-air-review-monitor/) is published from the `deploy/` folder at the project root. Rebuild it with `Rscript R/08_make_deploy_bundle.R`, then `rsconnect::deployApp("deploy")`.
+- `Rscript tests/test_server.R` renders every output for the three periods (99 checks).
