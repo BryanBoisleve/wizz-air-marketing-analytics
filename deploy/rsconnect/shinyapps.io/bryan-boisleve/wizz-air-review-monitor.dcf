@@ -6,6 +6,6 @@ server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 18660770
 appGuid:
-bundleId: 12965688
+bundleId: 12974355
 url: https://bryan-boisleve.shinyapps.io/wizz-air-review-monitor/
 version: 1

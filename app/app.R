@@ -208,8 +208,7 @@ ui <- page_navbar(
         value_box("Change", textOutput("sim_delta"), theme = "secondary", height = "110px")),
       card(card_header("Contribution of each topic to the rating change"), plotlyOutput("sim_plot", height = "380px"),
            uiOutput("sim_caveats")))),
-  nav_panel("Notes for users", uiOutput("t5")),
-  footer = div(class = "text-muted small text-center py-3", "Data: course replica site, reviews from March 2023. Decision-support tool, to be read with the limitations listed in the Notes for users tab.")
+  nav_panel("Notes for users", uiOutput("t5"))
 )
 
 # ---- Server -----------------------------------------------------------------------------
