@@ -1,0 +1,19 @@
+{
+  "name": "wizz-air-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "3-minute motion design video for the Wizz Air case (Remotion).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts",
+    "render": "remotion render src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.1.2"
+  }
+}
