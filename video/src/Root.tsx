@@ -2,7 +2,7 @@ import React from 'react';
 import {Audio, Composition, Sequence, staticFile} from 'remotion';
 import {FPS, H, W} from './tokens';
 import {blocks, blockFrames, blockStart, totalFrames} from './timing';
-import {Stage, Subtitles} from './components';
+import {Stage} from './components';
 import {Block1} from './scenes/Block1';
 import {Block2} from './scenes/Block2';
 import {Block3} from './scenes/Block3';
@@ -18,7 +18,6 @@ const BlockView: React.FC<{id: number}> = ({id}) => {
   return (
     <Stage>
       <Scene />
-      <Subtitles block={id} />
       {audio ? <Audio src={staticFile(`audio/${audio}`)} startFrom={0} /> : null}
     </Stage>
   );

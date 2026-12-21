@@ -418,19 +418,14 @@ const Split: React.FC = () => {
 
 // ---------------------------------------------------------------- dashboard
 const BR_X = MARGIN_X;
-const BR_Y = 56;
-const BR_W = 1160;
+const BR_Y = 150;
+const BR_W = W - 2 * MARGIN_X;
 const BAR_H = 72;
-const IMG_H = Math.round((BR_W * 1504) / 2400);
+const INNER_H = 560;
 const TABS = ['Market overview', 'Positioning', 'Topics and drivers', 'Head-to-head', 'Simulation', 'Notes for users'];
 
 const Dashboard: React.FC = () => {
-  const frame = useCurrentFrame();
   const enter = useEnter(S_DASH, 'soft');
-  const zoom = interpolate(frame, [S_DASH + 6, END - 20], [1, 1.12], {...CL, easing: EASE.inOut});
-  const ox = interpolate(frame, [S_DASH + 6, END - 20], [30, 55], {...CL, easing: EASE.inOut});
-  const oy = interpolate(frame, [S_DASH + 6, END - 20], [20, 40], {...CL, easing: EASE.inOut});
-  const cross = interpolate(frame, [T(25.2), T(25.2) + 18], [0, 1], {...CL, easing: EASE.inOut});
   return (
     <AbsoluteFill style={{opacity: Math.min(1, enter * 1.4)}}>
       <div
@@ -439,7 +434,7 @@ const Dashboard: React.FC = () => {
           left: BR_X,
           top: BR_Y,
           width: BR_W,
-          height: BAR_H + IMG_H,
+          height: BAR_H + INNER_H,
           borderRadius: 18,
           overflow: 'hidden',
           border: `2px solid ${C.rule}`,
@@ -471,27 +466,19 @@ const Dashboard: React.FC = () => {
             bryan-boisleve.shinyapps.io/wizz-air-review-monitor
           </div>
         </div>
-        <div style={{position: 'relative', width: BR_W, height: IMG_H, overflow: 'hidden', background: C.cream}}>
-          <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: `${ox}% ${oy}%`}}>
-            <Img src={staticFile('img/dashboard_topics.jpg')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-            <Img
-              src={staticFile('img/dashboard_marche.jpg')}
-              style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: cross}}
-            />
+        <div style={{position: 'relative', width: BR_W, height: INNER_H, background: C.cream, padding: '56px 64px'}}>
+          <Reveal delay={T(20.0)}>
+            <div style={{display: 'flex', alignItems: 'baseline', gap: 28}}>
+              <div style={{fontFamily: FONT.black, fontSize: SIZE.title, color: C.ink, lineHeight: 1}}>6 tabs</div>
+              <div style={{fontFamily: FONT.head, fontSize: SIZE.secondary, color: C.muted}}>live dashboard, what-if simulation</div>
+            </div>
+          </Reveal>
+          <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, auto)', justifyContent: 'start', columnGap: 36, rowGap: 36, marginTop: 64}}>
+            {TABS.map((t, i) => (
+              <Chip key={t} label={t} delay={T(20.4) + i * STAGGER} lightAt={T(21.4) + i * 15} />
+            ))}
           </div>
         </div>
-      </div>
-      {/* tab chips */}
-      <div style={{position: 'absolute', left: BR_X + BR_W + 60, top: BR_Y + 40, width: W - MARGIN_X - (BR_X + BR_W + 60)}}>
-        <Reveal delay={T(20.0)}>
-          <div style={{fontFamily: FONT.black, fontSize: SIZE.title, color: C.ink, lineHeight: 1}}>6 tabs</div>
-        </Reveal>
-        <Reveal delay={T(20.0)} index={1}>
-          <div style={{fontFamily: FONT.head, fontSize: SIZE.secondary, color: C.muted, marginTop: 8, marginBottom: 28}}>live dashboard</div>
-        </Reveal>
-        {TABS.map((t, i) => (
-          <Chip key={t} label={t} delay={T(20.4) + i * STAGGER} lightAt={T(21.4) + i * 15} />
-        ))}
       </div>
     </AbsoluteFill>
   );
@@ -503,7 +490,7 @@ const Chip: React.FC<{label: string; delay: number; lightAt: number}> = ({label,
   const pop = useEnter(lightAt, 'pop');
   const bump = frame >= lightAt ? 1 + 0.06 * Math.sin(Math.min(1, pop) * Math.PI) : 1;
   return (
-    <Reveal delay={delay} dy={20} style={{marginBottom: 16}}>
+    <Reveal delay={delay} dy={20}>
       <div
         style={{
           display: 'inline-block',
