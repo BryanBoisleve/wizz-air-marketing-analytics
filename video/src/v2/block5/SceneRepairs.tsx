@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, EASE, FONT, H, SIZE, W} from '../../tokens';
-import {Bg, CamKey, Camera, CL, DotGrid, Letters, Punch, Watermark, prog, useDrift} from '../shared';
+import {Bg, CamKey, Camera, CL, DotGrid, Letters, Punch, prog, useDrift} from '../shared';
 import {useEnter} from '../../components';
 import {Odometer} from './parts';
 import {T} from './t';
@@ -20,12 +20,13 @@ export const OVERVIEW = {y: 1462, s: 0.8};
 
 export const REPAIR_KEYS: CamKey[] = [
   {at: 0, x: W / 2, y: camAt(0), s: 1},
-  {at: T.bar2 - 18, x: W / 2, y: camAt(0), s: 1},
-  {at: T.bar2 - 12, x: W / 2, y: camAt(0) + 22, s: 1}, // anticipation: a small dip before rising
-  {at: T.bar2 + 6, x: W / 2, y: camAt(1), s: 1},
-  {at: T.bar3 - 12, x: W / 2, y: camAt(1), s: 1},
-  {at: T.bar3 - 7, x: W / 2, y: camAt(1) + 22, s: 1},
-  {at: T.bar3 + 10, x: W / 2, y: camAt(2), s: 1},
+  // each repair holds while it is spoken; the camera rises slowly on "Then," and "And finally"
+  {at: T.bar2 - 34, x: W / 2, y: camAt(0), s: 1},
+  {at: T.bar2 - 24, x: W / 2, y: camAt(0) + 22, s: 1}, // anticipation: a small dip before rising
+  {at: T.bar2 + 14, x: W / 2, y: camAt(1), s: 1},
+  {at: T.bar3 - 34, x: W / 2, y: camAt(1), s: 1},
+  {at: T.bar3 - 24, x: W / 2, y: camAt(1) + 22, s: 1},
+  {at: T.bar3 + 14, x: W / 2, y: camAt(2), s: 1},
   {at: T.overview, x: W / 2, y: camAt(2), s: 1},
   {at: T.overview + 30, x: W / 2, y: OVERVIEW.y, s: OVERVIEW.s},
 ];
@@ -34,12 +35,15 @@ export const REPAIR_KEYS: CamKey[] = [
 export const overviewScreen = (wx: number, wy: number) => ({x: W / 2 + (wx - W / 2) * OVERVIEW.s, y: H / 2 + (wy - OVERVIEW.y) * OVERVIEW.s});
 export const NUM_WORLD = {x: 250, y: barTop(0) + BAR_H / 2};
 
-type BarDef = {n: string; bg: string; fg: string; num: string; at: number; wipe: 'collapse' | 'right' | 'diag'};
+// Contrast rule: cream text on magenta and on ink, ink text (magenta key words) on cream.
+type BarDef = {n: string; bg: string; fg: string; num: string; at: number; numAt: number; edge?: boolean; wipe: 'collapse' | 'right' | 'diag'};
 const BARS: BarDef[] = [
-  {n: '1', bg: C.accent, fg: C.cream, num: C.cream, at: T.bar1, wipe: 'collapse'},
-  {n: '2', bg: C.ink, fg: C.cream, num: C.accent, at: T.bar2, wipe: 'right'},
-  {n: '3', bg: C.pink, fg: C.ink, num: C.accent, at: T.bar3, wipe: 'diag'},
+  {n: '1', bg: C.accent, fg: C.cream, num: C.cream, at: T.bar1, numAt: T.s2 + 18, wipe: 'collapse'},
+  {n: '2', bg: C.ink, fg: C.cream, num: C.cream, at: T.bar2, numAt: T.bar2 + 4, wipe: 'right'},
+  {n: '3', bg: C.cream, fg: C.ink, num: C.accent, at: T.bar3, numAt: T.bar3 + 4, edge: true, wipe: 'diag'},
 ];
+/** Frames before its cue at which a bar starts to wipe in (slow, glued to the camera move). */
+const WIPE_LEAD = 22;
 
 /** Giant numeral: outline first, then fills. */
 const BigNum: React.FC<{n: string; color: string; at: number}> = ({n, color, at}) => {
@@ -70,7 +74,7 @@ const BarContent: React.FC<{i: number; d: BarDef}> = ({i, d}) => {
   return (
     <div style={{position: 'absolute', left: 120 - BAR_X0, top: 0, height: BAR_H, display: 'flex', alignItems: 'center', gap: 70}}>
       <div style={{width: 230, display: 'flex', justifyContent: 'center'}}>
-        <BigNum n={d.n} color={d.num} at={t0} />
+        <BigNum n={d.n} color={d.num} at={d.numAt} />
       </div>
       <div style={{display: 'flex', flexDirection: 'column', gap: 14, color: d.fg}}>
         {i === 0 ? (
@@ -86,7 +90,7 @@ const BarContent: React.FC<{i: number; d: BarDef}> = ({i, d}) => {
         {i === 1 ? (
           <>
             <Letters text="Delays and waiting" at={t0 + 2} size={104} color={d.fg} font={FONT.black} every={0.9} />
-            <div style={{fontFamily: FONT.mono, fontSize: 52, fontWeight: 700, letterSpacing: 3, color: C.pink, opacity: Math.min(1, sub * 1.4), transform: `translateY(${(1 - sub) * 24}px)`}}>
+            <div style={{fontFamily: FONT.mono, fontSize: 52, fontWeight: 700, letterSpacing: 3, color: C.cream, opacity: Math.min(1, sub * 1.4), transform: `translateY(${(1 - sub) * 24}px)`}}>
               THEN
             </div>
           </>
@@ -124,11 +128,11 @@ const Bar: React.FC<{i: number; d: BarDef}> = ({i, d}) => {
     rectW = W + (BAR_W - W) * Math.min(1, p);
     contentO = prog(frame, T.s2 + 10, T.s2 + 16, EASE.out);
   } else if (d.wipe === 'right') {
-    const p = prog(frame, d.at - 4, d.at + 12, EASE.inOut);
+    const p = prog(frame, d.at - WIPE_LEAD, d.at + 10, EASE.inOut);
     // reveal from the right edge of the screen (the bar overhangs the screen by -BAR_X0 on each side)
     clip = `inset(0 0 0 ${((1 - p) * (W - BAR_X0)).toFixed(1)}px)`;
   } else {
-    const p = prog(frame, d.at - 4, d.at + 14, EASE.inOut);
+    const p = prog(frame, d.at - WIPE_LEAD, d.at + 12, EASE.inOut);
     const a = (p * 1.3 * BAR_W).toFixed(1);
     const b = (p * 1.3 * BAR_W - 0.3 * BAR_W).toFixed(1);
     clip = `polygon(0 0, ${a}px 0, ${b}px 100%, 0 100%)`;
@@ -144,7 +148,7 @@ const Bar: React.FC<{i: number; d: BarDef}> = ({i, d}) => {
         height: rectH,
         background: d.bg,
         clipPath: clip,
-        boxShadow: `0 24px 50px ${C.ink}22`,
+        boxShadow: d.edge ? `inset 0 5px 0 ${C.ink}, inset 0 -5px 0 ${C.ink}, 0 24px 50px ${C.ink}22` : `0 24px 50px ${C.ink}22`,
         overflow: 'hidden',
       }}
     >
@@ -162,10 +166,10 @@ export const SceneRepairs: React.FC = () => {
   return (
     <AbsoluteFill>
       <Bg color={C.cream}>
-        <DotGrid /><Watermark text="REPAIR FIRST" y={150} speed={1.6} />
+        <DotGrid />
       </Bg>
       <Camera keys={REPAIR_KEYS} worldW={W} worldH={2400}>
-        {BARS.map((d, i) => (frame >= d.at - 6 || i === 0 ? <Bar key={d.n} i={i} d={d} /> : null))}
+        {BARS.map((d, i) => (frame >= d.at - WIPE_LEAD - 2 || i === 0 ? <Bar key={d.n} i={i} d={d} /> : null))}
       </Camera>
       <div style={{position: 'absolute', left: 120, top: 84, display: 'flex', alignItems: 'center', gap: 22, opacity: head, transform: `translateY(${(1 - head) * -20}px)`}}>
         <div style={{width: 72, height: 10, background: C.accent}} />

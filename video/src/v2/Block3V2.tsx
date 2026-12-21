@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, EASE, FONT, H, W} from '../tokens';
 import {cue, blockFrames} from '../timing';
-import {Bg, Camera, CL, DotGrid, Grain, Sfx, Watermark, prog, useDrift} from './shared';
+import {Bg, Camera, CL, DotGrid, Grain, Sfx, prog, useDrift} from './shared';
 import {AIRLINES} from '../scenes/block3/data';
 import {Odometer, RANKED, Slam, WIZZ, WIZZ_RANK, groupColor, ordinal, shake} from './block3/parts';
 
@@ -55,7 +55,7 @@ const S1: React.FC = () => {
         <Slam text="THE PICTURE" at={T.voice + 4} size={180} color={C.cream} every={1.6} />
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 580, display: 'flex', justifyContent: 'center'}}>
-        <Slam text="IS CLEAR." at={T.voice + 24} size={180} color={C.cream} every={1.8} accentFrom={3} />
+        <Slam text="IS CLEAR." at={T.voice + 24} size={180} color={C.cream} every={1.8} />
       </div>
     </AbsoluteFill>
   );
@@ -238,7 +238,7 @@ const Title89: React.FC = () => {
         <span style={{fontFamily: FONT.black, fontSize: 200, lineHeight: 1, color: C.cream, marginLeft: 24, marginBottom: 20}}>%</span>
       </div>
       <div style={{fontFamily: FONT.black, fontSize: 130, lineHeight: 1.05, color: C.cream, marginTop: 10, opacity: sub, transform: `translateY(${(1 - sub) * 40}px)`}}>dissatisfied</div>
-      <div style={{fontFamily: FONT.head, fontWeight: 700, fontSize: 40, color: C.ink, marginTop: 26, opacity: cap, transform: `translateY(${(1 - cap) * 20}px)`}}>
+      <div style={{fontFamily: FONT.head, fontWeight: 700, fontSize: 40, color: C.cream, marginTop: 26, opacity: cap, transform: `translateY(${(1 - cap) * 20}px)`}}>
         Wizz Air Economy reviews since mid-2021, rating 4 or less out of 10
       </div>
     </div>
@@ -277,9 +277,10 @@ const Ladder: React.FC = () => {
         const e = prog(frame, at, at + 14, EASE.out);
         const bar = prog(frame, at + 4, at + 22, EASE.out);
         const dim = isW ? 1 : 1 - 0.35 * lit;
-        const txt = isW ? (lit > 0.4 ? C.accent : C.cream) : C.cream;
+        // on magenta: cream text; the Wizz Air row turns into a cream card with ink text
+        const txt = isW && lit > 0.5 ? C.ink : C.cream;
         return (
-          <div key={a.airline} style={{position: 'absolute', left: LX, top: y - 50, width: LW, height: 100, opacity: e * dim, transform: `translateX(${(1 - e) * 60}px)`}}>
+          <div key={a.airline} style={{position: 'absolute', left: LX, top: y - 50, width: LW, height: 100, opacity: e, transform: `translateX(${(1 - e) * 60}px)`}}>
             {isW ? <div style={{position: 'absolute', inset: 0, background: C.cream, borderRadius: 8, transform: `scaleX(${lit})`, transformOrigin: 'left center', boxShadow: `0 20px 60px ${C.ink}55`}} /> : null}
             {!isW ? <div style={{position: 'absolute', left: 0, right: 0, bottom: -15, height: 2, background: C.cream, opacity: 0.25}} /> : null}
             <div style={{position: 'absolute', left: 10, width: 120, top: 0, height: 100, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', fontFamily: FONT.black, fontSize: 72, color: txt}}>
@@ -288,13 +289,13 @@ const Ladder: React.FC = () => {
             <div style={{position: 'absolute', left: 170, top: 0, height: 100, display: 'flex', alignItems: 'center', fontFamily: FONT.head, fontWeight: 700, fontSize: 56, color: txt}}>
               {a.airline}
             </div>
-            <div style={{position: 'absolute', left: BAR_X - LX, top: 34, width: a.postSatisfied * BAR_PX * bar, height: 32, borderRadius: 4, background: isW && lit > 0.4 ? C.accent : C.ink, opacity: isW ? 1 : 0.55}} />
+            <div style={{position: 'absolute', left: BAR_X - LX, top: 34, width: a.postSatisfied * BAR_PX * bar, height: 32, borderRadius: 4, background: isW && lit > 0.4 ? C.accent : C.ink, opacity: isW ? 1 : 0.55 * dim}} />
           </div>
         );
       })}
       <div style={{position: 'absolute', left: LX + LW + 70, top: rungY(WIZZ_RANK) - 92, opacity: lo, transform: `scale(${ls})`, transformOrigin: 'left center'}}>
         <div style={{fontFamily: FONT.black, fontSize: 120, lineHeight: 1, color: C.cream}}>{ordinal(WIZZ_RANK)}</div>
-        <div style={{fontFamily: FONT.black, fontSize: 56, lineHeight: 1.1, color: C.ink}}>of {RANKED.length}</div>
+        <div style={{fontFamily: FONT.black, fontSize: 56, lineHeight: 1.1, color: C.cream}}>of {RANKED.length}</div>
       </div>
     </>
   );
@@ -378,7 +379,6 @@ const S4: React.FC = () => {
     <AbsoluteFill style={{clipPath: clip}}>
       <Bg color={C.ink}>
         <DotGrid dark opacity={0.45} speed={0.2} />
-        <Watermark text="BEFORE  AFTER" dark y={330} speed={0.6} />
       </Bg>
       {/* header (flat layer) */}
       <div style={{position: 'absolute', left: 120, top: 84, fontFamily: FONT.head, fontWeight: 700, fontSize: 40, color: C.cream, opacity: 0.8 * head, transform: `translateX(${(1 - head) * -30}px)`}}>

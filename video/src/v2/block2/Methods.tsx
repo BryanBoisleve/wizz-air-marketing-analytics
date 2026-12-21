@@ -1,5 +1,5 @@
 // Station 4: ink flood, three method cards that fly in with depth and each take the full screen
-// when their name is spoken. Card A receives the 13 constellation dots as its positioning map.
+// for the whole phrase that names them (titles write themselves in when the method is named). Card A receives the 13 constellation dots as its positioning map.
 import React from 'react';
 import {random, spring, useCurrentFrame} from 'remotion';
 import {C, EASE, FONT, FPS, SPRING} from '../../tokens';
@@ -9,28 +9,35 @@ import {
   AIRLINES, CARD_H, CARD_W, GROUP_COLOR, PAD, SC_R, SWITCH, T, VIS, expandOf, geomOf, scatterLocal,
 } from './cues';
 
-const Title: React.FC<{lines: string[]; index: string; dark?: boolean}> = ({lines, index, dark}) => (
+/** Card title: the index is there from the start; the method name writes itself in when it is spoken. */
+const Title: React.FC<{lines: string[]; index: string; at: number}> = ({lines, index, at}) => (
   <>
-    <div style={{position: 'absolute', left: PAD, top: PAD, fontFamily: FONT.mono, fontWeight: 700, fontSize: 36, color: dark ? C.ink : C.muted, letterSpacing: 3}}>{index}</div>
-    <div style={{position: 'absolute', left: PAD, top: 84, width: CARD_W - 2 * PAD, fontFamily: FONT.black, fontSize: 48, lineHeight: 1.06, color: C.ink}}>
-      {lines.map((l) => (
-        <div key={l}>{l}</div>
+    <div style={{position: 'absolute', left: PAD, top: PAD, fontFamily: FONT.mono, fontWeight: 700, fontSize: 36, color: C.ink, letterSpacing: 3}}>{index}</div>
+    <div style={{position: 'absolute', left: PAD, top: 84, width: CARD_W - 2 * PAD}}>
+      {lines.map((l, k) => (
+        <Letters key={l} text={l} at={at + k * 6} every={0.8} size={48} color={C.ink} />
       ))}
     </div>
   </>
 );
 
-const Footer: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{position: 'absolute', left: PAD, top: 512, width: CARD_W - 2 * PAD, fontFamily: FONT.head, fontWeight: 700, fontSize: 36, lineHeight: 1.15, color: C.muted}}>{children}</div>
-);
+const Footer: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
+  const frame = useCurrentFrame();
+  const p = prog(frame, at + 16, at + 30, EASE.out);
+  return (
+    <div style={{position: 'absolute', left: PAD, top: 512, width: CARD_W - 2 * PAD, fontFamily: FONT.head, fontWeight: 700, fontSize: 36, lineHeight: 1.15, color: C.ink, opacity: p, transform: `translateY(${((1 - p) * 16).toFixed(1)}px)`}}>
+      {children}
+    </div>
+  );
+};
 
 // ------------------------------------------------------------------ (a) positioning map
 
 const Scatter: React.FC = () => {
   const frame = useCurrentFrame();
-  const axes = prog(frame, T.up[0], T.up[0] + 16, EASE.out);
+  const axes = prog(frame, T.up[0] + 4, T.up[0] + 24, EASE.out);
   const wizz = scatterLocal(AIRLINES[0]);
-  const lab = prog(frame, T.up[0] + 30, T.up[0] + 42, EASE.out);
+  const lab = prog(frame, T.up[0] + 36, T.up[0] + 48, EASE.out);
   const cx = VIS.x + VIS.w / 2;
   const cy = VIS.y + VIS.h / 2 + 18;
   return (
@@ -67,7 +74,7 @@ const Chips: React.FC = () => {
       {Array.from({length: 10}, (_, i) => {
         const gx = ox + (i % 5) * (CHIP_W + CHIP_GAP);
         const gy = oy + Math.floor(i / 5) * (CHIP_H + CHIP_GAP);
-        const d = T.up[1] + 8 + i * 2;
+        const d = T.up[1] + 14 + i * 2;
         const p = spring({frame: frame - d, fps: FPS, config: {damping: 11, stiffness: 150, mass: 0.7}});
         const r1 = random(`chip-a${i}`) - 0.5;
         const r2 = random(`chip-b${i}`) - 0.5;
@@ -130,7 +137,7 @@ const Gauge: React.FC = () => {
 
 // ------------------------------------------------------------------ card shell
 
-const CARD_BG = [C.cream, C.pink, C.cream];
+// every card is cream, so all card text is ink
 
 const Card: React.FC<{i: number; children: React.ReactNode}> = ({i, children}) => {
   const frame = useCurrentFrame();
@@ -150,7 +157,7 @@ const Card: React.FC<{i: number; children: React.ReactNode}> = ({i, children}) =
         transform: `perspective(1600px) translate3d(0, ${(q * 320).toFixed(1)}px, ${(-q * 900).toFixed(1)}px) rotateX(${(q * 32).toFixed(2)}deg) rotateY(${(q * -26).toFixed(2)}deg) scale(${(1 - 0.06 * back).toFixed(4)})`,
       }}
     >
-      <div style={{position: 'absolute', inset: 0, background: CARD_BG[i], borderRadius: g.radius, boxShadow: `0 ${30 + 30 * q}px 70px ${C.ink}`}} />
+      <div style={{position: 'absolute', inset: 0, background: C.cream, borderRadius: g.radius, boxShadow: `0 ${30 + 30 * q}px 70px ${C.ink}`}} />
       <div style={{position: 'absolute', left: g.w / 2 - CARD_W / 2, top: g.h / 2 - CARD_H / 2, width: CARD_W, height: CARD_H, transform: `scale(${g.k.toFixed(4)})`, transformOrigin: '50% 50%'}}>
         {children}
       </div>
@@ -167,21 +174,19 @@ export const Methods: React.FC = () => {
         <Letters text="Three methods" at={T.methods} every={1.2} size={72} color={C.cream} />
       </div>
       <Card i={0}>
-        <Title index="01" lines={['Positioning', 'map']} />
+        <Title index="01" lines={['Positioning', 'map']} at={T.title[0]} />
         <Scatter />
-        <Footer>where each airline stands</Footer>
+        <Footer at={T.title[0]}>where each airline stands</Footer>
       </Card>
       <Card i={1}>
-        <Title index="02" lines={['Topic model,', '10 topics']} dark />
+        <Title index="02" lines={['Topic model,', '10 topics']} at={T.title[1]} />
         <Chips />
-        <Footer>
-          <span style={{color: C.ink}}>what drives satisfaction</span>
-        </Footer>
+        <Footer at={T.title[1]}>what drives satisfaction</Footer>
       </Card>
       <Card i={2}>
-        <Title index="03" lines={['AI check:', 'RoBERTa']} />
+        <Title index="03" lines={['AI check:', 'RoBERTa']} at={T.title[2]} />
         <Gauge />
-        <Footer>
+        <Footer at={T.title[2]}>
           <span style={{opacity: 1 - foot84, position: 'absolute'}}>sentiment vs the rating</span>
           <span style={{opacity: foot84}}>agrees with the ratings 84 % of the time</span>
         </Footer>

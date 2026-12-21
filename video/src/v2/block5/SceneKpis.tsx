@@ -121,7 +121,7 @@ export const SceneKpis: React.FC = () => {
       <div style={{position: 'absolute', top: 0, height: H, left: -(1 - d) * SPLIT, width: inkW, background: C.ink, overflow: 'hidden'}}>
         <DotGrid dark opacity={0.5} />
         <div style={{position: 'absolute', left: 80, top: 150, width: SPLIT - 140, opacity: head * (1 - leftOut), transform: `translateY(${(1 - head) * 30 - leftOut * 40}px)`}}>
-          <div style={{fontFamily: FONT.mono, fontWeight: 700, fontSize: 40, letterSpacing: 3, color: C.pink}}>THE CMO TRACKS</div>
+          <div style={{fontFamily: FONT.mono, fontWeight: 700, fontSize: 40, letterSpacing: 3, color: C.cream}}>THE CMO TRACKS</div>
           <div
             style={{
               position: 'relative',
@@ -136,7 +136,7 @@ export const SceneKpis: React.FC = () => {
             }}
           >
             3
-            <span style={{position: 'absolute', left: 0, top: 0, color: C.accent, clipPath: `inset(${(1 - fill) * 100}% 0 0 0)`}}>3</span>
+            <span style={{position: 'absolute', left: 0, top: 0, color: C.cream, clipPath: `inset(${(1 - fill) * 100}% 0 0 0)`}}>3</span>
           </div>
           <div style={{fontFamily: FONT.head, fontWeight: 700, fontSize: 68, lineHeight: 1.1, color: C.cream, marginTop: 6}}>
             figures,

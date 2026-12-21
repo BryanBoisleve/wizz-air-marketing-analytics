@@ -55,13 +55,15 @@ const Full: React.FC = () => (
 );
 
 // Full-screen transitions between the five blocks (V2 only).
+// One colour per transition. Block ends: B1 ink, B2 ink, B3 ink, B4 ink. Block starts: B2 cream, B3 ink, B4 cream, B5 ink.
+// ink -> cream: a single cream wipe or iris. ink -> ink: a short dip to ink (the scenes carry the effect).
 const BLOCK_FLOODS: {style: FloodStyle; color: string; accent: string}[] = [
-  {style: 'wipeX', color: C.accent, accent: C.ink},
-  {style: 'tiles', color: C.ink, accent: C.accent},
-  {style: 'iris', color: C.accent, accent: C.ink},
-  {style: 'bars', color: C.ink, accent: C.accent},
+  {style: 'wipeX', color: C.cream, accent: C.cream}, // B1 -> B2
+  {style: 'fade', color: C.ink, accent: C.ink}, // B2 -> B3
+  {style: 'iris', color: C.cream, accent: C.cream}, // B3 -> B4
+  {style: 'fade', color: C.ink, accent: C.ink}, // B4 -> B5
 ];
-const HALF = 15;
+const HALF = 16;
 
 const FullV2: React.FC = () => (
   <>

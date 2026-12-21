@@ -3,15 +3,15 @@
 //   whose bar shrinks into the 14,223 Economy bar (78.8 %).
 // Station 2: the 13 airlines as a constellation; Volotea swaps places with the dashed Eurowings ring.
 // Station 3: timeline 2009 to 2023, a playhead sweeps to July 2021, the window opens, the camera dives into it.
-// Station 4: the magenta window gives way to an ink iris; three method cards fly in with depth and each
-//   takes the full screen when named. The 13 constellation dots (shared elements) park as a HUD row,
+// Station 4: the magenta window gives way to an ink iris; three method cards fly into a row on "three methods",
+//   then each takes the full screen for its whole phrase, with a calm collapse / rest / expand hand-off. The 13 constellation dots (shared elements) park as a HUD row,
 //   then fly into card A and become its positioning map (real PCA scores).
 import React from 'react';
 import {AbsoluteFill, spring, useCurrentFrame} from 'remotion';
 import {C, EASE, FONT, FPS, H, SPRING, W} from '../tokens';
-import {Bg, Camera, DotGrid, Sfx, Watermark, prog} from './shared';
+import {Bg, Camera, DotGrid, Sfx, prog} from './shared';
 import {
-  AIRLINES, BADGE_R, BADGE_Y, CAM, FLIGHT, GROUP_COLOR, SC_R, SWITCH, T, badgePos, camAt, cardToScreen, collapseStart,
+  AIRLINES, BADGE_R, BADGE_Y, CAM, FLIGHT, GROUP_COLOR, SC_R, SWITCH, T, badgePos, cardToScreen, collapseStart,
   expandOf, flightStart, geomOf, popAt, project, scatterLocal, worldOf,
 } from './block2/cues';
 import {Station1, Station2, Station3} from './block2/World';
@@ -64,11 +64,14 @@ const SharedDots: React.FC = () => {
   );
 };
 
-const BadgeLabel: React.FC = () => {
+/** "13 airlines" next to the HUD row. Drawn twice: ink on the cream world, cream inside the ink iris
+ *  (the iris clip covers the ink copy), so the text always contrasts with what is behind it. */
+const BadgeLabel: React.FC<{dark?: boolean}> = ({dark}) => {
   const frame = useCurrentFrame();
-  const o = prog(frame, collapseStart(12) + 10, collapseStart(12) + 24, EASE.out) * (1 - prog(frame, T.up[0], T.up[0] + 8, EASE.out));
+  // the ink copy leaves before the magenta window fills the screen (never ink text on magenta)
+  const leave = dark ? 0 : prog(frame, T.dive0 - 2, T.dive0 + 6, EASE.out);
+  const o = prog(frame, collapseStart(12) + 10, collapseStart(12) + 24, EASE.out) * (1 - prog(frame, T.up[0], T.up[0] + 8, EASE.out)) * (1 - leave);
   if (o <= 0.001) return null;
-  const dark = frame >= T.iris0 + 6;
   return (
     <div style={{position: 'absolute', right: W - badgePos(0).x + 30, top: BADGE_Y - 22, fontFamily: FONT.mono, fontWeight: 700, fontSize: 36, color: dark ? C.cream : C.ink, opacity: o, whiteSpace: 'nowrap'}}>
       13 airlines
@@ -83,20 +86,9 @@ const InkIris: React.FC = () => {
   return (
     <AbsoluteFill style={{clipPath: `circle(${r.toFixed(1)}px at 50% 50%)`, background: C.ink}}>
       <DotGrid dark opacity={0.3} />
-      <Watermark text="METHODS" dark y={560} speed={1.4} />
+      <BadgeLabel dark />
       <Methods />
     </AbsoluteFill>
-  );
-};
-
-/** Faint watermark on its own parallax layer (moves at a fraction of the camera). */
-const ParallaxMark: React.FC = () => {
-  const frame = useCurrentFrame();
-  const k = camAt(frame);
-  return (
-    <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${(-(k.x - 960) * 0.18).toFixed(1)}px, ${(-(k.y - 540) * 0.18).toFixed(1)}px)`}}>
-      <Watermark text="ANALYTICS" y={330} speed={1.1} />
-    </div>
   );
 };
 
@@ -105,7 +97,6 @@ export const Block2V2: React.FC = () => (
     <Win from={0} to={T.iris1 + 1}>
       <Bg color={C.cream}>
         <DotGrid opacity={0.4} />
-        <ParallaxMark />
         <Camera keys={CAM}>
           <Win from={0} to={T.pan2c + 4}>
             <Station1 />
@@ -119,11 +110,11 @@ export const Block2V2: React.FC = () => (
         </Camera>
       </Bg>
     </Win>
+    <BadgeLabel />
     <Win from={T.iris0} to={100000}>
       <InkIris />
     </Win>
     <SharedDots />
-    <BadgeLabel />
 
     {/* sound */}
     <Sfx kind="tick" at={T.n13} />
@@ -138,9 +129,12 @@ export const Block2V2: React.FC = () => (
     <Sfx kind="whoosh" at={T.pan3a - 4} />
     <Sfx kind="whoosh" at={T.dive0 - 4} />
     <Sfx kind="flip" at={T.up[0]} />
-    <Sfx kind="pop" at={T.up[0] + 18} />
+    <Sfx kind="pop" at={T.up[0] + 26} />
+    <Sfx kind="whoosh" at={T.down[0]} />
+    <Sfx kind="pop" at={T.title[1]} />
     <Sfx kind="flip" at={T.up[1]} />
-    <Sfx kind="pop" at={T.up[1] + 10} />
+    <Sfx kind="whoosh" at={T.down[1]} />
+    <Sfx kind="pop" at={T.title[2]} />
     <Sfx kind="flip" at={T.up[2]} />
     <Sfx kind="tick" at={T.fill} />
     <Sfx kind="thud" at={T.n84} />

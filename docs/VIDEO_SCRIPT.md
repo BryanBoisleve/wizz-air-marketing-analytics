@@ -23,12 +23,17 @@ All figures come from the deck (post-Covid = flights from July 2021, Economy cla
 
 *Image: B-roll 4 (phone scrolling reviews), then deck slide 6 (data numbers), then a method slide.*
 
-> We crawled the course review site ourselves: thirteen airlines, eighteen thousand clean reviews, and fourteen thousand in Economy class.
+> We crawled the course review site ourselves:
+> thirteen airlines, eighteen thousand clean reviews, and fourteen thousand in Economy class.
 > Wizz Air is compared with six low-cost and six network airlines, with Volotea standing in for Eurowings, which is missing from the site.
 > We focus on flights since July 2021.
-> Three methods: a positioning map, a topic model with ten topics to find what drives satisfaction, and an AI sentiment model, RoBERTa, as a check. It agrees with the ratings 84 percent of the time.
+> To analyse them, we used three methods.
+> A positioning map shows where each airline stands.
+> A topic model with ten topics finds what drives satisfaction.
+> And an AI sentiment model, RoBERTa, acts as a check:
+> it agrees with the ratings 84 percent of the time.
 
-(about 80 words)
+(about 95 words)
 
 ## 3. FINDINGS, PART 1: THE POSITION (1:05 to 1:35) , Alfred
 
@@ -56,13 +61,18 @@ All figures come from the deck (post-Covid = flights from July 2021, Economy cla
 
 *Image: deck slide 21 (three repairs), then slide 20 (positioning statement), then B-roll 5 (plane taking off), then title card with the five names and "Group P".*
 
-> So what should Wizz Air do? Repair first, promise second.
-> Fix cancellations, refunds and customer service. Then delays. Then baggage fees, with rules that are clear before purchase.
-> The positioning that can become credible: the low-cost airline that keeps its word.
-> The CMO tracks three figures each month: the mean rating, the share of dissatisfied passengers, and the share of reviews about cancellations and refunds.
-> These are signals from self-selected reviews, not proof, but they point in one direction.
+> So what should Wizz Air do?
+> Repair first, promise second.
+> Start with what passengers complain about most:
+> cancellations, refunds and customer service.
+> Then, deal with delays and waiting times.
+> And finally, make baggage fees clear before purchase.
+> Once these are fixed, Wizz Air can position itself as the low-cost airline that keeps its word.
+> To check that it works, the CMO can follow three figures each month:
+> the mean rating, the share of dissatisfied passengers, and the share of reviews about cancellations and refunds.
+> Of course, these are signals from self-selected reviews, not proof, but they all point in the same direction.
 
-(about 85 words)
+(about 100 words)
 
 ---
 
@@ -99,3 +109,8 @@ Add the caption "AI-generated footage" on screen (small, bottom corner) or in th
 - Read from a teleprompter app on a second screen, close to the lens. Do not recite from memory.
 - Two takes of your block; keep your lines as written (numbers must not change).
 - Record one sentence of silence at the start (room tone) and clap once for syncing.
+
+
+## Revision of 21 December (V2 feedback)
+
+Blocks 2 and 5 were rewritten to sound spoken rather than read (connecting phrases instead of lists). New voice-over length: about 2 min 42 with the pauses between blocks.

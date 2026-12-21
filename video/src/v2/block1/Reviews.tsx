@@ -64,13 +64,15 @@ export const ReviewWall: React.FC = () => {
   const s = prog(frame, F.revIn, F.revIn + 100, EASE.out);
   const cap = sp(frame, F.caption - 4, 'snappy');
   const settle = 1 - s;
+  const calm = prog(frame, F.end - 60, F.end - 30, EASE.inOut);
   return (
     <AbsoluteFill style={{background: C.ink}}>
       <DotGrid dark opacity={0.3} speed={0.15} />
       <AbsoluteFill style={{perspective: 1600, perspectiveOrigin: '50% 30%'}}>
         <div style={{position: 'absolute', left: -340, top: -420, width: 2600, height: 1900, transform: `rotateX(30deg) rotateZ(-9deg)`}}>
           {LAYERS.map((L, li) => {
-            const drift = noise2D('rw' + li, frame / 120, 0) * 6;
+            // secondary drift fades out so the last second holds still
+            const drift = noise2D('rw' + li, frame / 120, 0) * 6 * (1 - calm);
             const ty = settle * 1600 * L.speed + drift;
             let idx = 0;
             return (

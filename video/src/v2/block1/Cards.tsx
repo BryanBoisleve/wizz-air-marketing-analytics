@@ -6,12 +6,13 @@ import {C, EASE, FONT} from '../../tokens';
 import {CL, prog} from '../shared';
 import {F, alpha, sp} from './cues';
 
-type Seg = {t: string; c?: string};
+// mark: key word highlighted with a magenta bar behind cream text (no magenta text on ink)
+type Seg = {t: string; mark?: boolean};
 type Card = {bg: string; fg: string; num: string; lines: Seg[][]};
 
 const CARDS: Card[] = [
-  {bg: C.ink, fg: C.cream, num: C.cream, lines: [[{t: 'Where does'}], [{t: 'Wizz Air', c: C.accent}, {t: ' stand'}], [{t: 'against its'}], [{t: 'competitors?'}]]},
-  {bg: C.accent, fg: C.cream, num: C.ink, lines: [[{t: 'What drives'}], [{t: 'passenger'}], [{t: 'satisfaction?'}]]},
+  {bg: C.ink, fg: C.cream, num: C.cream, lines: [[{t: 'Where does'}], [{t: 'Wizz Air', mark: true}, {t: ' stand'}], [{t: 'against its'}], [{t: 'competitors?'}]]},
+  {bg: C.accent, fg: C.cream, num: C.cream, lines: [[{t: 'What drives'}], [{t: 'passenger'}], [{t: 'satisfaction?'}]]},
   {bg: C.cream, fg: C.ink, num: C.ink, lines: [[{t: 'What can'}], [{t: 'the brand'}], [{t: 'credibly'}], [{t: 'promise?'}]]},
 ];
 
@@ -27,7 +28,9 @@ const Line: React.FC<{segs: Seg[]; at: number; color: string}> = ({segs, at, col
     <div style={{overflow: 'hidden', height: TXT * 1.12}}>
       <div style={{fontFamily: FONT.black, fontSize: TXT, lineHeight: 1.12, color, whiteSpace: 'pre', transform: `translateY(${(1 - p) * 105}%)`}}>
         {segs.map((s, k) => (
-          <span key={k} style={{color: s.c ?? color}}>{s.t}</span>
+          <span key={k} style={s.mark ? {color, boxShadow: `inset 0 -26px 0 ${C.accent}`} : {color}}>
+            {s.t}
+          </span>
         ))}
       </div>
     </div>
@@ -86,7 +89,7 @@ const QuestionCard: React.FC<{i: number}> = ({i}) => {
         zIndex: i,
       }}
     >
-      <div style={{position: 'absolute', left: 90, top: 70, fontFamily: FONT.mono, fontSize: 40, color: alpha(card.fg, 0.7), letterSpacing: 4}}>
+      <div style={{position: 'absolute', left: 90, top: 70, fontFamily: FONT.mono, fontSize: 40, color: card.bg === C.accent ? C.cream : alpha(card.fg, 0.7), fontWeight: card.bg === C.accent ? 700 : 400, letterSpacing: 4}}>
         QUESTION {i + 1} / 3
       </div>
       <div

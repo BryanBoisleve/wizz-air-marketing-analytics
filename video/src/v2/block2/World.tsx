@@ -49,7 +49,7 @@ export const Station1: React.FC = () => {
   return (
     <>
       <Plane z={0} camZ={camZ}>
-        <div style={{position: 'absolute', left: 0, width: W, top: 150, textAlign: 'center', fontFamily: FONT.mono, fontSize: 40, color: C.muted, letterSpacing: 4}}>
+        <div style={{position: 'absolute', left: 0, width: W, top: 150, textAlign: 'center', fontFamily: FONT.mono, fontSize: 40, color: C.ink, letterSpacing: 4}}>
           02 · ANALYTICS
         </div>
         <div style={{position: 'absolute', left: 0, width: W, top: 222, display: 'flex', justifyContent: 'center'}}>
@@ -97,7 +97,7 @@ const LegendRow: React.FC<{y: number; at: number; color: string; text: string}> 
   return (
     <div style={{position: 'absolute', left: 4110, top: y, display: 'flex', alignItems: 'center', gap: 18, opacity: p, transform: `translateX(${(1 - p) * 40}px)`}}>
       <div style={{width: 26, height: 26, borderRadius: 13, background: color}} />
-      <span style={{fontFamily: FONT.black, fontSize: 44, color: color === C.grey ? C.muted : color}}>{text}</span>
+      <span style={{fontFamily: FONT.black, fontSize: 44, color: color === C.accent ? C.accent : C.ink}}>{text}</span>
     </div>
   );
 };
@@ -139,10 +139,10 @@ export const Station2: React.FC = () => {
         {/* Eurowings: dashed ring, first in the slot, then pushed out by Volotea */}
         <circle cx={ring.x} cy={ring.y} r={44} fill={C.cream} stroke={C.blue} strokeWidth={4} strokeDasharray="9 8" opacity={ringIn} />
       </svg>
-      <div style={{position: 'absolute', left: SLOT.x - 38 - 16 - 400, width: 400, top: SLOT.y + 18, textAlign: 'right', fontFamily: FONT.black, fontSize: 44, color: C.blue, opacity: lab, transform: `translateX(${(1 - lab) * -20}px)`}}>
+      <div style={{position: 'absolute', left: SLOT.x - 38 - 16 - 400, width: 400, top: SLOT.y + 18, textAlign: 'right', fontFamily: FONT.black, fontSize: 44, color: C.ink, opacity: lab, transform: `translateX(${(1 - lab) * -20}px)`}}>
         Volotea
       </div>
-      <div style={{position: 'absolute', left: GHOST.x - 400, width: 800, top: GHOST.y + 58, textAlign: 'center', fontFamily: FONT.mono, fontWeight: 700, fontSize: 38, color: C.muted, opacity: lab}}>
+      <div style={{position: 'absolute', left: GHOST.x - 400, width: 800, top: GHOST.y + 58, textAlign: 'center', fontFamily: FONT.mono, fontWeight: 700, fontSize: 38, color: C.ink, opacity: lab}}>
         Eurowings (not on the site)
       </div>
       <LegendRow y={1010} at={T.wizz + 8} color={C.accent} text="Wizz Air" />
@@ -168,7 +168,7 @@ export const Station3: React.FC = () => {
   const winH = WIN_H * (1 + 0.8 * prog(frame, T.dive0, T.dive0 + 8, EASE.out));
   return (
     <>
-      <div style={{position: 'absolute', left: TL.x0, top: 2620, fontFamily: FONT.mono, fontSize: 40, color: C.muted, letterSpacing: 3, opacity: head}}>
+      <div style={{position: 'absolute', left: TL.x0, top: 2620, fontFamily: FONT.mono, fontSize: 40, color: C.ink, letterSpacing: 3, opacity: head}}>
         REVIEWS 2009 TO 2023
       </div>
       {/* magenta window: July 2021 to March 2023 */}

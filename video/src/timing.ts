@@ -14,6 +14,7 @@ export type BlockTiming = {
   audio: string | null; // file name under public/audio/
   estStarts?: number[]; // estimated start of each sentence (seconds)
   starts?: number[]; // real start of each sentence (seconds)
+  anchors?: [number, number][]; // dense [estimated, real] seconds pairs (key phrases); preferred over estStarts/starts
 };
 
 export const FPS_T: number = timing.fps;
@@ -39,11 +40,17 @@ export const blockFrames = (id: number): number => Math.round((LEAD_SEC + spoken
 /** Real seconds into the speech for an estimated time, using the sentence anchors. */
 export const realSec = (id: number, estSec: number): number => {
   const b = get(id);
-  if (b.audioSec == null || !b.estStarts || !b.starts || b.estStarts.length !== b.starts.length) {
+  let est: number[];
+  let real: number[];
+  if (b.audioSec != null && b.anchors && b.anchors.length > 1) {
+    est = b.anchors.map((a) => a[0]);
+    real = b.anchors.map((a) => a[1]);
+  } else if (b.audioSec != null && b.estStarts && b.starts && b.estStarts.length === b.starts.length) {
+    est = [...b.estStarts, b.estSec];
+    real = [...b.starts, b.audioSec];
+  } else {
     return estSec * scaleOf(id);
   }
-  const est = [...b.estStarts, b.estSec];
-  const real = [...b.starts, b.audioSec];
   if (estSec <= est[0]) return real[0] + (estSec - est[0]);
   for (let i = 0; i < est.length - 1; i++) {
     if (estSec <= est[i + 1]) {

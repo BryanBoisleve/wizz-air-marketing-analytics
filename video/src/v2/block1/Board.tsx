@@ -13,7 +13,7 @@ export const SummerType: React.FC = () => {
   const frame = useCurrentFrame();
   // anticipation (small pull back), then the type scales through the camera and becomes texture
   const s = interpolate(frame, [F.zoom - 8, F.zoom, F.zoom + 30, F.edge], [1, 0.95, 5.2, 5.7], {...CL, easing: EASE.inOut});
-  const o = interpolate(frame, [F.zoom + 2, F.zoom + 18, F.collapse, F.edge], [1, 0.07, 0.07, 0], {...CL, easing: EASE.inOut});
+  const o = interpolate(frame, [F.zoom + 2, F.zoom + 18, F.collapse, F.edge], [1, 0.035, 0.035, 0], {...CL, easing: EASE.inOut});
   const drift = noise2D('sum', frame / 90, 0) * 30;
   return (
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: o}}>
@@ -51,7 +51,7 @@ const BOARD_TOP = 50;
 const ROW_H = 62;
 const CELL = {fontFamily: FONT.mono, fontSize: 40, color: C.cream} as const;
 
-/** Split-flap status cell: ON TIME folds away, CANCELLED drops in (magenta). */
+/** Split-flap status cell: ON TIME folds away, CANCELLED drops in (cream bold, magenta marker dot). */
 const FlipCell: React.FC<{at: number}> = ({at}) => {
   const frame = useCurrentFrame();
   const a = prog(frame, at, at + 4, EASE.inOut);
@@ -61,7 +61,10 @@ const FlipCell: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'relative', width: COLS[4] - 20, height: ROW_H - 12, perspective: 400, background: alpha(C.cream, 0.07), borderRadius: 6}}>
       {a < 1 ? <div style={{...face, color: alpha(C.cream, 0.75), transform: `rotateX(${a * 90}deg)`}}>ON TIME</div> : null}
       {frame >= at + 4 ? (
-        <div style={{...face, color: C.accent, fontWeight: 700, transform: `rotateX(${(1 - b) * -90}deg)`}}>CANCELLED</div>
+        <div style={{...face, color: C.cream, fontWeight: 700, gap: 14, transform: `rotateX(${(1 - b) * -90}deg)`}}>
+          <div style={{width: 16, height: 16, borderRadius: 8, background: C.accent, flexShrink: 0}} />
+          CANCELLED
+        </div>
       ) : null}
       <div style={{position: 'absolute', left: 0, right: 0, top: '50%', height: 2, background: C.ink, opacity: 0.6}} />
     </div>

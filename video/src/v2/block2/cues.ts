@@ -1,6 +1,6 @@
 // Block 2 V2: every cue (frames) and the shared geometry (camera, dots, cards).
 // Cues are "estimated seconds into the spoken block" mapped with cue().
-import {interpolate} from 'remotion';
+import {Easing, interpolate} from 'remotion';
 import {C, EASE, H, W} from '../../tokens';
 import {cue} from '../../timing';
 import {CL, CamKey, prog} from '../shared';
@@ -36,14 +36,27 @@ export const T = {
   dive1: c(23.6),
   iris0: c(23.35),
   iris1: c(23.9),
-  // station 4: methods
+  // station 4: methods. Cards enter in the row on "we used three methods", then each card owns the
+  // screen for its whole phrase. Hand-off: collapse (COLLAPSE f), rest (REST f), expand (EXPAND f), no overlap.
   methods: c(23.6),
-  fly: [c(23.7), c(23.85), c(24.0)],
-  up: [c(24.5), c(25.9), c(29.9)],
-  down: [c(25.75), c(29.3), c(35.0)],
+  fly: [c(23.6), c(23.8), c(24.0)],
+  up: [0, 0, 0] as number[],
+  down: [0, 0, 0] as number[],
+  title: [c(24.45), c(25.95), c(29.4)], // each method is named
   fill: c(32.3),
   n84: c(34.3),
 };
+
+export const EXPAND = 30;
+export const COLLAPSE = 26;
+export const REST = 12;
+// card A: "A positioning map" (21.8 s); B: "A topic model" (25.0 s); C: "And an AI sentiment model" (29.0 s)
+T.up[0] = c(24.5);
+T.down[0] = c(25.5); // about 24.3 s: the rest sits on the phrase boundary
+T.up[1] = Math.max(c(26.3), T.down[0] + COLLAPSE + REST);
+T.down[1] = c(28.6); // about 28.1 s
+T.up[2] = Math.max(c(29.75), T.down[1] + COLLAPSE + REST);
+T.down[2] = c(34.85); // about 35.1 s: back to the row, then a calm hold to the end
 
 // ------------------------------------------------------------------ camera (world coordinates)
 
@@ -156,10 +169,12 @@ export const CARD_X0 = (W - 3 * CARD_W - 2 * CARD_GAP) / 2;
 export const CARD_Y0 = 260;
 export const K_MAX = 1.55;
 
-/** Expansion progress of card i (0 = in the row, 1 = full screen), with a small anticipation dip. */
+/** Expansion progress of card i (0 = in the row, 1 = full screen) */
+const EASE_EXPAND = Easing.bezier(0.45, 0, 0.15, 1);
+const EASE_COLLAPSE = Easing.bezier(0.5, 0, 0.3, 1);
 export const expandOf = (i: number, frame: number): number => {
-  const up = interpolate(frame, [T.up[i], T.up[i] + 5, T.up[i] + 22], [0, -0.03, 1], {...CL, easing: EASE.inOut});
-  const down = prog(frame, T.down[i], T.down[i] + 18, EASE.inOut);
+  const up = prog(frame, T.up[i], T.up[i] + EXPAND, EASE_EXPAND);
+  const down = prog(frame, T.down[i], T.down[i] + COLLAPSE, EASE_COLLAPSE);
   return up - down;
 };
 
@@ -194,7 +209,7 @@ export const scatterLocal = (a: Air): {x: number; y: number} => {
 };
 
 // Flight order into the scatter: Wizz Air lands last.
-export const flightStart = (j: number): number => T.up[0] + 2 + (j === 0 ? 12 : j - 1) * 0.6;
-export const FLIGHT = 13;
+export const flightStart = (j: number): number => T.up[0] + 4 + (j === 0 ? 14 : j - 1) * 0.8;
+export const FLIGHT = 18;
 export const SWITCH = T.down[0] + 4; // from here the dots are drawn inside card A
 export const collapseStart = (j: number): number => T.pan3a - 6 + j;

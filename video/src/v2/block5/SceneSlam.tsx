@@ -28,7 +28,7 @@ const PromiseLine: React.FC = () => {
           fontFamily: FONT.black,
           fontSize: PROMISE_SIZE,
           lineHeight: 1,
-          color: C.accent,
+          color: C.cream, // cream on ink; the magenta stroke below carries the brand colour
           whiteSpace: 'nowrap',
           transform: `translateX(${x}px) skewX(${-(1 - p) * 14}deg)`,
           opacity: frame < T.promise ? 0 : 1,

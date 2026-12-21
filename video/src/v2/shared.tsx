@@ -120,7 +120,7 @@ export const Camera: React.FC<{keys: CamKey[]; children: React.ReactNode; worldW
 
 // ------------------------------------------------------------------ transitions
 
-export type FloodStyle = 'wipeX' | 'wipeY' | 'iris' | 'tiles' | 'bars';
+export type FloodStyle = 'wipeX' | 'wipeY' | 'iris' | 'tiles' | 'bars' | 'fade';
 
 /**
  * Full-screen transition overlay. Mount it inside a <Sequence from={boundary - half} durationInFrames={2*half}>.
@@ -130,6 +130,10 @@ export const Flood: React.FC<{style: FloodStyle; color?: string; half?: number; 
   const frame = useCurrentFrame();
   const inP = prog(frame, 0, half, EASE.inOut);
   const outP = prog(frame, half, half * 2, EASE.inOut);
+  if (style === 'fade') {
+    // single-colour dip: the scene change happens at the middle, hidden behind the colour
+    return <AbsoluteFill style={{pointerEvents: 'none', background: color, opacity: Math.max(0, inP - outP)}} />;
+  }
   if (style === 'wipeX') {
     return (
       <AbsoluteFill style={{pointerEvents: 'none'}}>

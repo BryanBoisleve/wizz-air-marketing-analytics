@@ -1,22 +1,33 @@
 // Scene C (magenta): the positioning statement typed in a big cream panel that tilts in,
-// "keeps its word" gets a marker sweep, three chips pop around it and orbit slightly.
+// typed in step with the voice ("the low-cost airline" ... "keeps its word"), then "keeps its word" gets a marker sweep.
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {C, EASE, FONT, W} from '../../tokens';
-import {Bg, CL, DotGrid, Letters, Watermark, prog, useDrift} from '../shared';
+import {C, EASE, FONT} from '../../tokens';
+import {Bg, CL, DotGrid, Letters, prog, useDrift} from '../shared';
 import {T} from './t';
 
 const TYPE_SIZE = 104;
 const SEGMENTS: {text: string; mark?: boolean}[] = [{text: 'The low-cost airline\nthat '}, {text: 'keeps its word', mark: true}, {text: '.'}];
-const CPF = 1.25; // characters per frame
+const HEAD_LEN = SEGMENTS[0].text.length; // "The low-cost airline\nthat " is typed while the voice says it
+const TAIL_FRAMES = 20; // "keeps its word." is typed as it is spoken
+
+/** Characters typed at a frame: the head between T.type and T.word, the tail from T.word. */
+const typedAt = (frame: number, total: number): number => {
+  const head = interpolate(frame, [T.type, T.word - 2], [0, HEAD_LEN], CL);
+  const tail = interpolate(frame, [T.word - 2, T.word - 2 + TAIL_FRAMES], [0, total - HEAD_LEN], CL);
+  return Math.floor(head + tail + 1e-6);
+};
 
 const Typed: React.FC = () => {
   const frame = useCurrentFrame();
   const total = SEGMENTS.reduce((n, s) => n + s.text.length, 0);
-  const typed = Math.max(0, Math.min(total, Math.floor((frame - T.type) * CPF)));
+  const typed = typedAt(frame, total);
   const done = typed >= total;
-  const caretOn = frame >= T.type - 10 && (!done || Math.floor((frame - T.type) / 14) % 2 === 0);
-  const mark = prog(frame, T.word, T.word + 12, EASE.inOut);
+  // the caret blinks in the empty panel while the voice leads in, stays solid while typing, blinks again at the end
+  const typing = typed > 0 && !done;
+  const caretOn = frame >= T.panel + 22 && (typing || Math.floor((frame - T.panel) / 14) % 2 === 0);
+  // the marker sweeps just behind the last typed letters, done about 1 s before the doors close
+  const mark = prog(frame, T.word + 10, T.word + 24, EASE.inOut);
   let idx = 0;
   const caret = (k: string) => (
     <span key={k} style={{position: 'relative', display: 'inline-block', width: 0, height: TYPE_SIZE}}>
@@ -69,49 +80,6 @@ const Typed: React.FC = () => {
   return <div style={{fontFamily: FONT.head, fontWeight: 700, fontSize: TYPE_SIZE, lineHeight: 1.22, color: C.ink, whiteSpace: 'pre'}}>{out}</div>;
 };
 
-const CHIPS: {text: string; x: number; y: number; phase: number}[] = [
-  {text: 'Low prices', x: 330, y: 228, phase: 0},
-  {text: 'Clear rules', x: 1600, y: 240, phase: 2.1},
-  {text: 'Quick help when a flight changes', x: W / 2, y: 900, phase: 4.2},
-];
-
-const Chip: React.FC<{c: (typeof CHIPS)[number]; i: number}> = ({c, i}) => {
-  const frame = useCurrentFrame();
-  const at = T.chips + i * 7;
-  const t = frame - at;
-  const s = t < 0 ? 0 : interpolate(t, [0, 6, 12], [0.4, 1.06, 1], {...CL, easing: EASE.out});
-  const o = interpolate(t, [0, 4], [0, 1], CL);
-  const a = frame / 38 + c.phase;
-  const ox = Math.cos(a) * 14;
-  const oy = Math.sin(a) * 9;
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: c.x,
-        top: c.y,
-        transform: `translate(-50%, -50%) translate(${ox}px, ${oy}px) scale(${s})`,
-        opacity: o,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 18,
-        padding: '18px 38px',
-        borderRadius: 999,
-        background: C.ink,
-        color: C.cream,
-        fontFamily: FONT.head,
-        fontWeight: 700,
-        fontSize: 46,
-        whiteSpace: 'nowrap',
-        boxShadow: `0 18px 40px ${C.ink}55`,
-      }}
-    >
-      <span style={{width: 18, height: 18, borderRadius: 9, background: C.pink}} />
-      {c.text}
-    </div>
-  );
-};
-
 export const ScenePosition: React.FC = () => {
   const frame = useCurrentFrame();
   const panel = prog(frame, T.panel, T.panel + 22, EASE.out);
@@ -121,10 +89,9 @@ export const ScenePosition: React.FC = () => {
     <AbsoluteFill>
       <Bg color={C.accent}>
         <DotGrid dark opacity={0.45} />
-        <Watermark text="KEEPS ITS WORD" dark y={600} speed={1.4} />
       </Bg>
       <div style={{position: 'absolute', left: 120, top: 84}}>
-        <Letters text="THE POSITIONING THAT CAN BECOME CREDIBLE" at={T.s3 + 6} size={42} color={C.cream} font={FONT.mono} every={0.8} style={{fontWeight: 700, letterSpacing: 3}} />
+        <Letters text="POSITIONING" at={T.s3 + 6} size={42} color={C.cream} font={FONT.mono} every={0.8} style={{fontWeight: 700, letterSpacing: 3}} />
       </div>
       <AbsoluteFill style={{perspective: 1600, alignItems: 'center', justifyContent: 'center'}}>
         <div
@@ -145,9 +112,6 @@ export const ScenePosition: React.FC = () => {
           <Typed />
         </div>
       </AbsoluteFill>
-      {CHIPS.map((c, i) => (
-        <Chip key={c.text} c={c} i={i} />
-      ))}
     </AbsoluteFill>
   );
 };

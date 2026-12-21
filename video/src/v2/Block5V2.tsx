@@ -1,9 +1,9 @@
 // Block 5 V2: implications (speaker: Julien). The finale: kinetic typography takes the whole screen.
 // A (ink)     REPAIR FIRST, / PROMISE SECOND. slam + motion-blurred slide, then the camera dives into the magenta stroke
 // B (cream)   the magenta screen collapses into repair bar 1; bars 2 and 3 wipe in while the camera rises; pull back
-// C (magenta) iris flood from bar 1's numeral; the positioning is typed in a tilted cream panel; marker sweep; chips orbit
+// C (magenta) iris flood from bar 1's numeral; the positioning is typed in a tilted cream panel in step with the voice; marker sweep
 // D (split)   ink and cream doors close; three KPI tiles swing in with a 3D tilt, glyph rollers and self-drawing sparklines
-// E (ink)     the ink door widens to the full screen; the caveat fades up and holds; one arrow, one direction
+// E (ink)     the ink door widens to the full screen; the caveat fades up and holds; one arrow, the same direction
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, EASE, H, W} from '../tokens';
@@ -67,16 +67,15 @@ export const Block5V2: React.FC = () => {
       <Sfx kind="whoosh" at={T.promise - 2} />
       <Sfx kind="whoosh" at={T.zoom + 4} />
       <Sfx kind="thud" at={T.s2} />
+      <Sfx kind="pop" at={T.s2 + 18} />
       <Sfx kind="flip" at={T.bar1 + 22} />
-      <Sfx kind="whoosh" at={T.bar2 - 6} />
-      <Sfx kind="whoosh" at={T.bar3 - 6} />
+      <Sfx kind="whoosh" at={T.bar2 - 22} />
+      <Sfx kind="whoosh" at={T.bar3 - 22} />
       <Sfx kind="whoosh" at={T.overview} />
       <Sfx kind="whoosh" at={T.s3 - IRIS_IN} />
       <Sfx kind="whoosh" at={T.panel} />
-      <Sfx kind="whoosh" at={T.word - 2} />
-      <Sfx kind="pop" at={T.chips} />
-      <Sfx kind="pop" at={T.chips + 7} />
-      <Sfx kind="pop" at={T.chips + 14} />
+      <Sfx kind="tick" at={T.type} />
+      <Sfx kind="pop" at={T.word + 22} />
       <Sfx kind="whoosh" at={T.s4 - 14} />
       <Sfx kind="tick" at={T.kpi1 + 10} />
       <Sfx kind="tick" at={T.kpi2 + 10} />

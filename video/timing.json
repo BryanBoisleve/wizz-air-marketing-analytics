@@ -1,16 +1,278 @@
 {
   "fps": 30,
-  "gapSec": 0.8,
+  "gapSec": 1.4,
   "blocks": [
-    {"id": 1, "name": "Problem", "speaker": "Bryan", "estSec": 26, "audioSec": 28.4, "audio": "block1.mp3",
-     "estStarts": [0, 1.2, 5.5, 11, 22], "starts": [0, 2.16, 7.36, 12.56, 25.12]},
-    {"id": 2, "name": "Analytics", "speaker": "Mizaan-Abbas", "estSec": 36, "audioSec": 31.68, "audio": "block2.mp3",
-     "estStarts": [0, 9.5, 20, 23.5], "starts": [0, 8.4, 16.16, 19.48]},
-    {"id": 3, "name": "Findings 1", "speaker": "Alfred", "estSec": 21, "audioSec": 21.76, "audio": "block3.mp3",
-     "estStarts": [0, 1.5, 8, 14.5], "starts": [0, 1.76, 10.48, 16.64]},
-    {"id": 4, "name": "Findings 2", "speaker": "Paul-Elie", "estSec": 30, "audioSec": 25.2, "audio": "block4.mp3",
-     "estStarts": [0, 1.8, 13, 19.5], "starts": [0, 2.16, 13.04, 19.04]},
-    {"id": 5, "name": "Implications", "speaker": "Julien", "estSec": 34, "audioSec": 36.32, "audio": "block5.mp3",
-     "estStarts": [0, 4, 13, 19, 29], "starts": [0, 4.96, 14.48, 20.08, 30.64]}
+    {
+      "id": 1,
+      "name": "Problem",
+      "speaker": "Bryan",
+      "estSec": 26,
+      "audioSec": 28.4,
+      "audio": "block1.mp3",
+      "estStarts": [
+        0,
+        1.2,
+        5.5,
+        11,
+        22
+      ],
+      "starts": [
+        0,
+        2.16,
+        7.36,
+        12.56,
+        25.12
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Analytics",
+      "speaker": "Mizaan-Abbas",
+      "estSec": 36,
+      "audioSec": 35.68,
+      "audio": "block2.mp3",
+      "estStarts": [
+        0,
+        9.5,
+        20,
+        23.5
+      ],
+      "starts": [
+        0,
+        8.4,
+        16.16,
+        19.48
+      ],
+      "anchors": [
+        [
+          0,
+          0
+        ],
+        [
+          2.9,
+          2.56
+        ],
+        [
+          4.4,
+          3.88
+        ],
+        [
+          6.8,
+          6.0
+        ],
+        [
+          9.5,
+          8.4
+        ],
+        [
+          11.7,
+          10.0
+        ],
+        [
+          13.1,
+          11.12
+        ],
+        [
+          15.3,
+          12.4
+        ],
+        [
+          20.0,
+          16.08
+        ],
+        [
+          23.5,
+          20.2
+        ],
+        [
+          24.5,
+          21.92
+        ],
+        [
+          25.75,
+          24.9
+        ],
+        [
+          25.9,
+          25.1
+        ],
+        [
+          29.3,
+          28.9
+        ],
+        [
+          29.9,
+          29.5
+        ],
+        [
+          32.3,
+          32.2
+        ],
+        [
+          34.3,
+          34.0
+        ],
+        [
+          35.0,
+          35.4
+        ],
+        [
+          36,
+          35.68
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Findings 1",
+      "speaker": "Alfred",
+      "estSec": 21,
+      "audioSec": 21.76,
+      "audio": "block3.mp3",
+      "estStarts": [
+        0,
+        1.5,
+        8,
+        14.5
+      ],
+      "starts": [
+        0,
+        1.76,
+        10.48,
+        16.64
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Findings 2",
+      "speaker": "Paul-Elie",
+      "estSec": 30,
+      "audioSec": 25.2,
+      "audio": "block4.mp3",
+      "estStarts": [
+        0,
+        1.8,
+        13,
+        19.5
+      ],
+      "starts": [
+        0,
+        2.16,
+        13.04,
+        19.04
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Implications",
+      "speaker": "Julien",
+      "estSec": 34,
+      "audioSec": 43.04,
+      "audio": "block5.mp3",
+      "estStarts": [
+        0,
+        4,
+        13,
+        19,
+        29
+      ],
+      "starts": [
+        0,
+        4.96,
+        14.48,
+        20.08,
+        30.64
+      ],
+      "anchors": [
+        [
+          0,
+          0
+        ],
+        [
+          2.2,
+          2.24
+        ],
+        [
+          2.9,
+          3.44
+        ],
+        [
+          3.45,
+          3.92
+        ],
+        [
+          4,
+          4.68
+        ],
+        [
+          4.4,
+          7.6
+        ],
+        [
+          7.9,
+          12.5
+        ],
+        [
+          9.3,
+          15.8
+        ],
+        [
+          11.2,
+          18.2
+        ],
+        [
+          13,
+          18.64
+        ],
+        [
+          14.6,
+          20.0
+        ],
+        [
+          15.5,
+          21.7
+        ],
+        [
+          17.4,
+          23.1
+        ],
+        [
+          17.7,
+          23.7
+        ],
+        [
+          19.6,
+          24.56
+        ],
+        [
+          22,
+          29.1
+        ],
+        [
+          23.7,
+          30.4
+        ],
+        [
+          25.7,
+          33.36
+        ],
+        [
+          29,
+          36.32
+        ],
+        [
+          29.6,
+          37.5
+        ],
+        [
+          32.2,
+          40.92
+        ],
+        [
+          34,
+          43.04
+        ]
+      ]
+    }
   ]
 }

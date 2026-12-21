@@ -1,7 +1,7 @@
 // Block 4 V2: findings, the causes and the dashboard (one voice, ~25 s).
 // Scenes (each glued to the voice with cue()):
-//  A  cream   "WHY?" drawn with thick strokes; the strokes explode into the bubble chart axes and ticks.
-//  B  cream   bubble chart on a travelling camera; the "?" dot becomes the T10 bubble, which grows into an iris.
+//  A  cream   no title: the chart axes draw themselves (x axis, y axis, ticks, faint zero line).
+//  B  cream   the bubbles pop in on the same axes; the camera pushes on the T10 bubble, which grows into an iris.
 //  C  magenta the T10 bubble is now the whole screen: odometer numbers, columns, "+9 points" bracket, "x2" loop.
 //  D  ink     horizontal wipe; 3D tilted split bar: a 1 % sliver (sun, cloud, strike) vs internal causes.
 //  E  ink     the magenta bar morphs into a browser chrome; the URL types in; six tab cards on a 3D carousel.
@@ -9,7 +9,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, interpolate, interpolateColors, useCurrentFrame} from 'remotion';
 import {C, EASE, FONT, H, MARGIN_X, SPRING, W} from '../tokens';
 import {blockFrames, cue} from '../timing';
-import {Bg, CL, Camera, CamKey, DotGrid, Grain, Letters, Punch, Sfx, Watermark, prog, useDrift} from './shared';
+import {Bg, CL, Camera, CamKey, DotGrid, Grain, Letters, Punch, Sfx, prog, useDrift} from './shared';
 import {Cloud, Odometer, Strike, Sun, TabGlyph, sp} from './block4/parts';
 
 const B = 4;
@@ -19,9 +19,10 @@ const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 
 // ------------------------------------------------------------------ timeline (frames)
 const F = {
-  whyIn: T(0),
-  antic: T(1.05),
-  boom: T(1.45),
+  axisX: T(0.1),
+  axisY: T(0.7),
+  zero: T(1.15),
+  titles: T(1.45),
   t10Grow: T(2.3),
   label: T(2.6),
   others: T(2.8),
@@ -92,93 +93,62 @@ const camAt = (frame: number): {x: number; y: number; s: number} => {
   return {x: v((k) => k.x), y: v((k) => k.y), s: v((k) => k.s)};
 };
 
-// ------------------------------------------------------------------ scene A: WHY? strokes -> axes
-type Seg = [number, number, number, number];
-type Stroke = {from: Seg; to: Seg; w: number; tw: number};
-// "WHY?" drawn as thick round strokes (cap height 280..800). Every stroke has a job in the chart.
-const STROKES: Stroke[] = [
-  // W -> the four y ticks
-  ...[
-    [150, 280, 270, 800],
-    [270, 800, 390, 430],
-    [390, 430, 510, 800],
-    [510, 800, 630, 280],
-  ].map((s, i): Stroke => ({from: s as Seg, to: [X0 - 20, py(YTICKS[i]), X0, py(YTICKS[i])], w: 86, tw: 4})),
-  // H -> y axis, zero line, x axis
-  {from: [750, 280, 750, 800], to: [X0, Y0, X0, py(GMAX)], w: 86, tw: 4},
-  {from: [1030, 280, 1030, 800], to: [X0, py(0), X1 + 60, py(0)], w: 86, tw: 2.5},
-  {from: [750, 540, 1030, 540], to: [X0, Y0, X1 + 60, Y0], w: 86, tw: 4},
-  // Y -> the three x ticks
-  ...[
-    [1140, 280, 1280, 540],
-    [1420, 280, 1280, 540],
-    [1280, 540, 1280, 800],
-  ].map((s, i): Stroke => ({from: s as Seg, to: [px(XTICKS[i]), Y0, px(XTICKS[i]), Y0 + 20], w: 86, tw: 4})),
-];
-const QDOT = {x: 1640, y: 768, r: 50};
-const QPATH = 'M 1530 372 C 1530 250, 1750 250, 1750 372 C 1750 470, 1640 470, 1640 600';
+// ------------------------------------------------------------------ scene A: the axes draw themselves
+// No title: while the voice says "The topic model shows why." only the chart frame builds up.
+const AX_END = X1 + 60;
+const AX_TOP = py(GMAX);
+const tickLabel = (g: number): string => (g === 0 ? '0' : `${g > 0 ? '+' : '-'}${Math.round(Math.abs(g) * 100)}`);
 
-const WhyAndAxes: React.FC = () => {
+const Axes: React.FC = () => {
   const frame = useCurrentFrame();
-  const drift = useDrift(6, 'why');
-  // entrance (draw-on) and anticipation (a small squeeze before the burst)
-  const squeeze = interpolate(frame, [F.antic, F.boom - 2, F.boom + 6], [1, 0.94, 1], {...CL, easing: EASE.inOut});
-  const k = squeeze;
-  const cx = W / 2;
-  const cy = 540;
-  const pre = (x: number, y: number): [number, number] => [cx + (x - cx) * k + drift.x * (1 - prog(frame, F.boom, F.boom + 10)), cy + (y - cy) * k + drift.y * (1 - prog(frame, F.boom, F.boom + 10))];
-  const qp = prog(frame, F.boom, F.boom + 24, Easing.in(Easing.cubic));
+  const xa = prog(frame, F.axisX, F.axisX + 24, EASE.inOut);
+  const ya = prog(frame, F.axisY, F.axisY + 22, EASE.inOut);
+  const zero = prog(frame, F.zero, F.zero + 20, EASE.inOut);
+  const titles = prog(frame, F.titles, F.titles + 16, EASE.out);
   return (
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-      {STROKES.map((s, i) => {
-        const draw = prog(frame, F.whyIn + i * 1.5, F.whyIn + i * 1.5 + 14, EASE.out);
-        if (draw < 0.01) return null; // round caps would leave a dot before the stroke starts
-        const m = sp(frame, F.boom + i * 1.6, {damping: 15, stiffness: 95});
-        const [ax, ay] = pre(s.from[0], s.from[1]);
-        const [bx, by] = pre(s.from[2], s.from[3]);
-        const x1 = lerp(ax, s.to[0], m);
-        const y1 = lerp(ay, s.to[1], m);
-        const x2 = lerp(bx, s.to[2], m);
-        const y2 = lerp(by, s.to[3], m);
-        // draw-on: the segment grows from its first point
-        const ex = lerp(x1, x2, draw);
-        const ey = lerp(y1, y2, draw);
-        const w = Math.max(s.tw, lerp(s.w * k, s.tw, Math.min(1, m * 1.15)));
-        return <line key={i} x1={x1} y1={y1} x2={ex} y2={ey} stroke={C.ink} strokeWidth={w} strokeLinecap={m > 0.9 ? 'butt' : 'round'} opacity={i === 5 ? lerp(1, 0.45, m) : 1} />;
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      {/* faint zero line (drawn last, behind the bubbles) */}
+      <line x1={X0} y1={py(0)} x2={lerp(X0, AX_END, zero)} y2={py(0)} stroke={C.ink} strokeWidth={2.5} strokeDasharray="10 10" opacity={zero > 0 ? 0.28 : 0} />
+      {/* x axis, then y axis */}
+      {xa > 0 ? <line x1={X0} y1={Y0} x2={lerp(X0, AX_END, xa)} y2={Y0} stroke={C.ink} strokeWidth={4} /> : null}
+      {ya > 0 ? <line x1={X0} y1={Y0} x2={X0} y2={lerp(Y0, AX_TOP, ya)} stroke={C.ink} strokeWidth={4} /> : null}
+      {/* x ticks, one after the other */}
+      {XTICKS.map((v, i) => {
+        const t = sp(frame, F.axisX + 12 + i * 5, SPRING.snappy);
+        return <line key={v} x1={px(v)} y1={Y0} x2={px(v)} y2={Y0 + 20 * t} stroke={C.ink} strokeWidth={4} opacity={t > 0.01 ? 1 : 0} />;
       })}
-      {/* the "?" hook scatters away */}
-      <path
-        d={QPATH}
-        fill="none"
-        stroke={C.ink}
-        strokeWidth={86 * k}
-        strokeLinecap="round"
-        pathLength={1}
-        strokeDasharray={1}
-        strokeDashoffset={1 - prog(frame, F.whyIn + 10, F.whyIn + 26, EASE.out)}
-        opacity={1 - qp}
-        transform={`translate(${qp * 260} ${-qp * 340}) rotate(${qp * 40} 1640 420)`}
-      />
+      {/* y ticks and their labels */}
+      {YTICKS.map((g, i) => {
+        const t = sp(frame, F.axisY + 8 + i * 5, SPRING.snappy);
+        return (
+          <g key={g} opacity={t > 0.01 ? 1 : 0}>
+            <line x1={X0 - 20 * t} y1={py(g)} x2={X0} y2={py(g)} stroke={C.ink} strokeWidth={4} />
+            <text x={X0 - 34} y={py(g) + 12} textAnchor="end" fontFamily={FONT.head} fontSize={36} fill={C.ink} opacity={Math.min(1, t) * 0.8} transform={`translate(${(1 - Math.min(1, t)) * 12} 0)`}>
+              {tickLabel(g)}
+            </text>
+          </g>
+        );
+      })}
+      {/* axis titles */}
+      <g opacity={titles * 0.8}>
+        <text x={X0 - 130} y={py(0.03)} transform={`rotate(-90 ${X0 - 130} ${py(0.03)})`} textAnchor="middle" fontFamily={FONT.head} fontSize={36} fill={C.ink}>
+          gap vs competitors (pts)
+        </text>
+        <text x={AX_END} y={Y0 + 62} textAnchor="end" fontFamily={FONT.head} fontSize={36} fill={C.ink}>
+          importance for the rating →
+        </text>
+      </g>
     </svg>
   );
 };
 
-/** The "?" dot: flies to the T10 position and becomes the key bubble (shared element). */
-const KeyDot: React.FC = () => {
+/** The cancellations bubble pops in at its place; it later swells into the magenta iris (shared element). */
+const KeyBubble: React.FC = () => {
   const frame = useCurrentFrame();
-  const appear = sp(frame, F.whyIn + 18, SPRING.pop);
-  const fly = sp(frame, F.boom + 4, {damping: 17, stiffness: 80});
-  const grow = sp(frame, F.t10Grow, {damping: 11, stiffness: 120});
-  const k = interpolate(frame, [F.antic, F.boom - 2, F.boom + 6], [1, 0.94, 1], {...CL, easing: EASE.inOut});
-  const x = lerp(W / 2 + (QDOT.x - W / 2) * k, KX, fly);
-  const y = lerp(540 + (QDOT.y - 540) * k, KY, fly);
-  const r0 = QDOT.r * appear * k;
-  const r1 = lerp(r0, 28, fly);
-  const r = lerp(r1, KR, grow);
-  const color = interpolateColors(fly, [0, 1], [C.ink, C.accent]);
+  const p = sp(frame, F.t10Grow, {damping: 11, stiffness: 150, mass: 0.8});
   return (
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <circle cx={x} cy={y} r={Math.max(0, r)} fill={color} />
+      <circle cx={KX} cy={KY} r={Math.max(0, KR * p)} fill={C.accent} />
     </svg>
   );
 };
@@ -201,26 +171,12 @@ const Bubble: React.FC<{t: (typeof TOPICS)[number]; delay: number; dim: number}>
 
 const ChartLabels: React.FC = () => {
   const frame = useCurrentFrame();
-  const a = prog(frame, F.boom + 22, F.boom + 40, EASE.out);
+  const a = prog(frame, F.t10Grow, F.t10Grow + 18, EASE.out);
   const lab = sp(frame, F.label, SPRING.snappy);
   const labOut = 1 - prog(frame, F.push, F.push + 10);
-  const tick = (g: number): string => (g === 0 ? '0' : `${g > 0 ? '+' : '-'}${Math.round(Math.abs(g) * 100)}`);
   return (
     <>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-        <g opacity={a}>
-          {YTICKS.map((g) => (
-            <text key={g} x={X0 - 34} y={py(g) + 12} textAnchor="end" fontFamily={FONT.head} fontSize={36} fill={C.muted}>
-              {tick(g)}
-            </text>
-          ))}
-          <text x={X0 - 130} y={py(0.03)} transform={`rotate(-90 ${X0 - 130} ${py(0.03)})`} textAnchor="middle" fontFamily={FONT.head} fontSize={36} fill={C.muted}>
-            gap vs competitors (pts)
-          </text>
-          <text x={X1 + 60} y={Y0 + 62} textAnchor="end" fontFamily={FONT.head} fontSize={36} fill={C.muted}>
-            importance for the rating →
-          </text>
-        </g>
         <g opacity={lab * labOut} transform={`translate(${(1 - lab) * 24} 0)`}>
           <line x1={KX + KR + 10} y1={KY} x2={KX + KR + 58} y2={KY} stroke={C.accent} strokeWidth={4} />
           <text x={KX + KR + 74} y={KY - 10} fontFamily={FONT.head} fontWeight={700} fontSize={44} fill={C.ink}>
@@ -232,7 +188,7 @@ const ChartLabels: React.FC = () => {
         </g>
       </svg>
       <div style={{position: 'absolute', left: MARGIN_X, top: 96, opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
-        <div style={{fontFamily: FONT.head, fontSize: 40, color: C.muted}}>Each bubble is a topic. Size = share of Wizz Air reviews.</div>
+        <div style={{fontFamily: FONT.head, fontSize: 40, color: C.ink}}>Each bubble is a topic. Size = share of Wizz Air reviews.</div>
       </div>
     </>
   );
@@ -245,14 +201,14 @@ const ChartWorld: React.FC = () => {
   return (
     <Camera keys={CAM} worldW={W} worldH={H}>
       <AbsoluteFill>
+        <Axes />
         <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
           {TOPICS.slice(0, 9).map((t, i) => (
             <Bubble key={t.id} t={t} delay={F.others + i * 4} dim={dim} />
           ))}
         </svg>
         <ChartLabels />
-        <WhyAndAxes />
-        {frame < F.iris - 8 ? <KeyDot /> : null}
+        {frame < F.iris - 8 ? <KeyBubble /> : null}
       </AbsoluteFill>
     </Camera>
   );
@@ -329,12 +285,11 @@ const MagentaScene: React.FC = () => {
     <AbsoluteFill style={{transform: `translateX(${shift}px)`}}>
       <Bg color={C.accent} />
       <DotGrid dark opacity={0.5} />
-      <Watermark text="REFUNDS" dark y={330} speed={1.4} />
       <div style={{position: 'absolute', left: MARGIN_X, top: 84}}>
         <Letters text="Cancellations, refunds" at={F.n31 - 6} size={64} color={C.cream} every={0.8} />
         <Letters text="and customer service" at={F.n31 + 4} size={64} color={C.cream} every={0.8} />
       </div>
-      <div style={{position: 'absolute', right: MARGIN_X, top: 100, fontFamily: FONT.head, fontSize: 40, color: C.cream, opacity: titleP * 0.9}}>
+      <div style={{position: 'absolute', right: MARGIN_X, top: 100, fontFamily: FONT.head, fontSize: 40, color: C.cream, opacity: titleP}}>
         share of review content
       </div>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
@@ -573,7 +528,8 @@ const Carousel: React.FC = () => {
   const frame = useCurrentFrame();
   const intro = sp(frame, F.cards, {damping: 18, stiffness: 55});
   const steps = STEPS.slice(1).reduce((n, f) => n + sp(frame, f, {damping: 15, stiffness: 110}), 0);
-  const rot = -60 * steps - (1 - intro) * 150 - prog(frame, STEPS[6] + 20, END, EASE.out) * 8;
+  // after the full turn: a tiny settling drift that stops one second before the end (calm hold)
+  const rot = -60 * steps - (1 - intro) * 150 - prog(frame, STEPS[6] + 20, END - 30, EASE.out) * 8;
   const litOf = (i: number): number =>
     STEPS.reduce((n, f, k) => (k % 6 !== i ? n : n + sp(frame, f, SPRING.pop) - (k < 6 ? sp(frame, f + STEP, SPRING.snappy) : 0)), 0);
   const done = frame >= STEPS[6];
@@ -622,7 +578,7 @@ const Carousel: React.FC = () => {
                 }}
               >
                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                  <span style={{fontFamily: FONT.mono, fontWeight: 700, fontSize: 36, color: C.cream, opacity: 0.8}}>0{i + 1}</span>
+                  <span style={{fontFamily: FONT.mono, fontWeight: 700, fontSize: 36, color: C.cream}}>0{i + 1}</span>
                   <TabGlyph index={i} color={C.cream} accent={lit > 0.5 ? C.ink : C.accent} />
                 </div>
                 <div style={{fontFamily: FONT.head, fontWeight: 700, fontSize: 44, color: C.cream, lineHeight: 1.05}}>{t}</div>
@@ -646,7 +602,7 @@ const Carousel: React.FC = () => {
           transform: `translateY(${(1 - caption) * 20}px)`,
         }}
       >
-        6 tabs <span style={{color: C.accent}}>·</span> what-if simulation <span style={{color: C.accent}}>·</span> tracked every month
+        6 tabs · what-if simulation · tracked every month
       </div>
     </>
   );
@@ -694,8 +650,8 @@ export const Block4V2: React.FC = () => {
       <Grain opacity={0.06} />
 
       {/* sound */}
-      <Sfx kind="pop" at={F.whyIn} />
-      <Sfx kind="whoosh" at={F.boom - 4} />
+      <Sfx kind="tick" at={F.axisX} />
+      <Sfx kind="tick" at={F.axisY} />
       <Sfx kind="pop" at={F.t10Grow} />
       <Sfx kind="pop" at={F.others} />
       <Sfx kind="pop" at={F.others + 12} />
